@@ -1,6 +1,6 @@
 # Fachliche & Visuelle Spezifikation (SPEC) – Projekt-Kosmos
 
-**Status:** v0.2-Entwurf | **Live-URL:** `https://nonoma66-byte.github.io/`
+**Status:** v0.2 (umgesetzt) | **Live-URL:** `https://nonoma66-byte.github.io/`
 
 ---
 

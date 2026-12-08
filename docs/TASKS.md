@@ -9,11 +9,11 @@ Jeder Task ist ein kleiner, eigenständig im Browser testbarer vertikaler Schnit
 - [x] **T1.4:** GitHub-Actions-Workflow `.github/workflows/build-kosmos.yml` (mit statischem `taxo v0.1.1`-Linux-Binary) einrichten und `https://nonoma66-byte.github.io/` live schalten.
 - [x] **T1.5:** Projekt-Dokumentation (`CONSTITUTION.md`, `GEMINI.md`, `docs/SPEC.md`, `docs/PLAN.md`, `docs/TASKS.md`) anlegen.
 
-## Phase 2: Atmosphäre, Bewegung, Steuerung & Lizenz-Feinschliff
-- [ ] **T2.1:** **Kosmischer Nebel ausbauen** – mehrschichtige, deutlich sichtbare aber ruhige kosmische Nebelwolken und feine Farb-Übergänge sauber über `THEME.background.nebulae` konfigurierbar machen.
-- [ ] **T2.2:** **Sanfte Eigenbewegung** – organisches, langsames Schweben/Atmen der Sterne, sanfte Nebel-Drift und dezente Tiefen-Parallaxe einbauen (inkl. Respekt vor `prefers-reduced-motion`).
-- [ ] **T2.3:** **Maus- & Touch-Navigation (Pan & Zoom)** – Ziehen mit Maus & Finger (Pointer Events mit `touch-action: none`), Zoomen per Mausrad & Pinch-to-Zoom, saubere Trennung zwischen Klick und Drag, weiches Nachgleiten sowie dezenter Button/Shortcut (`0`/`R`) zum Zurücksetzen der Ansicht.
-- [ ] **T2.4:** **MIT-Lizenz & Impressum abrunden** – dezenten `MIT-Lizenz`-Link direkt neben dem Impressum unten rechts (verlinkt auf `LICENSE` auf GitHub) ergänzen und Impressum-Angaben finalisieren.
+## Phase 2: Atmosphäre, Bewegung, Steuerung & Lizenz-Feinschliff (erledigt)
+- [x] **T2.1:** **Kosmischer Nebel ausbauen** – mehrschichtige, deutlich sichtbare aber ruhige kosmische Nebelwolken und feine Farb-Übergänge sauber über `THEME.background.nebulae` konfigurierbar machen.
+- [x] **T2.2:** **Sanfte Eigenbewegung** – organisches, langsames Schweben/Atmen der Sterne, sanfte Nebel-Drift und dezente Tiefen-Parallaxe einbauen (inkl. Respekt vor `prefers-reduced-motion`).
+- [x] **T2.3:** **Maus- & Touch-Navigation (Pan & Zoom)** – Ziehen mit Maus & Finger (Pointer Events mit `touch-action: none`), Zoomen per Mausrad & Pinch-to-Zoom, saubere Trennung zwischen Klick und Drag, weiches Nachgleiten sowie dezenter Button/Shortcut (`0`/`R`) zum Zurücksetzen der Ansicht.
+- [x] **T2.4:** **MIT-Lizenz & Impressum abrunden** – dezenten `MIT-Lizenz`-Link direkt neben dem Impressum unten rechts (verlinkt auf `LICENSE` auf GitHub) ergänzen und Impressum-Angaben finalisieren.
 
 ## Phase 3: Ausblick (Daten & Screenmaschine-Brücke)
 - [ ] **T3.1:** Optionale **GitHub-API-Anreicherung** in `build-kosmos.yml` (letzter Push, aktuelles Release-Tag, Hauptsprache aus `meta.repo`).

@@ -44,7 +44,14 @@
       width: 100%;
       height: 100%;
       display: block;
-      cursor: default;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #kosmos-canvas.is-dragging {
+      cursor: grabbing;
     }
 
     /* Ruhige Kopfzeile oben links */
@@ -103,6 +110,16 @@
       transform: translateY(-1px);
     }
 
+    .hud-btn-reset {
+      opacity: 0.62;
+    }
+
+    .hud-btn-reset.is-active {
+      opacity: 1;
+      border-color: rgba(125, 211, 252, 0.48);
+      background: rgba(24, 42, 84, 0.76);
+    }
+
     /* Dezente Legende unten links */
     .hud-legend {
       position: fixed;
@@ -132,27 +149,42 @@
       display: inline-block;
     }
 
-    /* Impressum-Link unten rechts */
-    .imprint-trigger {
+    /* Lizenz- & Impressum-Leiste unten rechts */
+    .hud-footer-right {
       position: fixed;
       right: 20px;
       bottom: 16px;
       z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-link {
+      appearance: none;
       border: none;
       background: transparent;
-      color: rgba(186, 200, 232, 0.55);
+      color: rgba(186, 200, 232, 0.58);
+      font-family: inherit;
       font-size: 0.78rem;
+      text-decoration: none;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 6px;
       transition: color 0.2s ease, background 0.2s ease;
     }
 
-    .imprint-trigger:hover,
-    .imprint-trigger:focus-visible {
+    .footer-link:hover,
+    .footer-link:focus-visible {
       color: var(--sm-text-primary);
       background: rgba(255, 255, 255, 0.06);
       outline: none;
+    }
+
+    .footer-sep {
+      color: rgba(186, 200, 232, 0.34);
+      font-size: 0.76rem;
+      user-select: none;
     }
 
     /* Ruhiger Hover-Tooltip für Sterne und Kanten */
@@ -438,6 +470,17 @@
     }
 
     @media (max-width: 640px) {
+      .hud-top-left {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+      }
+
+      .hud-btn {
+        padding: 5px 10px;
+        font-size: 0.76rem;
+      }
+
       .info-panel {
         top: auto;
         right: 12px;
@@ -450,6 +493,23 @@
       .hud-legend {
         display: none;
       }
+
+      .hud-footer-right {
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hud-btn,
+      .footer-link,
+      .hover-tooltip,
+      .info-panel,
+      .modal-backdrop,
+      .btn-primary,
+      .neighbor-chip {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -459,11 +519,12 @@
   <header class="hud-top-left">
     <div>
       <h1 class="brand-title">Projekt-Kosmos</h1>
-      <p class="brand-sub">Offene Klartext-Werkzeuge · angetrieben durch TaxoLang</p>
+      <p class="brand-sub">Offene Klartext-Werkzeuge · One KI and a Human · TaxoLang</p>
     </div>
     <div class="hud-actions">
       <button type="button" class="hud-btn" id="btn-about">★ Über mich</button>
       <button type="button" class="hud-btn" id="btn-gemini">♊ Sternbild Gemini</button>
+      <button type="button" class="hud-btn hud-btn-reset" id="btn-reset-view" title="Ansicht zurücksetzen (Taste 0 oder R)">↺ Ansicht zurücksetzen</button>
     </div>
   </header>
 
@@ -474,7 +535,17 @@
     <span class="legend-item"><span class="legend-dot" style="background:#e2e8f0"></span>Konzept / Polarstern</span>
   </div>
 
-  <button type="button" class="imprint-trigger" id="btn-imprint">Impressum</button>
+  <footer class="hud-footer-right" aria-label="Rechtliches und Lizenz">
+    <a
+      class="footer-link"
+      href="https://github.com/nonoma66-byte/nonoma66-byte.github.io/blob/main/LICENSE"
+      target="_blank"
+      rel="noopener"
+      title="Quellcode unter MIT-Lizenz auf GitHub ansehen"
+    >MIT-Lizenz</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <button type="button" class="footer-link" id="btn-imprint">Impressum</button>
+  </footer>
 
   <div class="hover-tooltip" id="hover-tooltip" role="status" aria-live="polite"></div>
 
@@ -497,15 +568,19 @@
       </div>
       <p><strong>Angaben gemäß § 5 DDG (Privates Open-Source-Projekt):</strong></p>
       <p>
-        Sven Hertel<br />
-        GitHub: <a href="https://github.com/nonoma66-byte" target="_blank" rel="noopener" style="color:#7dd3fc">github.com/nonoma66-byte</a><br />
-        <span style="color:#9aa7c7;font-size:0.82rem;">(Hinweis: Bei Bedarf hier noch ladungsfähige Anschrift & Kontakt-E-Mail ergänzen.)</span>
+        Sven Hertel (<code>nonoma66-byte</code>)<br />
+        GitHub-Profil: <a href="https://github.com/nonoma66-byte" target="_blank" rel="noopener" style="color:#7dd3fc">github.com/nonoma66-byte</a><br />
+        Kontakt &amp; Rückmeldungen: <a href="https://github.com/nonoma66-byte/nonoma66-byte.github.io/issues" target="_blank" rel="noopener" style="color:#7dd3fc">GitHub Issues</a>
+      </p>
+      <p>
+        <strong>Lizenz:</strong> Quellcode und Projekt-Kosmos-Daten stehen unter der
+        <a href="https://github.com/nonoma66-byte/nonoma66-byte.github.io/blob/main/LICENSE" target="_blank" rel="noopener" style="color:#7dd3fc">MIT-Lizenz</a>.
       </p>
       <p>
         <strong>Datenschutz:</strong> Diese Seite wird statisch über GitHub Pages bereitgestellt. Sie setzt keine Cookies, bindet keine externen Schriftarten oder Tracking-Skripte ein und verarbeitet alle Daten lokal im Browser.
       </p>
       <p style="color:#9aa7c7;font-size:0.8rem;">
-        Datenquelle: <code>kosmos/*.taxo</code> → automatisch gebaut mit <strong>TaxoLang</strong>.
+        Ein <strong>„One KI and a Human“</strong>-Projekt · Datenquelle: <code>kosmos/*.taxo</code> → automatisch gebaut mit <strong>TaxoLang</strong>.
       </p>
     </div>
   </div>
@@ -521,12 +596,168 @@
     const THEME = {
       name: "kosmos",
       background: {
-        starCount: 220,
+        starCount: 240,
+        // Mehrschichtiger kosmischer Nebel (Tiefen-Wolken + feinere, langsam driftende Schwaden)
         nebulae: [
-          { x: 0.24, y: 0.48, radius: 0.36, color: "rgba(37, 99, 235, 0.08)" },
-          { x: 0.62, y: 0.45, radius: 0.34, color: "rgba(139, 92, 246, 0.08)" },
-          { x: 0.80, y: 0.24, radius: 0.26, color: "rgba(56, 189, 248, 0.07)" }
+          {
+            x: 0.22,
+            y: 0.48,
+            radius: 0.48,
+            scaleX: 1.38,
+            scaleY: 0.84,
+            rotation: -0.34,
+            stops: [
+              [0.0, "rgba(37, 99, 235, 0.22)"],
+              [0.44, "rgba(30, 58, 138, 0.11)"],
+              [1.0, "rgba(0, 0, 0, 0)"]
+            ],
+            parallax: 0.12,
+            driftX: 0.018,
+            driftY: 0.012,
+            speed: 0.065,
+            phase: 0.3
+          },
+          {
+            x: 0.63,
+            y: 0.45,
+            radius: 0.45,
+            scaleX: 1.26,
+            scaleY: 0.90,
+            rotation: 0.40,
+            stops: [
+              [0.0, "rgba(124, 58, 237, 0.20)"],
+              [0.42, "rgba(79, 70, 229, 0.10)"],
+              [1.0, "rgba(0, 0, 0, 0)"]
+            ],
+            parallax: 0.15,
+            driftX: 0.016,
+            driftY: 0.014,
+            speed: 0.058,
+            phase: 1.8
+          },
+          {
+            x: 0.80,
+            y: 0.23,
+            radius: 0.35,
+            scaleX: 1.18,
+            scaleY: 0.86,
+            rotation: -0.22,
+            stops: [
+              [0.0, "rgba(56, 189, 248, 0.17)"],
+              [0.48, "rgba(99, 102, 241, 0.08)"],
+              [1.0, "rgba(0, 0, 0, 0)"]
+            ],
+            parallax: 0.17,
+            driftX: 0.015,
+            driftY: 0.011,
+            speed: 0.075,
+            phase: 3.1
+          },
+          {
+            x: 0.44,
+            y: 0.67,
+            radius: 0.32,
+            scaleX: 1.46,
+            scaleY: 0.72,
+            rotation: 0.18,
+            stops: [
+              [0.0, "rgba(245, 158, 11, 0.10)"],
+              [0.45, "rgba(168, 85, 247, 0.06)"],
+              [1.0, "rgba(0, 0, 0, 0)"]
+            ],
+            parallax: 0.22,
+            driftX: 0.022,
+            driftY: 0.015,
+            speed: 0.085,
+            phase: 4.4
+          },
+          {
+            x: 0.33,
+            y: 0.24,
+            radius: 0.29,
+            scaleX: 1.30,
+            scaleY: 0.76,
+            rotation: -0.52,
+            stops: [
+              [0.0, "rgba(34, 211, 238, 0.13)"],
+              [0.48, "rgba(37, 99, 235, 0.05)"],
+              [1.0, "rgba(0, 0, 0, 0)"]
+            ],
+            parallax: 0.24,
+            driftX: 0.020,
+            driftY: 0.015,
+            speed: 0.08,
+            phase: 5.5
+          },
+          {
+            x: 0.75,
+            y: 0.73,
+            radius: 0.28,
+            scaleX: 1.32,
+            scaleY: 0.74,
+            rotation: 0.58,
+            stops: [
+              [0.0, "rgba(139, 92, 246, 0.14)"],
+              [0.50, "rgba(56, 189, 248, 0.05)"],
+              [1.0, "rgba(0, 0, 0, 0)"]
+            ],
+            parallax: 0.20,
+            driftX: 0.018,
+            driftY: 0.013,
+            speed: 0.072,
+            phase: 2.4
+          }
+        ],
+        // Hintergrundsterne in zwei Tiefen-Ebenen für sanfte räumliche Parallaxe
+        starLayers: [
+          {
+            ratio: 0.64,
+            parallax: 0.18,
+            minR: 0.35,
+            maxR: 1.1,
+            minAlpha: 0.14,
+            maxAlpha: 0.48,
+            driftSpeed: 1.4
+          },
+          {
+            ratio: 0.36,
+            parallax: 0.38,
+            minR: 0.85,
+            maxR: 1.75,
+            minAlpha: 0.28,
+            maxAlpha: 0.76,
+            driftSpeed: 3.2
+          }
+        ],
+        starTints: [
+          "226, 232, 255",
+          "226, 232, 255",
+          "191, 219, 254",
+          "221, 214, 254",
+          "254, 243, 199"
         ]
+      },
+      motion: {
+        nodeFloatRadiusX: 6.5,
+        nodeFloatRadiusY: 5.0,
+        nodeFloatSpeed: 0.36,
+        nebulaBreathAmp: 0.065,
+        nebulaRotateSpeed: 0.009,
+        pointerParallax: 15,
+        pulseSpeedFactor: 1.0,
+        reducedMotionPulseScale: 0.25
+      },
+      camera: {
+        minZoom: 0.55,
+        maxZoom: 2.6,
+        wheelZoomSensitivity: 0.0014,
+        keyZoomFactor: 1.18,
+        lerpSpeed: 0.12,
+        reducedLerpSpeed: 0.36,
+        dragThreshold: 6,
+        inertiaBoost: 6.5,
+        inertiaMaxAgeMs: 90,
+        maxPanOffsetFactor: 0.85
       },
       starColors: {
         rust: "#f59e0b",
@@ -613,6 +844,23 @@
     const panelSubtitleEl = document.getElementById("panel-subtitle");
     const panelBodyEl = document.getElementById("panel-body");
     const imprintModalEl = document.getElementById("imprint-modal");
+    const btnResetViewEl = document.getElementById("btn-reset-view");
+
+    // Barrierefreiheit: Systemwunsch nach reduzierter Bewegung respektieren
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let isReducedMotion = reducedMotionQuery.matches;
+    const onReducedMotionChange = (ev) => {
+      isReducedMotion = ev.matches;
+      if (isReducedMotion) {
+        pointerParallaxTarget.x = 0;
+        pointerParallaxTarget.y = 0;
+      }
+    };
+    if (typeof reducedMotionQuery.addEventListener === "function") {
+      reducedMotionQuery.addEventListener("change", onReducedMotionChange);
+    } else if (typeof reducedMotionQuery.addListener === "function") {
+      reducedMotionQuery.addListener(onReducedMotionChange);
+    }
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -624,6 +872,38 @@
     let hoveredEdge = null;
     let selectedNode = null;
     let mouse = { x: -9999, y: -9999 };
+    let lastFrameMs = 0;
+
+    // Kamera-Zustand in Weltkoordinaten (0, 0, zoom 1 = Standard-Übersicht)
+    const camera = {
+      x: 0,
+      y: 0,
+      zoom: 1,
+      targetX: 0,
+      targetY: 0,
+      targetZoom: 1
+    };
+
+    // Dezenter Tiefen-Shift durch Mausposition (Parallaxe)
+    const pointerParallaxTarget = { x: 0, y: 0 };
+    const pointerParallaxCurrent = { x: 0, y: 0 };
+
+    // Zustand für Pointer Events (Maus-Drag, 1-Finger-Pan, 2-Finger-Pinch)
+    const activePointers = new Map();
+    const dragState = {
+      startX: 0,
+      startY: 0,
+      lastX: 0,
+      lastY: 0,
+      hasDragged: false,
+      wasPinching: false,
+      vx: 0,
+      vy: 0,
+      lastMoveMs: 0,
+      pinchDist: 0,
+      pinchMidX: 0,
+      pinchMidY: 0
+    };
 
     function normalizeId(text) {
       return String(text || "").trim().replace(/[\s-]+/g, "_").toLowerCase();
@@ -703,13 +983,19 @@
           weight,
           nx,
           ny,
+          baseX: 0,
+          baseY: 0,
+          wx: 0,
+          wy: 0,
           x: 0,
           y: 0,
           radius: 5 + weight * 1.9,
+          screenHitR: 20,
           color: resolveStarColor(doc, attributes),
           attributes,
           relations,
-          phase: Math.random() * Math.PI * 2
+          phase: Math.random() * Math.PI * 2,
+          floatScale: 0.78 + Math.random() * 0.44
         };
 
         byNormId.set(item.normalizedId, item);
@@ -742,22 +1028,161 @@
       const usableH = Math.max(200, height - padY * 2);
 
       for (const node of nodes) {
-        node.x = padX + node.nx * usableW;
-        node.y = padY + node.ny * usableH;
+        node.baseX = padX + node.nx * usableW;
+        node.baseY = padY + node.ny * usableH;
+        node.wx = node.baseX;
+        node.wy = node.baseY;
+        const projected = worldToScreen(node.wx, node.wy, 1);
+        node.x = projected.x;
+        node.y = projected.y;
       }
     }
 
     function initBackgroundStars() {
       bgStars = [];
-      for (let i = 0; i < THEME.background.starCount; i++) {
+      const total = THEME.background.starCount;
+      const layers = THEME.background.starLayers;
+      const tints = THEME.background.starTints;
+
+      for (let i = 0; i < total; i++) {
+        const layer = i < total * layers[0].ratio ? layers[0] : layers[1];
         bgStars.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 1.45 + 0.35,
-          alpha: Math.random() * 0.55 + 0.15,
-          speed: Math.random() * 0.9 + 0.25,
-          phase: Math.random() * Math.PI * 2
+          nx: Math.random(),
+          ny: Math.random(),
+          r: layer.minR + Math.random() * (layer.maxR - layer.minR),
+          alpha: layer.minAlpha + Math.random() * (layer.maxAlpha - layer.minAlpha),
+          speed: Math.random() * 0.85 + 0.25,
+          phase: Math.random() * Math.PI * 2,
+          parallax: layer.parallax,
+          driftSpeed: layer.driftSpeed * (0.65 + Math.random() * 0.7),
+          driftAngle: Math.random() * Math.PI * 2,
+          tint: tints[Math.floor(Math.random() * tints.length)]
         });
+      }
+    }
+
+    function worldToScreen(wx, wy, parallax = 1) {
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const z = 1 + (camera.zoom - 1) * parallax;
+      const shiftX = pointerParallaxCurrent.x * (parallax - 0.5);
+      const shiftY = pointerParallaxCurrent.y * (parallax - 0.5);
+      return {
+        x: cx + (wx - cx - camera.x * parallax) * z + shiftX,
+        y: cy + (wy - cy - camera.y * parallax) * z + shiftY,
+        scale: z
+      };
+    }
+
+    function screenToWorld(sx, sy) {
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const shiftX = pointerParallaxCurrent.x * 0.5;
+      const shiftY = pointerParallaxCurrent.y * 0.5;
+      return {
+        x: (sx - cx - shiftX) / camera.zoom + cx + camera.x,
+        y: (sy - cy - shiftY) / camera.zoom + cy + camera.y
+      };
+    }
+
+    function clampCameraTarget() {
+      const maxX = width * THEME.camera.maxPanOffsetFactor;
+      const maxY = height * THEME.camera.maxPanOffsetFactor;
+      camera.targetX = Math.max(-maxX, Math.min(maxX, camera.targetX));
+      camera.targetY = Math.max(-maxY, Math.min(maxY, camera.targetY));
+      camera.targetZoom = Math.max(THEME.camera.minZoom, Math.min(THEME.camera.maxZoom, camera.targetZoom));
+    }
+
+    function zoomAtPoint(factor, focusX, focusY) {
+      const oldZoom = camera.targetZoom;
+      const newZoom = Math.max(THEME.camera.minZoom, Math.min(THEME.camera.maxZoom, oldZoom * factor));
+      if (Math.abs(newZoom - oldZoom) < 0.0001) return;
+
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const shiftX = pointerParallaxCurrent.x * 0.5;
+      const shiftY = pointerParallaxCurrent.y * 0.5;
+      const invDelta = (1 / oldZoom) - (1 / newZoom);
+
+      camera.targetX += (focusX - cx - shiftX) * invDelta;
+      camera.targetY += (focusY - cy - shiftY) * invDelta;
+      camera.targetZoom = newZoom;
+      clampCameraTarget();
+    }
+
+    function resetCamera() {
+      camera.targetX = 0;
+      camera.targetY = 0;
+      camera.targetZoom = 1;
+      dragState.vx = 0;
+      dragState.vy = 0;
+    }
+
+    function isCameraMoved() {
+      return (
+        Math.abs(camera.targetX) > 4 ||
+        Math.abs(camera.targetY) > 4 ||
+        Math.abs(camera.targetZoom - 1) > 0.02
+      );
+    }
+
+    function focusNodeIfOffscreen(node) {
+      const panelMarginRight = width > 640 ? 430 : 48;
+      const safeLeft = 56;
+      const safeRight = Math.max(safeLeft + 100, width - panelMarginRight);
+      const safeTop = 90;
+      const safeBottom = height - 70;
+
+      if (
+        node.x < safeLeft ||
+        node.x > safeRight ||
+        node.y < safeTop ||
+        node.y > safeBottom
+      ) {
+        const desiredScreenX = width > 640 ? (safeLeft + safeRight) * 0.5 : width * 0.5;
+        const desiredScreenY = width > 640 ? height * 0.5 : height * 0.34;
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        camera.targetX = node.wx - cx - (desiredScreenX - cx) / camera.targetZoom;
+        camera.targetY = node.wy - cy - (desiredScreenY - cy) / camera.targetZoom;
+        clampCameraTarget();
+      }
+    }
+
+    function updateCamera(dt) {
+      const baseEase = isReducedMotion ? THEME.camera.reducedLerpSpeed : THEME.camera.lerpSpeed;
+      const ease = 1 - Math.pow(1 - baseEase, Math.min(dt, 0.05) * 60);
+
+      camera.x += (camera.targetX - camera.x) * ease;
+      camera.y += (camera.targetY - camera.y) * ease;
+      camera.zoom += (camera.targetZoom - camera.zoom) * ease;
+
+      const pEase = 1 - Math.pow(0.92, Math.min(dt, 0.05) * 60);
+      pointerParallaxCurrent.x += (pointerParallaxTarget.x - pointerParallaxCurrent.x) * pEase;
+      pointerParallaxCurrent.y += (pointerParallaxTarget.y - pointerParallaxCurrent.y) * pEase;
+
+      btnResetViewEl.classList.toggle("is-active", isCameraMoved());
+    }
+
+    function updateNodePositions(time) {
+      const floatAmp = isReducedMotion ? 0 : 1;
+      const speed = THEME.motion.nodeFloatSpeed;
+      const rx = THEME.motion.nodeFloatRadiusX;
+      const ry = THEME.motion.nodeFloatRadiusY;
+
+      for (const node of nodes) {
+        const dx = Math.sin(time * speed + node.phase) * rx * node.floatScale * floatAmp;
+        const dy = Math.cos(time * speed * 0.83 + node.phase * 1.37) * ry * node.floatScale * floatAmp;
+        node.wx = node.baseX + dx;
+        node.wy = node.baseY + dy;
+
+        const pos = worldToScreen(node.wx, node.wy, 1);
+        node.x = pos.x;
+        node.y = pos.y;
+        const visualZoom = Math.pow(camera.zoom, 0.75);
+        node.screenHitR = node.kind === "constellation"
+          ? Math.max(36, 44 * visualZoom)
+          : Math.max(22, (node.radius + 11) * visualZoom);
       }
     }
 
@@ -770,7 +1195,10 @@
       canvas.style.width = width + "px";
       canvas.style.height = height + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initBackgroundStars();
+      if (!bgStars.length) {
+        initBackgroundStars();
+      }
+      clampCameraTarget();
       layoutNodes();
     }
 
@@ -787,14 +1215,13 @@
     function hitTest(mx, my) {
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
-        const hitR = n.kind === "constellation" ? 42 : Math.max(20, n.radius + 10);
-        if (Math.hypot(mx - n.x, my - n.y) <= hitR) {
+        if (Math.hypot(mx - n.x, my - n.y) <= n.screenHitR) {
           return { node: n, edge: null };
         }
       }
 
       let closestEdge = null;
-      let minDist = 11;
+      let minDist = 12;
       for (const edge of edges) {
         const d = distanceToSegment(mx, my, edge.from.x, edge.from.y, edge.to.x, edge.to.y);
         if (d < minDist) {
@@ -805,32 +1232,78 @@
       return { node: null, edge: closestEdge };
     }
 
+    function wrapCoord(val, min, span) {
+      return ((((val - min) % span) + span) % span) + min;
+    }
+
     function drawBackground(time) {
       ctx.clearRect(0, 0, width, height);
 
-      // Kosmischer Nebel
-      for (const n of THEME.background.nebulae) {
-        const cx = n.x * width;
-        const cy = n.y * height;
-        const r = n.radius * Math.max(width, height);
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        grad.addColorStop(0, n.color);
-        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-      }
+      const motionScale = isReducedMotion ? 0 : 1;
+      const maxDim = Math.max(width, height);
 
-      // Funkelnde Hintergrundsterne
-      for (const s of bgStars) {
-        const twinkle = 0.65 + 0.35 * Math.sin(time * s.speed + s.phase);
-        ctx.fillStyle = `rgba(226, 232, 255, ${(s.alpha * twinkle).toFixed(3)})`;
+      // Mehrschichtiger kosmischer Nebel mit sanfter Drift, Atmen & Tiefen-Parallaxe
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (const n of THEME.background.nebulae) {
+        const driftX = Math.sin(time * n.speed + n.phase) * n.driftX * motionScale;
+        const driftY = Math.cos(time * n.speed * 0.82 + n.phase * 1.25) * n.driftY * motionScale;
+        const wx = (n.x + driftX) * width;
+        const wy = (n.y + driftY) * height;
+        const pos = worldToScreen(wx, wy, n.parallax);
+        const breath = 1 + Math.sin(time * (n.speed * 1.45) + n.phase) * THEME.motion.nebulaBreathAmp * motionScale;
+        const r = n.radius * maxDim * breath * pos.scale;
+
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate((n.rotation || 0) + time * THEME.motion.nebulaRotateSpeed * motionScale * (n.phase % 2 > 1 ? 1 : -1));
+        ctx.scale(n.scaleX || 1, n.scaleY || 1);
+
+        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+        for (const [offset, color] of n.stops) {
+          grad.addColorStop(offset, color);
+        }
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Zweischichtige funkelnde Hintergrundsterne mit Parallaxe & nahtlosem Wrapping
+      const pad = 40;
+      const spanX = width + pad * 2;
+      const spanY = height + pad * 2;
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+
+      for (const s of bgStars) {
+        const z = 1 + (camera.zoom - 1) * s.parallax;
+        const drift = time * s.driftSpeed * motionScale;
+        const rawWx = s.nx * width + Math.cos(s.driftAngle) * drift;
+        const rawWy = s.ny * height + Math.sin(s.driftAngle) * drift;
+
+        const rawSx = cx + (rawWx - cx - camera.x * s.parallax) * z + pointerParallaxCurrent.x * (s.parallax - 0.5);
+        const rawSy = cy + (rawWy - cy - camera.y * s.parallax) * z + pointerParallaxCurrent.y * (s.parallax - 0.5);
+        const sx = wrapCoord(rawSx, -pad, spanX);
+        const sy = wrapCoord(rawSy, -pad, spanY);
+
+        const twinkleAmp = isReducedMotion ? 0.08 : 0.35;
+        const twinkle = (1 - twinkleAmp) + twinkleAmp * Math.sin(time * s.speed + s.phase);
+        const starR = s.r * Math.min(1.45, Math.max(0.75, z));
+
+        ctx.fillStyle = `rgba(${s.tint}, ${(s.alpha * twinkle).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, starR, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
     function drawEdges(time) {
+      const pulseScale = isReducedMotion ? THEME.motion.reducedMotionPulseScale : THEME.motion.pulseSpeedFactor;
+      const zoomVisual = Math.pow(camera.zoom, 0.55);
+
       for (const edge of edges) {
         const isRelatedToFocus =
           (hoveredNode && (edge.from === hoveredNode || edge.to === hoveredNode)) ||
@@ -846,7 +1319,7 @@
 
         ctx.save();
         ctx.strokeStyle = stroke;
-        ctx.lineWidth = isRelatedToFocus ? 1.8 : 1.0;
+        ctx.lineWidth = (isRelatedToFocus ? 1.85 : 1.0) * Math.max(0.85, Math.min(1.5, zoomVisual));
         if (edge.isCompanion) {
           ctx.setLineDash([4, 6]);
         }
@@ -858,17 +1331,18 @@
 
         // Sanft wandernder Lichtimpuls in Kantenrichtung (from -> to)
         if (!edge.isCompanion || isRelatedToFocus) {
-          const speed = edge.isCompanion ? 0.16 : 0.22;
+          const speed = (edge.isCompanion ? 0.16 : 0.22) * pulseScale;
           const t = (time * speed + edge.pulseOffset) % 1;
           const px = edge.from.x + (edge.to.x - edge.from.x) * t;
           const py = edge.from.y + (edge.to.y - edge.from.y) * t;
+          const pulseR = (isRelatedToFocus ? 7 : 5) * zoomVisual;
 
-          const glow = ctx.createRadialGradient(px, py, 0, px, py, isRelatedToFocus ? 7 : 5);
+          const glow = ctx.createRadialGradient(px, py, 0, px, py, pulseR);
           glow.addColorStop(0, THEME.edges.pulseColor);
           glow.addColorStop(1, "rgba(125, 211, 252, 0)");
           ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.arc(px, py, isRelatedToFocus ? 7 : 5, 0, Math.PI * 2);
+          ctx.arc(px, py, pulseR, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -876,17 +1350,21 @@
 
     function drawGeminiConstellation(node, time, isActive) {
       const { stars, links } = THEME.geminiConstellation;
+      const offsetZoom = camera.zoom;
+      const starZoom = Math.pow(camera.zoom, 0.72);
+      const breathAmp = isReducedMotion ? 0.03 : 0.12;
+
       const pts = stars.map((s) => ({
-        x: node.x + s.dx,
-        y: node.y + s.dy,
-        r: s.r,
+        x: node.x + s.dx * offsetZoom,
+        y: node.y + s.dy * offsetZoom,
+        r: s.r * starZoom,
         name: s.name
       }));
 
       // Feine Sternbild-Linien
       ctx.save();
-      ctx.strokeStyle = isActive ? "rgba(196, 181, 253, 0.72)" : "rgba(196, 181, 253, 0.34)";
-      ctx.lineWidth = isActive ? 1.5 : 1;
+      ctx.strokeStyle = isActive ? "rgba(196, 181, 253, 0.75)" : "rgba(196, 181, 253, 0.36)";
+      ctx.lineWidth = isActive ? 1.55 : 1.05;
       for (const [a, b] of links) {
         ctx.beginPath();
         ctx.moveTo(pts[a].x, pts[a].y);
@@ -898,7 +1376,7 @@
       // Sterne des Sternbilds (Castor & Pollux strahlen am stärksten)
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
-        const pulse = 0.88 + 0.12 * Math.sin(time * 1.4 + i);
+        const pulse = (1 - breathAmp) + breathAmp * Math.sin(time * 1.35 + i);
         const haloR = p.r * (isActive ? 4.4 : 3.2);
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
         grad.addColorStop(0, i < 2 ? "#f5f3ff" : "#ddd6fe");
@@ -916,10 +1394,11 @@
       }
 
       // Beschriftung unter dem Sternbild
-      ctx.font = isActive ? "600 12.5px system-ui, sans-serif" : "500 12px system-ui, sans-serif";
-      ctx.fillStyle = isActive ? "#f5f3ff" : "rgba(221, 214, 254, 0.84)";
+      const labelSize = Math.max(11, Math.min(15.5, (isActive ? 12.8 : 12) * Math.pow(camera.zoom, 0.35)));
+      ctx.font = `${isActive ? 600 : 500} ${labelSize.toFixed(1)}px system-ui, sans-serif`;
+      ctx.fillStyle = isActive ? "#f5f3ff" : "rgba(221, 214, 254, 0.86)";
       ctx.textAlign = "center";
-      ctx.fillText("Gemini ♊", node.x, node.y + 58);
+      ctx.fillText("Gemini ♊", node.x, node.y + 58 * offsetZoom);
     }
 
     function drawNode(node, time) {
@@ -934,13 +1413,14 @@
 
       const isProto = node.status === "idee";
       const isPolar = node.kind === "about";
-      const pulse = isProto
-        ? 0.84 + 0.16 * Math.sin(time * 2.2 + node.phase)
-        : 0.94 + 0.06 * Math.sin(time * 1.1 + node.phase);
-      const r = (isProto ? node.radius * 0.82 : node.radius) * (isActive ? 1.18 : 1) * pulse;
+      const starZoom = Math.pow(camera.zoom, 0.72);
+      const pulseAmp = isReducedMotion ? 0.02 : (isProto ? 0.16 : 0.06);
+      const pulseSpeed = isProto ? 2.1 : 1.05;
+      const pulse = (1 - pulseAmp) + pulseAmp * Math.sin(time * pulseSpeed + node.phase);
+      const r = (isProto ? node.radius * 0.82 : node.radius) * starZoom * (isActive ? 1.18 : 1) * pulse;
 
       // Sanfter Lichthof
-      const glowR = r * (isActive ? 4.2 : 3.2);
+      const glowR = r * (isActive ? 4.3 : 3.3);
       const grad = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowR);
       grad.addColorStop(0, node.color);
       grad.addColorStop(0.28, node.color + "55");
@@ -952,12 +1432,13 @@
 
       // Gestrichelter Protostern-Ring bei Ideen
       if (isProto) {
+        const rot = isReducedMotion ? 0 : time * 0.24;
         ctx.save();
         ctx.strokeStyle = isActive ? "rgba(250, 204, 21, 0.85)" : "rgba(250, 204, 21, 0.42)";
         ctx.lineWidth = 1.2;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
-        ctx.arc(node.x, node.y, r + 9, time * 0.25, time * 0.25 + Math.PI * 2);
+        ctx.arc(node.x, node.y, r + 9 * starZoom, rot, rot + Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
@@ -966,7 +1447,7 @@
       if (isPolar) {
         const arm = r * 2.4;
         ctx.save();
-        ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+        ctx.strokeStyle = "rgba(248, 250, 252, 0.48)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(node.x - arm, node.y);
@@ -983,7 +1464,7 @@
         ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(node.x, node.y, r + 6, 0, Math.PI * 2);
+        ctx.arc(node.x, node.y, r + 6 * starZoom, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
@@ -1000,28 +1481,55 @@
       ctx.fill();
 
       // Label
-      ctx.font = isActive ? "600 13px system-ui, sans-serif" : "500 12px system-ui, sans-serif";
-      ctx.fillStyle = isActive ? "#ffffff" : "rgba(226, 232, 255, 0.86)";
+      const labelSize = Math.max(10.5, Math.min(16, (isActive ? 13 : 12) * Math.pow(camera.zoom, 0.35)));
+      ctx.font = `${isActive ? 600 : 500} ${labelSize.toFixed(1)}px system-ui, sans-serif`;
+      ctx.fillStyle = isActive ? "#ffffff" : "rgba(226, 232, 255, 0.88)";
       ctx.textAlign = "center";
-      ctx.fillText(node.title, node.x, node.y + r + 18);
+      ctx.fillText(node.title, node.x, node.y + r + 18 * Math.pow(camera.zoom, 0.4));
     }
 
     function render(ms) {
+      const dt = lastFrameMs ? (ms - lastFrameMs) * 0.001 : 0.016;
+      lastFrameMs = ms;
       const time = ms * 0.001;
+
+      updateCamera(dt);
+      updateNodePositions(time);
       drawBackground(time);
       drawEdges(time);
       for (const node of nodes) {
         drawNode(node, time);
       }
+
+      // Tooltip sanft mit schwebendem Stern mitführen
+      if (hoveredNode && !dragState.hasDragged && activePointers.size === 0) {
+        const starZoom = Math.pow(camera.zoom, 0.72);
+        const offsetY = hoveredNode.kind === "constellation"
+          ? 34 * camera.zoom
+          : hoveredNode.radius * starZoom + 10;
+        tooltipEl.style.left = `${hoveredNode.x}px`;
+        tooltipEl.style.top = `${hoveredNode.y - offsetY}px`;
+      }
+
       requestAnimationFrame(render);
     }
 
     function updateTooltip() {
+      if (dragState.hasDragged || activePointers.size > 0) {
+        tooltipEl.classList.remove("visible");
+        canvas.style.cursor = "grabbing";
+        return;
+      }
+
       if (hoveredNode) {
         const statusText = STATUS_LABELS[hoveredNode.status] || hoveredNode.status;
         tooltipEl.innerHTML = `${escapeHtml(hoveredNode.title)}<span class="tip-sub">${escapeHtml(statusText)}</span>`;
+        const starZoom = Math.pow(camera.zoom, 0.72);
+        const offsetY = hoveredNode.kind === "constellation"
+          ? 34 * camera.zoom
+          : hoveredNode.radius * starZoom + 10;
         tooltipEl.style.left = `${hoveredNode.x}px`;
-        tooltipEl.style.top = `${hoveredNode.y - hoveredNode.radius - 8}px`;
+        tooltipEl.style.top = `${hoveredNode.y - offsetY}px`;
         tooltipEl.classList.add("visible");
         canvas.style.cursor = "pointer";
       } else if (hoveredEdge) {
@@ -1032,7 +1540,7 @@
         canvas.style.cursor = "help";
       } else {
         tooltipEl.classList.remove("visible");
-        canvas.style.cursor = "default";
+        canvas.style.cursor = "grab";
       }
     }
 
@@ -1135,7 +1643,10 @@
       panelBodyEl.querySelectorAll(".neighbor-chip").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = nodes.find((n) => n.normalizedId === btn.dataset.target);
-          if (target) openPanel(target);
+          if (target) {
+            focusNodeIfOffscreen(target);
+            openPanel(target);
+          }
         });
       });
 
@@ -1159,39 +1670,220 @@
       imprintModalEl.setAttribute("aria-hidden", "true");
     }
 
-    canvas.addEventListener("mousemove", (ev) => {
-      mouse.x = ev.clientX;
-      mouse.y = ev.clientY;
-      const hit = hitTest(mouse.x, mouse.y);
-      hoveredNode = hit.node;
-      hoveredEdge = hit.edge;
-      updateTooltip();
-    });
+    function getPinchMetrics() {
+      const pts = Array.from(activePointers.values());
+      const a = pts[0];
+      const b = pts[1];
+      return {
+        dist: Math.hypot(b.x - a.x, b.y - a.y),
+        midX: (a.x + b.x) * 0.5,
+        midY: (a.y + b.y) * 0.5
+      };
+    }
 
-    canvas.addEventListener("mouseleave", () => {
-      hoveredNode = null;
-      hoveredEdge = null;
-      updateTooltip();
-    });
+    canvas.addEventListener("pointerdown", (ev) => {
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
 
-    canvas.addEventListener("click", (ev) => {
-      const hit = hitTest(ev.clientX, ev.clientY);
-      if (hit.node) {
-        openPanel(hit.node);
-      } else {
-        closePanel();
+      canvas.setPointerCapture(ev.pointerId);
+      activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, type: ev.pointerType });
+
+      if (activePointers.size === 1) {
+        dragState.startX = ev.clientX;
+        dragState.startY = ev.clientY;
+        dragState.lastX = ev.clientX;
+        dragState.lastY = ev.clientY;
+        dragState.hasDragged = false;
+        dragState.wasPinching = false;
+        dragState.vx = 0;
+        dragState.vy = 0;
+        dragState.lastMoveMs = performance.now();
+      } else if (activePointers.size === 2) {
+        const pinch = getPinchMetrics();
+        dragState.wasPinching = true;
+        dragState.hasDragged = true;
+        dragState.pinchDist = Math.max(1, pinch.dist);
+        dragState.pinchMidX = pinch.midX;
+        dragState.pinchMidY = pinch.midY;
+        dragState.vx = 0;
+        dragState.vy = 0;
+        canvas.classList.add("is-dragging");
+        updateTooltip();
       }
     });
+
+    canvas.addEventListener("pointermove", (ev) => {
+      mouse.x = ev.clientX;
+      mouse.y = ev.clientY;
+
+      // Dezente Tiefen-Parallaxe bei Mausbewegung
+      if (ev.pointerType === "mouse" && !isReducedMotion) {
+        const normX = (ev.clientX / Math.max(width, 1) - 0.5) * 2;
+        const normY = (ev.clientY / Math.max(height, 1) - 0.5) * 2;
+        pointerParallaxTarget.x = -normX * THEME.motion.pointerParallax;
+        pointerParallaxTarget.y = -normY * THEME.motion.pointerParallax;
+      }
+
+      if (activePointers.has(ev.pointerId)) {
+        activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, type: ev.pointerType });
+
+        if (activePointers.size === 2) {
+          const pinch = getPinchMetrics();
+          const panDx = pinch.midX - dragState.pinchMidX;
+          const panDy = pinch.midY - dragState.pinchMidY;
+          camera.targetX -= panDx / camera.zoom;
+          camera.targetY -= panDy / camera.zoom;
+
+          if (dragState.pinchDist > 10 && pinch.dist > 10) {
+            const zoomFactor = pinch.dist / dragState.pinchDist;
+            zoomAtPoint(zoomFactor, pinch.midX, pinch.midY);
+          }
+
+          dragState.pinchDist = Math.max(1, pinch.dist);
+          dragState.pinchMidX = pinch.midX;
+          dragState.pinchMidY = pinch.midY;
+          clampCameraTarget();
+          return;
+        }
+
+        if (activePointers.size === 1) {
+          const totalDist = Math.hypot(ev.clientX - dragState.startX, ev.clientY - dragState.startY);
+          if (!dragState.hasDragged && totalDist >= THEME.camera.dragThreshold) {
+            dragState.hasDragged = true;
+            canvas.classList.add("is-dragging");
+            updateTooltip();
+          }
+
+          if (dragState.hasDragged) {
+            const dx = ev.clientX - dragState.lastX;
+            const dy = ev.clientY - dragState.lastY;
+            const worldDx = -dx / camera.zoom;
+            const worldDy = -dy / camera.zoom;
+
+            camera.targetX += worldDx;
+            camera.targetY += worldDy;
+            clampCameraTarget();
+
+            dragState.vx = dragState.vx * 0.45 + worldDx * 0.55;
+            dragState.vy = dragState.vy * 0.45 + worldDy * 0.55;
+            dragState.lastMoveMs = performance.now();
+          }
+
+          dragState.lastX = ev.clientX;
+          dragState.lastY = ev.clientY;
+          return;
+        }
+      }
+
+      // Freie Mausbewegung ohne gedrückte Taste: Hover & Tooltip
+      if (ev.pointerType === "mouse") {
+        const hit = hitTest(mouse.x, mouse.y);
+        hoveredNode = hit.node;
+        hoveredEdge = hit.edge;
+        updateTooltip();
+      }
+    });
+
+    function finishPointer(ev, isCancelled) {
+      if (!activePointers.has(ev.pointerId)) return;
+
+      const wasSinglePointer = activePointers.size === 1;
+      const pointerType = activePointers.get(ev.pointerId).type;
+      activePointers.delete(ev.pointerId);
+
+      if (canvas.hasPointerCapture(ev.pointerId)) {
+        try {
+          canvas.releasePointerCapture(ev.pointerId);
+        } catch (_) {
+          // Ignorieren, falls Browser Capture bereits freigegeben hat
+        }
+      }
+
+      if (wasSinglePointer) {
+        canvas.classList.remove("is-dragging");
+
+        if (!isCancelled) {
+          if (!dragState.hasDragged && !dragState.wasPinching) {
+            const hit = hitTest(ev.clientX, ev.clientY);
+            if (hit.node) {
+              openPanel(hit.node);
+            } else {
+              closePanel();
+            }
+          } else if (dragState.hasDragged && !dragState.wasPinching && !isReducedMotion) {
+            // Weiches Nachgleiten nur, wenn bis kurz vor dem Loslassen gezogen wurde
+            const ageMs = performance.now() - dragState.lastMoveMs;
+            if (ageMs <= THEME.camera.inertiaMaxAgeMs) {
+              camera.targetX += dragState.vx * THEME.camera.inertiaBoost;
+              camera.targetY += dragState.vy * THEME.camera.inertiaBoost;
+              clampCameraTarget();
+            }
+          }
+        }
+
+        dragState.hasDragged = false;
+        dragState.wasPinching = false;
+        dragState.vx = 0;
+        dragState.vy = 0;
+
+        if (pointerType === "mouse") {
+          const hit = hitTest(ev.clientX, ev.clientY);
+          hoveredNode = hit.node;
+          hoveredEdge = hit.edge;
+        } else {
+          hoveredNode = null;
+          hoveredEdge = null;
+        }
+        updateTooltip();
+      } else if (activePointers.size === 1) {
+        // Übergang von 2 Fingern zurück auf 1 Finger ohne Sprung
+        const remaining = Array.from(activePointers.values())[0];
+        dragState.lastX = remaining.x;
+        dragState.lastY = remaining.y;
+        dragState.vx = 0;
+        dragState.vy = 0;
+      }
+    }
+
+    canvas.addEventListener("pointerup", (ev) => finishPointer(ev, false));
+    canvas.addEventListener("pointercancel", (ev) => finishPointer(ev, true));
+
+    canvas.addEventListener("pointerleave", () => {
+      if (activePointers.size === 0) {
+        hoveredNode = null;
+        hoveredEdge = null;
+        pointerParallaxTarget.x = 0;
+        pointerParallaxTarget.y = 0;
+        updateTooltip();
+      }
+    });
+
+    canvas.addEventListener("wheel", (ev) => {
+      ev.preventDefault();
+      // Einheitliche Normalisierung für Mausrad & Trackpad
+      let delta = ev.deltaY;
+      if (ev.deltaMode === 1) delta *= 16;
+      else if (ev.deltaMode === 2) delta *= 120;
+      const clampedDelta = Math.max(-180, Math.min(180, delta));
+      const factor = Math.exp(-clampedDelta * THEME.camera.wheelZoomSensitivity);
+      zoomAtPoint(factor, ev.clientX, ev.clientY);
+    }, { passive: false });
 
     document.getElementById("panel-close").addEventListener("click", closePanel);
     document.getElementById("btn-about").addEventListener("click", () => {
       const about = nodes.find((n) => n.kind === "about");
-      if (about) openPanel(about);
+      if (about) {
+        focusNodeIfOffscreen(about);
+        openPanel(about);
+      }
     });
     document.getElementById("btn-gemini").addEventListener("click", () => {
       const gemini = nodes.find((n) => n.kind === "constellation");
-      if (gemini) openPanel(gemini);
+      if (gemini) {
+        focusNodeIfOffscreen(gemini);
+        openPanel(gemini);
+      }
     });
+    btnResetViewEl.addEventListener("click", resetCamera);
     document.getElementById("btn-imprint").addEventListener("click", openImprint);
     document.getElementById("imprint-close").addEventListener("click", closeImprint);
     imprintModalEl.addEventListener("click", (ev) => {
@@ -1202,6 +1894,23 @@
       if (ev.key === "Escape") {
         closeImprint();
         closePanel();
+        return;
+      }
+
+      // Keine Shortcuts abfangen, wenn Modifiers aktiv sind oder ein Eingabefeld fokussiert ist
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (ev.key === "0" || ev.key === "r" || ev.key === "R") {
+        ev.preventDefault();
+        resetCamera();
+      } else if (ev.key === "+" || ev.key === "=") {
+        ev.preventDefault();
+        zoomAtPoint(THEME.camera.keyZoomFactor, width * 0.5, height * 0.5);
+      } else if (ev.key === "-") {
+        ev.preventDefault();
+        zoomAtPoint(1 / THEME.camera.keyZoomFactor, width * 0.5, height * 0.5);
       }
     });
 
