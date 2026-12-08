@@ -1,0 +1,21 @@
+---
+kind: app
+lang: de
+status: aktiv
+title: SchreibmaschinePY
+subtitle: Ablenkungsfreie Schreibwerkstatt mit Typst-Export & Plugin-API
+repo: nonoma66-byte/Schreibmaschine
+license: MIT
+year: 2025
+weight: 5
+coords:
+  x: 0.16
+  y: 0.56
+---
+
+== Überblick ==
+**SchreibmaschinePY** ist das Fundament der Werkzeugfamilie: eine offene, textbasierte Schreibwerkstatt für Bücher, Artikel und Dokumente ohne proprietäre Binärformate.
+
+Mit #Sprache{Python}, #Stack{PySide6}, #Stack{Typst} und #Plattform{Desktop} bildet ihre modulare Plugin-Architektur den Ursprung für alle weiteren Werkzeuge im Kosmos.
+
+> Leitgedanke: Schreiben in reinem Klartext – Satz und Typografie übernimmt eine saubere Export-Pipeline.

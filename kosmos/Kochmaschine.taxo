@@ -1,0 +1,24 @@
+---
+kind: app
+lang: de
+status: aktiv
+parent: SchreibmaschinePY
+title: Kochmaschine
+subtitle: Offene Rezept-Werkstatt auf Basis von Cooklang & Warenkunde
+repo: nonoma66-byte/Kochmaschine
+license: MIT
+year: 2026
+weight: 4
+coords:
+  x: 0.34
+  y: 0.42
+---
+
+== Überblick ==
+**Kochmaschine** überträgt das Klartext-Prinzip in die Küche: Rezepte werden menschenlesbar in Cooklang gepflegt, versioniert und als druckreife Kochbücher exportiert.
+
+Technisch nutzt sie #Sprache{Python}, #Stack{PySide6}, #Stack{Cooklang} und #Plattform{Desktop}.
+
+&BautAuf{SchreibmaschinePY}
+
+> Brücke: Aus dem Wunsch nach einer strukturierten Warenkunde für Zutaten und Gewürze entstand direkt die Idee zu TaxoLang.

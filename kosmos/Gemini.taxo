@@ -1,0 +1,24 @@
+---
+kind: constellation
+lang: de
+status: aktiv
+title: Sternbild Gemini (♊)
+subtitle: Eine-KI-ein-Mann-Projekt – Developed by Gemini and a Human
+year: 2026
+weight: 4
+coords:
+  x: 0.84
+  y: 0.20
+---
+
+== Castor & Pollux ==
+Alle Projekte dieser Werkzeugfamilie entstehen im engen Tandem zwischen Mensch und KI nach dem **Spec-Driven-Development**-Prinzip: Zuerst entsteht gemeinsam eine klare Spezifikation, danach folgen kleine, testbare Schritte im Code.
+
+Die beiden Leitsterne **Castor & Pollux** stehen symbolisch für diese Zusammenarbeit (#Prinzip{Mensch & KI}, #Prinzip{Spec-Driven}, #Stack{Gemini}).
+
+&Begleitet{SchreibmaschinePY}
+&Begleitet{Kochmaschine}
+&Begleitet{TaxoLang}
+&Begleitet{Screenmaschine}
+
+> Idee: Gute Werkzeuge entstehen, wenn fachliche Praxis und KI-Unterstützung auf offenen Standards aufbauen.

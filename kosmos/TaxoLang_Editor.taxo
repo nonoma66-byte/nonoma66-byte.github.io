@@ -1,0 +1,24 @@
+---
+kind: app
+lang: de
+status: prototyp
+parent: TaxoLang
+title: TaxoLang-Editor
+subtitle: Grafische Werkstatt für Sammlungen, Stammbäume & Medien-Zuordnung
+license: MIT
+year: 2026
+weight: 3
+coords:
+  x: 0.67
+  y: 0.31
+---
+
+== Überblick ==
+Der **TaxoLang-Editor** bringt die Stärken von SchreibmaschinePY und TaxoLang zusammen: komfortables Bearbeiten von `.taxo`-Sammlungen, Live-Prüfung per `taxo check`, Stammbaum-Ansicht und saubere Medien-Zuordnung ohne kaputte Pfade.
+
+Geplant mit #Sprache{Python}, #Stack{PySide6}, #Stack{PyO3} und #Plattform{Desktop}.
+
+&BautAuf{SchreibmaschinePY}
+&Nutzt{TaxoLang}
+
+> Fokus: Komfort einer Desktop-App bei voller Bewahrung der offenen Klartext-Dateien im Dateisystem.

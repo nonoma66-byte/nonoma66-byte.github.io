@@ -1,0 +1,25 @@
+---
+kind: concept
+lang: de
+status: idee
+parent: TaxoLang
+title: Screenmaschine
+subtitle: Textbasierte Präsentations-Werkstatt & HTML5-Bühnen-Engine
+repo: nonoma66-byte/Screenmaschine
+license: MIT
+year: 2026
+weight: 4
+coords:
+  x: 0.78
+  y: 0.57
+---
+
+== Überblick ==
+**Screenmaschine** befreit Vorträge von starren Folienstapeln: Einblendungen liegen als `.taxo`-Dateien vor, laufen ohne Installation im Browser – linear entlang des Roten Fadens oder nicht-linear im Exkurs – samt Dual-Screen-Regiepult und Typst-PDF-Export.
+
+Entsteht auf Basis von #Sprache{HTML/JS}, #Stack{Canvas}, #Stack{Typst} und #Plattform{Web & Desktop}.
+
+&BautAuf{SchreibmaschinePY}
+&Nutzt{TaxoLang}
+
+> Protostern: Dieser interaktive Projekt-Kosmos ist gleichzeitig der Phase-1-Prototyp der Screenmaschine-Bühnen-Engine.

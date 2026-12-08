@@ -1,0 +1,20 @@
+---
+kind: about
+lang: de
+status: aktiv
+title: Über mich
+subtitle: Polarstern – Klartext, Langzeitstabilität & offene Werkzeuge
+homepage: https://github.com/nonoma66-byte
+year: 2026
+weight: 4
+coords:
+  x: 0.14
+  y: 0.17
+---
+
+== Motivation ==
+Ich entwickle offene Werkzeuge für Texte, Sammlungen, Rezepte und Vorträge, die auch in Jahrzehnten noch lesbar bleiben – ohne Software-Lock-in und ohne proprietäre Binärcontainer.
+
+Leitprinzipien im Kosmos sind #Prinzip{Klartext zuerst}, #Prinzip{Open Source} und #Prinzip{Spec-Driven}.
+
+> Polarstern: Jeder Punkt in diesem Sternenhimmel ist eine einfache `.taxo`-Textdatei in Git.

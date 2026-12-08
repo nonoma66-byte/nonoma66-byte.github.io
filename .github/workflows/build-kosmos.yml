@@ -1,0 +1,64 @@
+name: Build & Deploy Kosmos
+
+# Validiert alle .taxo-Dateien mit dem statischen TaxoLang-Linux-Binary (v0.1.1),
+# erzeugt data/kosmos.json und veröffentlicht die Seite automatisch auf GitHub Pages.
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Nächtlicher Lauf für künftige Live-Metadaten-Anreicherung
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Kosmos bauen & auf GitHub Pages veröffentlichen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: TaxoLang CLI v0.1.1 (statisches Linux-Binary) laden
+        shell: bash
+        run: |
+          curl -sSL https://github.com/nonoma66-byte/TaxoLang/releases/download/v0.1.1/taxo-x86_64-unknown-linux-musl.tar.gz \
+            | tar -xz
+          chmod +x taxo
+          sudo mv taxo /usr/local/bin/taxo
+          taxo --version
+
+      - name: Kosmos-Dateien streng validieren
+        shell: bash
+        run: taxo check kosmos/ --strict
+
+      - name: Website-Artefakt & kosmos.json bauen
+        shell: bash
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/index.html
+          if [ -d kosmos ]; then
+            cp -r kosmos _site/kosmos
+          fi
+          taxo parse kosmos/ > _site/data/kosmos.json
+          echo "kosmos.json erzeugt ($(wc -c < _site/data/kosmos.json) Bytes)"
+
+      - name: GitHub-Pages-Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4

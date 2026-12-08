@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projekt-Kosmos · TaxoLang, SchreibmaschinePY, Kochmaschine & Screenmaschine</title>
+  <meta name="description" content="Interaktive Evolutionskarte einer offenen, textbasierten Werkzeugfamilie – angetrieben von TaxoLang." />
+  <style>
+    /* Zentrale Theme-Variablen (Brücke zur Screenmaschine-Engine) */
+    :root {
+      --sm-bg-deep: #040712;
+      --sm-bg-mid: #0a1026;
+      --sm-panel-bg: rgba(10, 16, 36, 0.78);
+      --sm-panel-border: rgba(148, 179, 255, 0.22);
+      --sm-text-primary: #eef2ff;
+      --sm-text-muted: #9aa7c7;
+      --sm-accent: #7dd3fc;
+      --sm-accent-warm: #f59e0b;
+      --sm-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --sm-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --sm-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sm-radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, var(--sm-bg-mid) 0%, var(--sm-bg-deep) 78%);
+      color: var(--sm-text-primary);
+      font-family: var(--sm-font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #kosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: default;
+    }
+
+    /* Ruhige Kopfzeile oben links */
+    .hud-top-left {
+      position: fixed;
+      top: 20px;
+      left: 22px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--sm-text-primary);
+      text-shadow: 0 2px 18px rgba(125, 211, 252, 0.28);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--sm-text-muted);
+    }
+
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      appearance: none;
+      border: 1px solid var(--sm-panel-border);
+      background: rgba(12, 19, 42, 0.62);
+      color: var(--sm-text-primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .hud-btn:hover,
+    .hud-btn:focus-visible {
+      background: rgba(30, 48, 96, 0.78);
+      border-color: rgba(125, 211, 252, 0.55);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    /* Dezente Legende unten links */
+    .hud-legend {
+      position: fixed;
+      left: 22px;
+      bottom: 18px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--sm-text-muted);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Impressum-Link unten rechts */
+    .imprint-trigger {
+      position: fixed;
+      right: 20px;
+      bottom: 16px;
+      z-index: 10;
+      border: none;
+      background: transparent;
+      color: rgba(186, 200, 232, 0.55);
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .imprint-trigger:hover,
+    .imprint-trigger:focus-visible {
+      color: var(--sm-text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
+    }
+
+    /* Ruhiger Hover-Tooltip für Sterne und Kanten */
+    .hover-tooltip {
+      position: fixed;
+      z-index: 15;
+      pointer-events: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(8, 13, 30, 0.88);
+      border: 1px solid rgba(148, 179, 255, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.8rem;
+      color: var(--sm-text-primary);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translate(-50%, -120%);
+      transition: opacity 0.14s ease;
+      white-space: nowrap;
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hover-tooltip.visible {
+      opacity: 1;
+    }
+
+    .hover-tooltip .tip-sub {
+      color: var(--sm-text-muted);
+      font-size: 0.74rem;
+      margin-left: 6px;
+    }
+
+    /* Schwebendes Glassmorphism-Info-Panel */
+    .info-panel {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      bottom: 54px;
+      width: min(410px, calc(100vw - 32px));
+      z-index: 20;
+      background: var(--sm-panel-bg);
+      border: 1px solid var(--sm-panel-border);
+      border-radius: var(--sm-radius);
+      box-shadow: var(--sm-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(24px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .info-panel.open {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .panel-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid rgba(148, 179, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+
+    .panel-subtitle {
+      margin: 5px 0 0;
+      font-size: 0.86rem;
+      color: var(--sm-text-muted);
+      line-height: 1.4;
+    }
+
+    .panel-close {
+      appearance: none;
+      border: 1px solid rgba(148, 179, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sm-text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .panel-close:hover {
+      color: var(--sm-text-primary);
+      border-color: rgba(125, 211, 252, 0.5);
+    }
+
+    .panel-body {
+      padding: 16px 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 179, 255, 0.22);
+      background: rgba(148, 179, 255, 0.08);
+      color: #dbe7ff;
+    }
+
+    .badge.status-aktiv {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+    }
+
+    .badge.status-prototyp {
+      border-color: rgba(96, 165, 250, 0.45);
+      background: rgba(59, 130, 246, 0.14);
+      color: #bfdbfe;
+    }
+
+    .badge.status-idee {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: rgba(234, 179, 8, 0.14);
+      color: #fef08a;
+    }
+
+    .panel-section h3 {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sm-accent);
+    }
+
+    .panel-section p {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: #dfe7fb;
+    }
+
+    .panel-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-note {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--sm-accent);
+      background: rgba(125, 211, 252, 0.07);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #cdd9f4;
+    }
+
+    .panel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 550;
+      color: #061021;
+      background: linear-gradient(135deg, #93c5fd, #7dd3fc);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .neighbor-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .neighbor-chip {
+      appearance: none;
+      border: 1px solid rgba(148, 179, 255, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sm-text-primary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .neighbor-chip:hover {
+      border-color: rgba(125, 211, 252, 0.65);
+      background: rgba(125, 211, 252, 0.12);
+    }
+
+    .neighbor-chip .rel-tag {
+      color: var(--sm-text-muted);
+      margin-right: 4px;
+    }
+
+    .panel-footer-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 179, 255, 0.12);
+      font-size: 0.74rem;
+      font-family: var(--sm-font-mono);
+      color: var(--sm-text-muted);
+    }
+
+    /* Impressum-Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(2, 5, 14, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(520px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: rgba(10, 16, 36, 0.94);
+      border: 1px solid var(--sm-panel-border);
+      border-radius: var(--sm-radius);
+      box-shadow: var(--sm-shadow);
+      padding: 22px 24px;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .modal-card p {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #d6e0f8;
+    }
+
+    @media (max-width: 640px) {
+      .info-panel {
+        top: auto;
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 70vh;
+      }
+
+      .hud-legend {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="kosmos-canvas" aria-label="Interaktiver Projekt-Kosmos"></canvas>
+
+  <header class="hud-top-left">
+    <div>
+      <h1 class="brand-title">Projekt-Kosmos</h1>
+      <p class="brand-sub">Offene Klartext-Werkzeuge · angetrieben durch TaxoLang</p>
+    </div>
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="btn-about">★ Über mich</button>
+      <button type="button" class="hud-btn" id="btn-gemini">♊ Sternbild Gemini</button>
+    </div>
+  </header>
+
+  <div class="hud-legend" aria-hidden="true">
+    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Rust</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#60a5fa"></span>Python</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#facc15"></span>HTML/JS</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#e2e8f0"></span>Konzept / Polarstern</span>
+  </div>
+
+  <button type="button" class="imprint-trigger" id="btn-imprint">Impressum</button>
+
+  <div class="hover-tooltip" id="hover-tooltip" role="status" aria-live="polite"></div>
+
+  <aside class="info-panel" id="info-panel" aria-hidden="true">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title" id="panel-title"></h2>
+        <p class="panel-subtitle" id="panel-subtitle"></p>
+      </div>
+      <button type="button" class="panel-close" id="panel-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="imprint-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="imprint-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <h2 id="imprint-heading">Impressum & Hinweise</h2>
+        <button type="button" class="panel-close" id="imprint-close" aria-label="Schließen">✕</button>
+      </div>
+      <p><strong>Angaben gemäß § 5 DDG (Privates Open-Source-Projekt):</strong></p>
+      <p>
+        Sven Hertel<br />
+        GitHub: <a href="https://github.com/nonoma66-byte" target="_blank" rel="noopener" style="color:#7dd3fc">github.com/nonoma66-byte</a><br />
+        <span style="color:#9aa7c7;font-size:0.82rem;">(Hinweis: Bei Bedarf hier noch ladungsfähige Anschrift & Kontakt-E-Mail ergänzen.)</span>
+      </p>
+      <p>
+        <strong>Datenschutz:</strong> Diese Seite wird statisch über GitHub Pages bereitgestellt. Sie setzt keine Cookies, bindet keine externen Schriftarten oder Tracking-Skripte ein und verarbeitet alle Daten lokal im Browser.
+      </p>
+      <p style="color:#9aa7c7;font-size:0.8rem;">
+        Datenquelle: <code>kosmos/*.taxo</code> → automatisch gebaut mit <strong>TaxoLang</strong>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /**
+     * Zentrales THEME-Objekt (Phase-1-Brücke zur Screenmaschine).
+     * Sämtliche visuellen Parameter sind vom Canvas-Code entkoppelt und lassen sich
+     * später durch theme.json ("kosmos", "editorial", "institution") austauschen.
+     */
+    const THEME = {
+      name: "kosmos",
+      background: {
+        starCount: 220,
+        nebulae: [
+          { x: 0.24, y: 0.48, radius: 0.36, color: "rgba(37, 99, 235, 0.08)" },
+          { x: 0.62, y: 0.45, radius: 0.34, color: "rgba(139, 92, 246, 0.08)" },
+          { x: 0.80, y: 0.24, radius: 0.26, color: "rgba(56, 189, 248, 0.07)" }
+        ]
+      },
+      starColors: {
+        rust: "#f59e0b",
+        python: "#60a5fa",
+        "html/js": "#facc15",
+        about: "#f8fafc",
+        constellation: "#c4b5fd",
+        default: "#e2e8f0"
+      },
+      edges: {
+        defaultColor: "rgba(148, 179, 255, 0.26)",
+        highlightColor: "rgba(125, 211, 252, 0.82)",
+        companionColor: "rgba(196, 181, 253, 0.14)",
+        companionHighlight: "rgba(196, 181, 253, 0.62)",
+        pulseColor: "#e0f2fe",
+        labels: {
+          BautAuf: "baut auf",
+          InspiriertVon: "inspiriert von",
+          LiefertDaten: "liefert Daten für",
+          Nutzt: "nutzt",
+          Begleitet: "begleitet"
+        }
+      },
+      geminiConstellation: {
+        // Relative Offsets um den Ankerpunkt von Gemini.taxo (Castor & Pollux oben)
+        stars: [
+          { name: "Castor", dx: -24, dy: -22, r: 4.8 },
+          { name: "Pollux", dx: 22, dy: -16, r: 5.4 },
+          { name: "Mebsuta", dx: -30, dy: 8, r: 2.4 },
+          { name: "Wasat", dx: 12, dy: 12, r: 2.5 },
+          { name: "Mekbuda", dx: -16, dy: 34, r: 2.2 },
+          { name: "Alhena", dx: 24, dy: 40, r: 3.1 }
+        ],
+        links: [
+          [0, 1], [0, 2], [2, 4], [1, 3], [3, 5], [2, 3]
+        ]
+      }
+    };
+
+    const STATUS_LABELS = {
+      aktiv: "Aktiv",
+      prototyp: "Prototyp",
+      idee: "Idee · Protostern",
+      archiviert: "Archiviert"
+    };
+
+    const KIND_LABELS = {
+      app: "Anwendung",
+      cli: "CLI-Werkzeug",
+      format: "Format & Kern",
+      library: "Bibliothek",
+      concept: "Konzept",
+      cluster: "Cluster",
+      about: "Polarstern",
+      constellation: "Sternbild"
+    };
+
+    // Minimaler Offline-Fallback, falls index.html direkt über file:// ohne Webserver geöffnet wird
+    const FALLBACK_DATA = {
+      profile: "kosmos",
+      documents: [
+        {
+          id: "Ueber_mich",
+          normalized_id: "ueber_mich",
+          path: "Ueber_mich.taxo",
+          meta: { kind: "about", lang: "de", status: "aktiv", title: "Über mich", subtitle: "Polarstern – Klartext & offene Werkzeuge", homepage: "https://github.com/nonoma66-byte", weight: 4, coords: { x: 0.14, y: 0.17 } },
+          sections: [{ title: "Hinweis", blocks: [{ type: "paragraph", nodes: [{ type: "text", text: "Lokale Offline-Vorschau aktiv. Auf GitHub Pages oder über einen lokalen Webserver wird automatisch data/kosmos.json geladen." }] }] }]
+        },
+        {
+          id: "TaxoLang",
+          normalized_id: "taxolang",
+          path: "TaxoLang.taxo",
+          meta: { kind: "format", lang: "de", status: "aktiv", title: "TaxoLang", subtitle: "Profilbasiertes Klartext-Format & Rust-CLI", repo: "nonoma66-byte/TaxoLang", weight: 5, coords: { x: 0.53, y: 0.50 } },
+          sections: [{ title: "Überblick", blocks: [{ type: "paragraph", nodes: [{ type: "attribute", key: "Sprache", value: "Rust" }] }] }]
+        }
+      ]
+    };
+
+    const canvas = document.getElementById("kosmos-canvas");
+    const ctx = canvas.getContext("2d");
+    const tooltipEl = document.getElementById("hover-tooltip");
+    const panelEl = document.getElementById("info-panel");
+    const panelTitleEl = document.getElementById("panel-title");
+    const panelSubtitleEl = document.getElementById("panel-subtitle");
+    const panelBodyEl = document.getElementById("panel-body");
+    const imprintModalEl = document.getElementById("imprint-modal");
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let bgStars = [];
+    let nodes = [];
+    let edges = [];
+    let hoveredNode = null;
+    let hoveredEdge = null;
+    let selectedNode = null;
+    let mouse = { x: -9999, y: -9999 };
+
+    function normalizeId(text) {
+      return String(text || "").trim().replace(/[\s-]+/g, "_").toLowerCase();
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatInlineMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`(.+?)`/g, "<code>$1</code>");
+    }
+
+    function extractAttributesAndRelations(doc) {
+      const attributes = [];
+      const relations = [];
+
+      for (const section of doc.sections || []) {
+        for (const block of section.blocks || []) {
+          for (const node of block.nodes || []) {
+            if (node.type === "attribute") {
+              attributes.push(node);
+            } else if (node.type === "relation" && node.target) {
+              relations.push({
+                relationType: node.relation_type,
+                targetRaw: node.target,
+                targetId: normalizeId(node.target)
+              });
+            }
+          }
+        }
+      }
+
+      return { attributes, relations };
+    }
+
+    function resolveStarColor(doc, attributes) {
+      const kind = doc.meta?.kind;
+      if (kind === "about") return THEME.starColors.about;
+      if (kind === "constellation") return THEME.starColors.constellation;
+
+      const langAttr = attributes.find((a) => a.key.toLowerCase() === "sprache" && a.value);
+      if (langAttr) {
+        const key = langAttr.value.trim().toLowerCase();
+        if (THEME.starColors[key]) return THEME.starColors[key];
+      }
+      return THEME.starColors.default;
+    }
+
+    function buildGraph(data) {
+      const docs = data.documents || [];
+      const byNormId = new Map();
+
+      nodes = docs.map((doc, idx) => {
+        const { attributes, relations } = extractAttributesAndRelations(doc);
+        const coords = doc.meta?.coords || {};
+        const fallbackAngle = (idx / Math.max(docs.length, 1)) * Math.PI * 2;
+        const nx = typeof coords.x === "number" ? coords.x : 0.5 + Math.cos(fallbackAngle) * 0.28;
+        const ny = typeof coords.y === "number" ? coords.y : 0.5 + Math.sin(fallbackAngle) * 0.22;
+        const weight = Number(doc.meta?.weight) || 3;
+
+        const item = {
+          id: doc.id,
+          normalizedId: doc.normalized_id || normalizeId(doc.id),
+          doc,
+          title: doc.meta?.title || doc.id.replace(/_/g, " "),
+          subtitle: doc.meta?.subtitle || "",
+          kind: doc.meta?.kind || "app",
+          status: doc.meta?.status || "aktiv",
+          weight,
+          nx,
+          ny,
+          x: 0,
+          y: 0,
+          radius: 5 + weight * 1.9,
+          color: resolveStarColor(doc, attributes),
+          attributes,
+          relations,
+          phase: Math.random() * Math.PI * 2
+        };
+
+        byNormId.set(item.normalizedId, item);
+        return item;
+      });
+
+      edges = [];
+      for (const source of nodes) {
+        for (const rel of source.relations) {
+          const target = byNormId.get(rel.targetId);
+          if (!target || target === source) continue;
+          edges.push({
+            from: source,
+            to: target,
+            relationType: rel.relationType,
+            label: THEME.edges.labels[rel.relationType] || rel.relationType,
+            isCompanion: rel.relationType === "Begleitet",
+            pulseOffset: Math.random()
+          });
+        }
+      }
+
+      layoutNodes();
+    }
+
+    function layoutNodes() {
+      const padX = Math.max(54, width * 0.08);
+      const padY = Math.max(76, height * 0.11);
+      const usableW = Math.max(200, width - padX * 2);
+      const usableH = Math.max(200, height - padY * 2);
+
+      for (const node of nodes) {
+        node.x = padX + node.nx * usableW;
+        node.y = padY + node.ny * usableH;
+      }
+    }
+
+    function initBackgroundStars() {
+      bgStars = [];
+      for (let i = 0; i < THEME.background.starCount; i++) {
+        bgStars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.45 + 0.35,
+          alpha: Math.random() * 0.55 + 0.15,
+          speed: Math.random() * 0.9 + 0.25,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initBackgroundStars();
+      layoutNodes();
+    }
+
+    function distanceToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function hitTest(mx, my) {
+      for (let i = nodes.length - 1; i >= 0; i--) {
+        const n = nodes[i];
+        const hitR = n.kind === "constellation" ? 42 : Math.max(20, n.radius + 10);
+        if (Math.hypot(mx - n.x, my - n.y) <= hitR) {
+          return { node: n, edge: null };
+        }
+      }
+
+      let closestEdge = null;
+      let minDist = 11;
+      for (const edge of edges) {
+        const d = distanceToSegment(mx, my, edge.from.x, edge.from.y, edge.to.x, edge.to.y);
+        if (d < minDist) {
+          minDist = d;
+          closestEdge = edge;
+        }
+      }
+      return { node: null, edge: closestEdge };
+    }
+
+    function drawBackground(time) {
+      ctx.clearRect(0, 0, width, height);
+
+      // Kosmischer Nebel
+      for (const n of THEME.background.nebulae) {
+        const cx = n.x * width;
+        const cy = n.y * height;
+        const r = n.radius * Math.max(width, height);
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        grad.addColorStop(0, n.color);
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // Funkelnde Hintergrundsterne
+      for (const s of bgStars) {
+        const twinkle = 0.65 + 0.35 * Math.sin(time * s.speed + s.phase);
+        ctx.fillStyle = `rgba(226, 232, 255, ${(s.alpha * twinkle).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawEdges(time) {
+      for (const edge of edges) {
+        const isRelatedToFocus =
+          (hoveredNode && (edge.from === hoveredNode || edge.to === hoveredNode)) ||
+          (selectedNode && (edge.from === selectedNode || edge.to === selectedNode)) ||
+          hoveredEdge === edge;
+
+        let stroke;
+        if (edge.isCompanion) {
+          stroke = isRelatedToFocus ? THEME.edges.companionHighlight : THEME.edges.companionColor;
+        } else {
+          stroke = isRelatedToFocus ? THEME.edges.highlightColor : THEME.edges.defaultColor;
+        }
+
+        ctx.save();
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = isRelatedToFocus ? 1.8 : 1.0;
+        if (edge.isCompanion) {
+          ctx.setLineDash([4, 6]);
+        }
+        ctx.beginPath();
+        ctx.moveTo(edge.from.x, edge.from.y);
+        ctx.lineTo(edge.to.x, edge.to.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Sanft wandernder Lichtimpuls in Kantenrichtung (from -> to)
+        if (!edge.isCompanion || isRelatedToFocus) {
+          const speed = edge.isCompanion ? 0.16 : 0.22;
+          const t = (time * speed + edge.pulseOffset) % 1;
+          const px = edge.from.x + (edge.to.x - edge.from.x) * t;
+          const py = edge.from.y + (edge.to.y - edge.from.y) * t;
+
+          const glow = ctx.createRadialGradient(px, py, 0, px, py, isRelatedToFocus ? 7 : 5);
+          glow.addColorStop(0, THEME.edges.pulseColor);
+          glow.addColorStop(1, "rgba(125, 211, 252, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(px, py, isRelatedToFocus ? 7 : 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawGeminiConstellation(node, time, isActive) {
+      const { stars, links } = THEME.geminiConstellation;
+      const pts = stars.map((s) => ({
+        x: node.x + s.dx,
+        y: node.y + s.dy,
+        r: s.r,
+        name: s.name
+      }));
+
+      // Feine Sternbild-Linien
+      ctx.save();
+      ctx.strokeStyle = isActive ? "rgba(196, 181, 253, 0.72)" : "rgba(196, 181, 253, 0.34)";
+      ctx.lineWidth = isActive ? 1.5 : 1;
+      for (const [a, b] of links) {
+        ctx.beginPath();
+        ctx.moveTo(pts[a].x, pts[a].y);
+        ctx.lineTo(pts[b].x, pts[b].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Sterne des Sternbilds (Castor & Pollux strahlen am stärksten)
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const pulse = 0.88 + 0.12 * Math.sin(time * 1.4 + i);
+        const haloR = p.r * (isActive ? 4.4 : 3.2);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
+        grad.addColorStop(0, i < 2 ? "#f5f3ff" : "#ddd6fe");
+        grad.addColorStop(0.35, "rgba(196, 181, 253, 0.42)");
+        grad.addColorStop(1, "rgba(196, 181, 253, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.62 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Beschriftung unter dem Sternbild
+      ctx.font = isActive ? "600 12.5px system-ui, sans-serif" : "500 12px system-ui, sans-serif";
+      ctx.fillStyle = isActive ? "#f5f3ff" : "rgba(221, 214, 254, 0.84)";
+      ctx.textAlign = "center";
+      ctx.fillText("Gemini ♊", node.x, node.y + 58);
+    }
+
+    function drawNode(node, time) {
+      const isHovered = hoveredNode === node;
+      const isSelected = selectedNode === node;
+      const isActive = isHovered || isSelected;
+
+      if (node.kind === "constellation") {
+        drawGeminiConstellation(node, time, isActive);
+        return;
+      }
+
+      const isProto = node.status === "idee";
+      const isPolar = node.kind === "about";
+      const pulse = isProto
+        ? 0.84 + 0.16 * Math.sin(time * 2.2 + node.phase)
+        : 0.94 + 0.06 * Math.sin(time * 1.1 + node.phase);
+      const r = (isProto ? node.radius * 0.82 : node.radius) * (isActive ? 1.18 : 1) * pulse;
+
+      // Sanfter Lichthof
+      const glowR = r * (isActive ? 4.2 : 3.2);
+      const grad = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowR);
+      grad.addColorStop(0, node.color);
+      grad.addColorStop(0.28, node.color + "55");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gestrichelter Protostern-Ring bei Ideen
+      if (isProto) {
+        ctx.save();
+        ctx.strokeStyle = isActive ? "rgba(250, 204, 21, 0.85)" : "rgba(250, 204, 21, 0.42)";
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 9, time * 0.25, time * 0.25 + Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Dezentes Polarstern-Kreuz bei "Über mich"
+      if (isPolar) {
+        const arm = r * 2.4;
+        ctx.save();
+        ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(node.x - arm, node.y);
+        ctx.lineTo(node.x + arm, node.y);
+        ctx.moveTo(node.x, node.y - arm);
+        ctx.lineTo(node.x, node.y + arm);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Auswahlring
+      if (isSelected) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Heller Sternkern
+      ctx.fillStyle = node.color;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r * 0.68, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r * 0.36, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Label
+      ctx.font = isActive ? "600 13px system-ui, sans-serif" : "500 12px system-ui, sans-serif";
+      ctx.fillStyle = isActive ? "#ffffff" : "rgba(226, 232, 255, 0.86)";
+      ctx.textAlign = "center";
+      ctx.fillText(node.title, node.x, node.y + r + 18);
+    }
+
+    function render(ms) {
+      const time = ms * 0.001;
+      drawBackground(time);
+      drawEdges(time);
+      for (const node of nodes) {
+        drawNode(node, time);
+      }
+      requestAnimationFrame(render);
+    }
+
+    function updateTooltip() {
+      if (hoveredNode) {
+        const statusText = STATUS_LABELS[hoveredNode.status] || hoveredNode.status;
+        tooltipEl.innerHTML = `${escapeHtml(hoveredNode.title)}<span class="tip-sub">${escapeHtml(statusText)}</span>`;
+        tooltipEl.style.left = `${hoveredNode.x}px`;
+        tooltipEl.style.top = `${hoveredNode.y - hoveredNode.radius - 8}px`;
+        tooltipEl.classList.add("visible");
+        canvas.style.cursor = "pointer";
+      } else if (hoveredEdge) {
+        tooltipEl.innerHTML = `${escapeHtml(hoveredEdge.from.title)} <span class="tip-sub">${escapeHtml(hoveredEdge.label)}</span> ${escapeHtml(hoveredEdge.to.title)}`;
+        tooltipEl.style.left = `${mouse.x}px`;
+        tooltipEl.style.top = `${mouse.y - 14}px`;
+        tooltipEl.classList.add("visible");
+        canvas.style.cursor = "help";
+      } else {
+        tooltipEl.classList.remove("visible");
+        canvas.style.cursor = "default";
+      }
+    }
+
+    function renderBlockNodesToHtml(blockNodes) {
+      // Reine Relations-Absätze werden separat als Nachbar-Chips gerendert
+      const hasNonRelationContent = blockNodes.some(
+        (n) => n.type !== "relation" && !(n.type === "text" && !n.text.trim())
+      );
+      if (!hasNonRelationContent) return "";
+
+      return blockNodes
+        .map((n) => {
+          if (n.type === "text") return formatInlineMarkdown(n.text);
+          if (n.type === "entity_ref") return `<strong>${escapeHtml(n.label)}</strong>`;
+          if (n.type === "alias") return `<em>${escapeHtml(n.label)}</em>`;
+          if (n.type === "attribute") {
+            const val = n.value ? (n.unit ? `${n.value} ${n.unit}` : n.value) : n.key;
+            return `<strong>${escapeHtml(val)}</strong>`;
+          }
+          return "";
+        })
+        .join("")
+        .trim();
+    }
+
+    function openPanel(node) {
+      selectedNode = node;
+      panelTitleEl.textContent = node.title;
+      panelSubtitleEl.textContent = node.subtitle;
+
+      const fragments = [];
+
+      // Status-, Typ- & Merkmal-Badges
+      const badges = [];
+      badges.push(`<span class="badge status-${escapeHtml(node.status)}">${escapeHtml(STATUS_LABELS[node.status] || node.status)}</span>`);
+      badges.push(`<span class="badge">${escapeHtml(KIND_LABELS[node.kind] || node.kind)}</span>`);
+      if (node.doc.meta?.year) {
+        badges.push(`<span class="badge">seit ${escapeHtml(node.doc.meta.year)}</span>`);
+      }
+      for (const attr of node.attributes) {
+        const text = attr.value ? `${attr.key}: ${attr.value}${attr.unit ? " " + attr.unit : ""}` : attr.key;
+        badges.push(`<span class="badge">${escapeHtml(text)}</span>`);
+      }
+      fragments.push(`<div class="badge-row">${badges.join("")}</div>`);
+
+      // Links zu GitHub / Homepage
+      const links = [];
+      if (node.doc.meta?.repo) {
+        const repoUrl = `https://github.com/${node.doc.meta.repo}`;
+        links.push(`<a class="btn-primary" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener">GitHub-Repository ↗</a>`);
+      }
+      if (node.doc.meta?.homepage) {
+        links.push(`<a class="btn-primary" href="${escapeHtml(node.doc.meta.homepage)}" target="_blank" rel="noopener">Profil / Webseite ↗</a>`);
+      }
+      if (links.length) {
+        fragments.push(`<div class="panel-links">${links.join("")}</div>`);
+      }
+
+      // Abschnitte & Notizen aus der .taxo-Datei
+      for (const section of node.doc.sections || []) {
+        const inner = [];
+        for (const block of section.blocks || []) {
+          const html = renderBlockNodesToHtml(block.nodes || []);
+          if (!html) continue;
+          if (block.type === "note") {
+            inner.push(`<div class="panel-note">${html}</div>`);
+          } else {
+            inner.push(`<p>${html}</p>`);
+          }
+        }
+        if (inner.length) {
+          const heading = section.title ? `<h3>${escapeHtml(section.title)}</h3>` : "";
+          fragments.push(`<section class="panel-section">${heading}${inner.join("")}</section>`);
+        }
+      }
+
+      // Verknüpfte Nachbar-Sterne (ausgehend & eingehend)
+      const outgoing = edges.filter((e) => e.from === node);
+      const incoming = edges.filter((e) => e.to === node);
+      if (outgoing.length || incoming.length) {
+        const chips = [];
+        for (const e of outgoing) {
+          chips.push(
+            `<button type="button" class="neighbor-chip" data-target="${escapeHtml(e.to.normalizedId)}"><span class="rel-tag">${escapeHtml(e.label)} →</span>${escapeHtml(e.to.title)}</button>`
+          );
+        }
+        for (const e of incoming) {
+          chips.push(
+            `<button type="button" class="neighbor-chip" data-target="${escapeHtml(e.from.normalizedId)}"><span class="rel-tag">← ${escapeHtml(e.label)}</span>${escapeHtml(e.from.title)}</button>`
+          );
+        }
+        fragments.push(
+          `<section class="panel-section"><h3>Verbindungen im Kosmos</h3><div class="neighbor-list">${chips.join("")}</div></section>`
+        );
+      }
+
+      fragments.push(`<div class="panel-footer-meta">Quelle: kosmos/${escapeHtml(node.doc.path)}</div>`);
+
+      panelBodyEl.innerHTML = fragments.join("");
+      panelBodyEl.querySelectorAll(".neighbor-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = nodes.find((n) => n.normalizedId === btn.dataset.target);
+          if (target) openPanel(target);
+        });
+      });
+
+      panelEl.classList.add("open");
+      panelEl.setAttribute("aria-hidden", "false");
+    }
+
+    function closePanel() {
+      selectedNode = null;
+      panelEl.classList.remove("open");
+      panelEl.setAttribute("aria-hidden", "true");
+    }
+
+    function openImprint() {
+      imprintModalEl.classList.add("open");
+      imprintModalEl.setAttribute("aria-hidden", "false");
+    }
+
+    function closeImprint() {
+      imprintModalEl.classList.remove("open");
+      imprintModalEl.setAttribute("aria-hidden", "true");
+    }
+
+    canvas.addEventListener("mousemove", (ev) => {
+      mouse.x = ev.clientX;
+      mouse.y = ev.clientY;
+      const hit = hitTest(mouse.x, mouse.y);
+      hoveredNode = hit.node;
+      hoveredEdge = hit.edge;
+      updateTooltip();
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      hoveredNode = null;
+      hoveredEdge = null;
+      updateTooltip();
+    });
+
+    canvas.addEventListener("click", (ev) => {
+      const hit = hitTest(ev.clientX, ev.clientY);
+      if (hit.node) {
+        openPanel(hit.node);
+      } else {
+        closePanel();
+      }
+    });
+
+    document.getElementById("panel-close").addEventListener("click", closePanel);
+    document.getElementById("btn-about").addEventListener("click", () => {
+      const about = nodes.find((n) => n.kind === "about");
+      if (about) openPanel(about);
+    });
+    document.getElementById("btn-gemini").addEventListener("click", () => {
+      const gemini = nodes.find((n) => n.kind === "constellation");
+      if (gemini) openPanel(gemini);
+    });
+    document.getElementById("btn-imprint").addEventListener("click", openImprint);
+    document.getElementById("imprint-close").addEventListener("click", closeImprint);
+    imprintModalEl.addEventListener("click", (ev) => {
+      if (ev.target === imprintModalEl) closeImprint();
+    });
+
+    window.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        closeImprint();
+        closePanel();
+      }
+    });
+
+    window.addEventListener("resize", resize);
+
+    async function bootstrap() {
+      resize();
+      try {
+        const res = await fetch("./data/kosmos.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        buildGraph(data);
+      } catch (err) {
+        console.warn("Nutze Offline-Fallback statt ./data/kosmos.json:", err);
+        buildGraph(FALLBACK_DATA);
+      }
+      requestAnimationFrame(render);
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

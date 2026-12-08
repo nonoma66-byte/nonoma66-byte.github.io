@@ -1,0 +1,730 @@
+{
+  "profile": "kosmos",
+  "documents": [
+    {
+      "id": "Gemini",
+      "normalized_id": "gemini",
+      "path": "Gemini.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.84,
+          "y": 0.2
+        },
+        "kind": "constellation",
+        "lang": "de",
+        "status": "aktiv",
+        "subtitle": "Eine-KI-ein-Mann-Projekt – Developed by Gemini and a Human",
+        "title": "Sternbild Gemini (♊)",
+        "weight": 4,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Castor & Pollux",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Alle Projekte dieser Werkzeugfamilie entstehen im engen Tandem zwischen Mensch und KI nach dem **Spec-Driven-Development**-Prinzip: Zuerst entsteht gemeinsam eine klare Spezifikation, danach folgen kleine, testbare Schritte im Code."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Die beiden Leitsterne **Castor & Pollux** stehen symbolisch für diese Zusammenarbeit ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Prinzip",
+                  "value": "Mensch & KI"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Prinzip",
+                  "value": "Spec-Driven"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Gemini"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "Begleitet",
+                  "target": "SchreibmaschinePY"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Begleitet",
+                  "target": "Kochmaschine"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Begleitet",
+                  "target": "TaxoLang"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Begleitet",
+                  "target": "Screenmaschine"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Idee: Gute Werkzeuge entstehen, wenn fachliche Praxis und KI-Unterstützung auf offenen Standards aufbauen."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Kochmaschine",
+      "normalized_id": "kochmaschine",
+      "path": "Kochmaschine.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.34,
+          "y": 0.42
+        },
+        "kind": "app",
+        "lang": "de",
+        "license": "MIT",
+        "parent": "SchreibmaschinePY",
+        "repo": "nonoma66-byte/Kochmaschine",
+        "status": "aktiv",
+        "subtitle": "Offene Rezept-Werkstatt auf Basis von Cooklang & Warenkunde",
+        "title": "Kochmaschine",
+        "weight": 4,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Überblick",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**Kochmaschine** überträgt das Klartext-Prinzip in die Küche: Rezepte werden menschenlesbar in Cooklang gepflegt, versioniert und als druckreife Kochbücher exportiert."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Technisch nutzt sie "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "Python"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "PySide6"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Cooklang"
+                },
+                {
+                  "type": "text",
+                  "text": " und "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Plattform",
+                  "value": "Desktop"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "BautAuf",
+                  "target": "SchreibmaschinePY"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Brücke: Aus dem Wunsch nach einer strukturierten Warenkunde für Zutaten und Gewürze entstand direkt die Idee zu TaxoLang."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SchreibmaschinePY",
+      "normalized_id": "schreibmaschinepy",
+      "path": "SchreibmaschinePY.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.16,
+          "y": 0.56
+        },
+        "kind": "app",
+        "lang": "de",
+        "license": "MIT",
+        "repo": "nonoma66-byte/Schreibmaschine",
+        "status": "aktiv",
+        "subtitle": "Ablenkungsfreie Schreibwerkstatt mit Typst-Export & Plugin-API",
+        "title": "SchreibmaschinePY",
+        "weight": 5,
+        "year": 2025
+      },
+      "sections": [
+        {
+          "title": "Überblick",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**SchreibmaschinePY** ist das Fundament der Werkzeugfamilie: eine offene, textbasierte Schreibwerkstatt für Bücher, Artikel und Dokumente ohne proprietäre Binärformate."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Mit "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "Python"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "PySide6"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Typst"
+                },
+                {
+                  "type": "text",
+                  "text": " und "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Plattform",
+                  "value": "Desktop"
+                },
+                {
+                  "type": "text",
+                  "text": " bildet ihre modulare Plugin-Architektur den Ursprung für alle weiteren Werkzeuge im Kosmos."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Leitgedanke: Schreiben in reinem Klartext – Satz und Typografie übernimmt eine saubere Export-Pipeline."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Screenmaschine",
+      "normalized_id": "screenmaschine",
+      "path": "Screenmaschine.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.78,
+          "y": 0.57
+        },
+        "kind": "concept",
+        "lang": "de",
+        "license": "MIT",
+        "parent": "TaxoLang",
+        "repo": "nonoma66-byte/Screenmaschine",
+        "status": "idee",
+        "subtitle": "Textbasierte Präsentations-Werkstatt & HTML5-Bühnen-Engine",
+        "title": "Screenmaschine",
+        "weight": 4,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Überblick",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**Screenmaschine** befreit Vorträge von starren Folienstapeln: Einblendungen liegen als `.taxo`-Dateien vor, laufen ohne Installation im Browser – linear entlang des Roten Fadens oder nicht-linear im Exkurs – samt Dual-Screen-Regiepult und Typst-PDF-Export."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Entsteht auf Basis von "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "HTML/JS"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Canvas"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Typst"
+                },
+                {
+                  "type": "text",
+                  "text": " und "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Plattform",
+                  "value": "Web & Desktop"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "BautAuf",
+                  "target": "SchreibmaschinePY"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "TaxoLang"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Protostern: Dieser interaktive Projekt-Kosmos ist gleichzeitig der Phase-1-Prototyp der Screenmaschine-Bühnen-Engine."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TaxoLang",
+      "normalized_id": "taxolang",
+      "path": "TaxoLang.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.53,
+          "y": 0.5
+        },
+        "kind": "format",
+        "lang": "de",
+        "license": "MIT",
+        "parent": "Kochmaschine",
+        "repo": "nonoma66-byte/TaxoLang",
+        "status": "aktiv",
+        "subtitle": "Menschenlesbares, profilbasiertes Klartext-Format & Rust-CLI",
+        "title": "TaxoLang",
+        "weight": 5,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Überblick",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**TaxoLang** ist ein langzeitstabiles Klartext-Format (`.taxo`) für biologische Taxonomien, Sammlungen, Warenkunde und Wissensnetze – angetrieben von einem generischen, profilbasierten Parser in "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "Rust"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Der Kern kennt ausschließlich Frontmatter, Abschnitte, vier Sigils und Medienzuordnung; sämtliches Fachwissen lebt in deklarativen `.profile.toml`-Dateien ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "CLI"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Meilenstein",
+                  "value": "v0.1.1"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Plattform",
+                  "value": "Linux & Windows"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "InspiriertVon",
+                  "target": "Kochmaschine"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "LiefertDaten",
+                  "target": "TaxoLang_Editor"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "LiefertDaten",
+                  "target": "Screenmaschine"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Selbst diese Webseite entsteht direkt aus `.taxo`-Dateien über das statische Linux-Binary von TaxoLang."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TaxoLang_Editor",
+      "normalized_id": "taxolang_editor",
+      "path": "TaxoLang_Editor.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.67,
+          "y": 0.31
+        },
+        "kind": "app",
+        "lang": "de",
+        "license": "MIT",
+        "parent": "TaxoLang",
+        "status": "prototyp",
+        "subtitle": "Grafische Werkstatt für Sammlungen, Stammbäume & Medien-Zuordnung",
+        "title": "TaxoLang-Editor",
+        "weight": 3,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Überblick",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Der **TaxoLang-Editor** bringt die Stärken von SchreibmaschinePY und TaxoLang zusammen: komfortables Bearbeiten von `.taxo`-Sammlungen, Live-Prüfung per `taxo check`, Stammbaum-Ansicht und saubere Medien-Zuordnung ohne kaputte Pfade."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Geplant mit "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "Python"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "PySide6"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "PyO3"
+                },
+                {
+                  "type": "text",
+                  "text": " und "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Plattform",
+                  "value": "Desktop"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "BautAuf",
+                  "target": "SchreibmaschinePY"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "TaxoLang"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Fokus: Komfort einer Desktop-App bei voller Bewahrung der offenen Klartext-Dateien im Dateisystem."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ueber_mich",
+      "normalized_id": "ueber_mich",
+      "path": "Ueber_mich.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.14,
+          "y": 0.17
+        },
+        "homepage": "https://github.com/nonoma66-byte",
+        "kind": "about",
+        "lang": "de",
+        "status": "aktiv",
+        "subtitle": "Polarstern – Klartext, Langzeitstabilität & offene Werkzeuge",
+        "title": "Über mich",
+        "weight": 4,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Motivation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Ich entwickle offene Werkzeuge für Texte, Sammlungen, Rezepte und Vorträge, die auch in Jahrzehnten noch lesbar bleiben – ohne Software-Lock-in und ohne proprietäre Binärcontainer."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Leitprinzipien im Kosmos sind "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Prinzip",
+                  "value": "Klartext zuerst"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Prinzip",
+                  "value": "Open Source"
+                },
+                {
+                  "type": "text",
+                  "text": " und "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Prinzip",
+                  "value": "Spec-Driven"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Polarstern: Jeder Punkt in diesem Sternenhimmel ist eine einfache `.taxo`-Textdatei in Git."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

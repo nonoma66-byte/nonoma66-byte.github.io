@@ -1,0 +1,26 @@
+---
+kind: format
+lang: de
+status: aktiv
+parent: Kochmaschine
+title: TaxoLang
+subtitle: Menschenlesbares, profilbasiertes Klartext-Format & Rust-CLI
+repo: nonoma66-byte/TaxoLang
+license: MIT
+year: 2026
+weight: 5
+coords:
+  x: 0.53
+  y: 0.50
+---
+
+== Überblick ==
+**TaxoLang** ist ein langzeitstabiles Klartext-Format (`.taxo`) für biologische Taxonomien, Sammlungen, Warenkunde und Wissensnetze – angetrieben von einem generischen, profilbasierten Parser in #Sprache{Rust}.
+
+Der Kern kennt ausschließlich Frontmatter, Abschnitte, vier Sigils und Medienzuordnung; sämtliches Fachwissen lebt in deklarativen `.profile.toml`-Dateien (#Stack{CLI}, #Meilenstein{v0.1.1}, #Plattform{Linux & Windows}).
+
+&InspiriertVon{Kochmaschine}
+&LiefertDaten{TaxoLang_Editor}
+&LiefertDaten{Screenmaschine}
+
+> Selbst diese Webseite entsteht direkt aus `.taxo`-Dateien über das statische Linux-Binary von TaxoLang.
