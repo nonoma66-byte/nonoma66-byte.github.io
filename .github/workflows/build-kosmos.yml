@@ -1,7 +1,7 @@
 name: Build & Deploy Kosmos
 
-# Validiert alle .taxo-Dateien mit dem statischen TaxoLang-Linux-Binary (v0.1.1),
-# erzeugt data/kosmos.json und veröffentlicht die Seite automatisch auf GitHub Pages.
+# Validiert alle .taxo- und .taxo.list-Dateien mit dem statischen TaxoLang-Linux-Binary (v0.2.0),
+# erzeugt data/kosmos.json sowie data/roadmap.json und veröffentlicht die Seite auf GitHub Pages.
 on:
   push:
     branches: [main]
@@ -30,20 +30,25 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: TaxoLang CLI v0.1.1 (statisches Linux-Binary) laden
+      - name: TaxoLang CLI v0.2.0 (statisches Linux-Binary) laden & prüfen
         shell: bash
         run: |
-          curl -sSL https://github.com/nonoma66-byte/TaxoLang/releases/download/v0.1.1/taxo-x86_64-unknown-linux-musl.tar.gz \
-            | tar -xz
+          TAXO_VERSION="v0.2.0"
+          BASE_URL="https://github.com/nonoma66-byte/TaxoLang/releases/download/${TAXO_VERSION}"
+          curl -fsSLO "${BASE_URL}/taxo-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSLO "${BASE_URL}/SHA256SUMS.txt"
+          grep 'taxo-x86_64-unknown-linux-musl.tar.gz' SHA256SUMS.txt | sha256sum -c -
+          tar -xzf taxo-x86_64-unknown-linux-musl.tar.gz
           chmod +x taxo
           sudo mv taxo /usr/local/bin/taxo
+          rm -f taxo-x86_64-unknown-linux-musl.tar.gz SHA256SUMS.txt
           taxo --version
 
-      - name: Kosmos-Dateien streng validieren
+      - name: Kosmos-Dateien & Roadmap streng validieren
         shell: bash
         run: taxo check kosmos/ --strict
 
-      - name: Website-Artefakt & kosmos.json bauen
+      - name: Website-Artefakt, kosmos.json & roadmap.json bauen
         shell: bash
         run: |
           mkdir -p _site/data
@@ -53,6 +58,10 @@ jobs:
           fi
           taxo parse kosmos/ > _site/data/kosmos.json
           echo "kosmos.json erzeugt ($(wc -c < _site/data/kosmos.json) Bytes)"
+          if [ -f kosmos/Roadmap.taxo.list ]; then
+            taxo parse kosmos/Roadmap.taxo.list --format json > _site/data/roadmap.json
+            echo "roadmap.json erzeugt ($(wc -c < _site/data/roadmap.json) Bytes)"
+          fi
 
       - name: GitHub-Pages-Artefakt hochladen
         uses: actions/upload-pages-artifact@v3

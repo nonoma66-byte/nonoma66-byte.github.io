@@ -16,23 +16,25 @@ nonoma66-byte.github.io/
 │   └── TASKS.md                    # Arbeitspakete in kleinen Schnitten
 ├── .github/
 │   └── workflows/
-│       └── build-kosmos.yml        # Lädt taxo v0.1.1, prüft, baut kosmos.json & deployt Pages
+│       └── build-kosmos.yml        # Lädt taxo v0.2.0 (+ SHA-256), prüft, baut JSONs & deployt Pages
 ├── kosmos/
 │   ├── .profile.toml               # TaxoLang-Profil "kosmos"
-│   └── *.taxo                      # Einzelne Knoten (Projekte, Polarstern, Gemini)
+│   ├── *.taxo                      # Einzelne Knoten (Projekte, Polarstern, Gemini)
+│   └── Roadmap.taxo.list           # Lebendige Roadmap (TaxoLang v0.2.0 Nebenformat)
 ├── data/
-│   └── kosmos.json                 # Generiertes Sammlungs-JSON (auch lokal nutzbar)
+│   ├── kosmos.json                 # Generiertes Sammlungs-JSON (auch lokal nutzbar)
+│   └── roadmap.json                # Generiertes Roadmap-JSON aus Roadmap.taxo.list
 └── index.html                      # Eigenständige HTML5-Canvas-Engine (inkl. THEME)
 ```
 
 ## 2. Build- & Deployment-Pipeline
-1. **Quelle:** `kosmos/*.taxo` + `kosmos/.profile.toml`.
+1. **Quelle:** `kosmos/*.taxo`, `kosmos/Roadmap.taxo.list` + `kosmos/.profile.toml`.
 2. **Automatisierung (`build-kosmos.yml`):**
-   - Lädt das statische Linux-Binary von TaxoLang (`v0.1.1`, `x86_64-unknown-linux-musl.tar.gz`).
-   - Führt `taxo check kosmos/ --strict` aus (bricht bei Fehlern oder Warnungen ab).
-   - Exportiert `taxo parse kosmos/ > _site/data/kosmos.json`.
+   - Lädt das statische Linux-Binary von TaxoLang (`v0.2.0`, `x86_64-unknown-linux-musl.tar.gz`) und prüft dessen Integrität gegen `SHA256SUMS.txt`.
+   - Führt `taxo check kosmos/ --strict` aus (prüft sowohl alle `.taxo`-Knoten als auch `.taxo.list`-Verweise und bricht bei Fehlern oder Warnungen ab).
+   - Exportiert `taxo parse kosmos/ > _site/data/kosmos.json` und `taxo parse kosmos/Roadmap.taxo.list --format json > _site/data/roadmap.json`.
    - Kopiert `index.html` und `kosmos/`-Medien nach `_site/` und veröffentlicht via `actions/deploy-pages@v4`.
-3. **Lokal:** `python -m http.server 8000` erlaubt direktes Testen mit `fetch('./data/kosmos.json')`.
+3. **Lokal:** `python -m http.server 8000` erlaubt direktes Testen mit `fetch('./data/kosmos.json')` und `fetch('./data/roadmap.json')`.
 
 ## 3. Canvas- & Kamera-Architektur (`index.html`)
 
@@ -48,5 +50,6 @@ nonoma66-byte.github.io/
 - Mehrere weiche Nebel-Ebenen (Hintergrund-Farbwolken + feinere, langsam wandernde Nebelschwaden) konfiguriert über `THEME.background.nebulae`.
 - Leicht unterschiedliche Parallaxe-Faktoren (`parallax: 0.15` für Tiefen-Nebel, `0.35` für Hintergrundsterne, `1.0` für Projekt-Sterne) erzeugen beim Bewegen mit Maus/Finger ein räumliches Gefühl.
 
-### 3.3 Brücke zur Screenmaschine
+### 3.3 Brücke zur Screenmaschine & Nebenformat-Datenfluss
 - `THEME` und die Kamera-Logik bleiben generisch (Knoten, Kanten, Kamera, Panels), sodass sie später direkt als Basis für `Screenmaschine/player/` übernommen werden können.
+- `index.html` lädt `data/kosmos.json` und `data/roadmap.json` parallel (graceful fallback, falls `roadmap.json` offline fehlt) und verknüpft Roadmap-Posten dynamisch über die normalisierten `@`-Ziel-IDs (`entity_ref`) mit den jeweiligen Sternen im Kosmos.

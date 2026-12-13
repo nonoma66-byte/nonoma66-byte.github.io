@@ -1,0 +1,28 @@
+---
+title: Lebendige Roadmap
+subtitle: Aktuelle Arbeitspakete, Ideen und erreichte Meilensteine im Projekt-Kosmos
+lang: de
+updated: 2026-12-13
+---
+
+== Aktuell & Nächste Schritte ==
+- [ ] @TaxoLang und @TaxoLang-Editor{TaxoLang_Editor} über die neuen #Stack{PyO3}-Bindings direkt zusammenführen #Bereich{Desktop}
+  > Ziel: Live-Prüfung, Stammbaum-Ansicht und Bild-Assistent direkt in Python ohne Subprozess-Overhead.
+- [ ] Stammbaum- und Hierarchie-Ansicht im Projekt-Kosmos über `taxo tree --format json` ergänzen (@TaxoLang, @Screenmaschine) #Bereich{Kosmos}
+  > Macht die `parent`/`parents`-Abstammung der Werkzeugfamilie direkt im Sternenhimmel sichtbar.
+- [ ] Projekt-Screenshots per `taxo add-image` einbinden und im Glassmorphism-Panel darstellen (@SchreibmaschinePY, @Kochmaschine) #Bereich{Medien}
+- [ ] `THEME`-Konfiguration für @Screenmaschine in eine eigenständige `theme.json` auslagern #Bereich{Engine}
+  > Schafft den sauberen Übergang von Phase 1 (Projekt-Kosmos) in die wiederverwendbare Bühnen-Engine.
+
+== Ideen & Protosterne ==
+- [ ] @Kochmaschine um eine strukturierte Warenkunde-Sammlung auf Basis von @TaxoLang (`warenkunde.profile.toml`) erweitern #Bereich{Warenkunde}
+- [ ] Optionale GitHub-API-Anreicherung (aktuelle Releases & Aktivität) in der Build-Pipeline ergänzen (@TaxoLang, @SchreibmaschinePY) #Bereich{Automation}
+- [ ] @Screenmaschine mit Dual-Screen-Regiepult und Typst-PDF-Export als erste Demo-Präsentation erproben #Bereich{Präsentation}
+
+== Erreichte Meilensteine ==
+- [x] @TaxoLang #Meilenstein{v0.2.0} veröffentlicht – mit `.taxo.list`/`.taxo.inv`, `tree`-JSON/Mermaid, `init`, `add-image` und #Stack{PyO3}-Bindings #Bereich{Format}
+  > Diese Roadmap ist das erste Live-Beispiel des neuen `.taxo.list`-Nebenformats direkt auf GitHub Pages.
+- [x] Interaktiven Projekt-Kosmos mit kosmischem Nebel, sanfter Bewegung sowie Maus- & Touch-Kamera veröffentlicht (@Screenmaschine, @Gemini) #Bereich{Kosmos}
+  > Entwickelt im Tandem nach Spec-Driven Development – ohne Build-Zwang und ohne Tracking.
+- [x] @Kochmaschine als offene Cooklang-Rezeptwerkstatt auf Basis von @SchreibmaschinePY aufgebaut #Bereich{Desktop}
+- [x] @SchreibmaschinePY als ablenkungsfreies Klartext-Fundament mit #Stack{PySide6} und #Stack{Typst} etabliert #Bereich{Desktop}

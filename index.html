@@ -16,6 +16,9 @@
       --sm-text-muted: #9aa7c7;
       --sm-accent: #7dd3fc;
       --sm-accent-warm: #f59e0b;
+      --sm-roadmap-done: #34d399;
+      --sm-roadmap-open: #7dd3fc;
+      --sm-roadmap-bar-bg: rgba(148, 179, 255, 0.14);
       --sm-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       --sm-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --sm-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -118,6 +121,22 @@
       opacity: 1;
       border-color: rgba(125, 211, 252, 0.48);
       background: rgba(24, 42, 84, 0.76);
+    }
+
+    .hud-btn.is-panel-open {
+      border-color: rgba(125, 211, 252, 0.65);
+      background: rgba(30, 48, 96, 0.84);
+    }
+
+    .hud-btn-pill {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-family: var(--sm-font-mono);
+      background: rgba(125, 211, 252, 0.16);
+      color: #bae6fd;
     }
 
     /* Dezente Legende unten links */
@@ -424,6 +443,228 @@
       color: var(--sm-text-muted);
     }
 
+    /* Lebendige Roadmap (Glassmorphism-Panel & eingebettete Projekt-Posten) */
+    .roadmap-panel {
+      width: min(460px, calc(100vw - 32px));
+    }
+
+    .roadmap-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(148, 179, 255, 0.06);
+      border: 1px solid rgba(148, 179, 255, 0.16);
+    }
+
+    .roadmap-stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--sm-text-muted);
+    }
+
+    .roadmap-stats-row strong {
+      color: var(--sm-text-primary);
+      font-weight: 600;
+    }
+
+    .roadmap-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sm-roadmap-bar-bg);
+      overflow: hidden;
+    }
+
+    .roadmap-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sm-roadmap-done), var(--sm-roadmap-open));
+      transition: width 0.3s ease;
+    }
+
+    .roadmap-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .roadmap-filter-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 179, 255, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sm-text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .roadmap-filter-btn:hover,
+    .roadmap-filter-btn:focus-visible {
+      color: var(--sm-text-primary);
+      border-color: rgba(125, 211, 252, 0.55);
+      outline: none;
+    }
+
+    .roadmap-filter-btn.is-active {
+      color: var(--sm-text-primary);
+      border-color: rgba(125, 211, 252, 0.65);
+      background: rgba(125, 211, 252, 0.16);
+    }
+
+    .roadmap-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .roadmap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 179, 255, 0.14);
+    }
+
+    .roadmap-item.is-done {
+      border-color: rgba(52, 211, 153, 0.24);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .roadmap-check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: var(--sm-roadmap-open);
+      background: rgba(125, 211, 252, 0.08);
+    }
+
+    .roadmap-item.is-done .roadmap-check {
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .roadmap-item-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .roadmap-item-text {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: #e2eaff;
+    }
+
+    .roadmap-item-text code {
+      font-family: var(--sm-font-mono);
+      font-size: 0.8em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(148, 179, 255, 0.14);
+      color: #dbeafe;
+    }
+
+    .roadmap-item-note {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--sm-text-muted);
+      padding-left: 9px;
+      border-left: 2px solid rgba(125, 211, 252, 0.36);
+    }
+
+    .roadmap-item-note code {
+      font-family: var(--sm-font-mono);
+      font-size: 0.85em;
+    }
+
+    .roadmap-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .roadmap-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 179, 255, 0.2);
+      background: rgba(148, 179, 255, 0.08);
+      color: #cbd5f5;
+    }
+
+    .inline-star-ref {
+      appearance: none;
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      background: rgba(125, 211, 252, 0.1);
+      color: #bae6fd;
+      font-family: inherit;
+      font-size: 0.84em;
+      font-weight: 550;
+      padding: 1px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .inline-star-ref:hover,
+    .inline-star-ref:focus-visible {
+      background: rgba(125, 211, 252, 0.22);
+      border-color: rgba(125, 211, 252, 0.75);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .roadmap-empty {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--sm-text-muted);
+      padding: 10px 2px;
+    }
+
+    .panel-link-subtle {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--sm-accent);
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 4px 0 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .panel-link-subtle:hover,
+    .panel-link-subtle:focus-visible {
+      text-decoration: underline;
+      outline: none;
+    }
+
     /* Impressum-Overlay */
     .modal-backdrop {
       position: fixed;
@@ -507,7 +748,10 @@
       .info-panel,
       .modal-backdrop,
       .btn-primary,
-      .neighbor-chip {
+      .neighbor-chip,
+      .roadmap-filter-btn,
+      .roadmap-progress-fill,
+      .inline-star-ref {
         transition-duration: 0.01ms !important;
       }
     }
@@ -524,6 +768,7 @@
     <div class="hud-actions">
       <button type="button" class="hud-btn" id="btn-about">★ Über mich</button>
       <button type="button" class="hud-btn" id="btn-gemini">♊ Sternbild Gemini</button>
+      <button type="button" class="hud-btn" id="btn-roadmap" title="Lebendige Roadmap öffnen (Taste L)">✦ Roadmap<span class="hud-btn-pill" id="roadmap-count" hidden></span></button>
       <button type="button" class="hud-btn hud-btn-reset" id="btn-reset-view" title="Ansicht zurücksetzen (Taste 0 oder R)">↺ Ansicht zurücksetzen</button>
     </div>
   </header>
@@ -560,6 +805,17 @@
     <div class="panel-body" id="panel-body"></div>
   </aside>
 
+  <aside class="info-panel roadmap-panel" id="roadmap-panel" aria-hidden="true" aria-labelledby="roadmap-title">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title" id="roadmap-title">Lebendige Roadmap</h2>
+        <p class="panel-subtitle" id="roadmap-subtitle"></p>
+      </div>
+      <button type="button" class="panel-close" id="roadmap-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="panel-body" id="roadmap-body"></div>
+  </aside>
+
   <div class="modal-backdrop" id="imprint-modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="imprint-heading">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -580,7 +836,7 @@
         <strong>Datenschutz:</strong> Diese Seite wird statisch über GitHub Pages bereitgestellt. Sie setzt keine Cookies, bindet keine externen Schriftarten oder Tracking-Skripte ein und verarbeitet alle Daten lokal im Browser.
       </p>
       <p style="color:#9aa7c7;font-size:0.8rem;">
-        Ein <strong>„One KI and a Human“</strong>-Projekt · Datenquelle: <code>kosmos/*.taxo</code> → automatisch gebaut mit <strong>TaxoLang</strong>.
+        Ein <strong>„One KI and a Human“</strong>-Projekt · Datenquellen: <code>kosmos/*.taxo</code> &amp; <code>kosmos/Roadmap.taxo.list</code> → automatisch gebaut mit <strong>TaxoLang v0.2.0</strong>.
       </p>
     </div>
   </div>
@@ -794,6 +1050,12 @@
         links: [
           [0, 1], [0, 2], [2, 4], [1, 3], [3, 5], [2, 3]
         ]
+      },
+      roadmap: {
+        doneSymbol: "✓",
+        openSymbol: "○",
+        sourceLabel: "kosmos/Roadmap.taxo.list · TaxoLang v0.2.0",
+        maxItemsInNodePanel: 5
       }
     };
 
@@ -836,6 +1098,29 @@
       ]
     };
 
+    // Minimaler Offline-Fallback für Roadmap.taxo.list bei direktem file://-Aufruf
+    const FALLBACK_ROADMAP = {
+      kind: "list",
+      meta: {
+        title: "Lebendige Roadmap",
+        subtitle: "Lokale Offline-Vorschau – auf GitHub Pages wird automatisch data/roadmap.json geladen."
+      },
+      sections: [
+        {
+          title: "Hinweis",
+          items: [
+            {
+              checked: true,
+              nodes: [
+                { type: "entity_ref", label: "TaxoLang" },
+                { type: "text", text: " `v0.2.0` speist diese Roadmap direkt aus `kosmos/Roadmap.taxo.list`." }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
     const canvas = document.getElementById("kosmos-canvas");
     const ctx = canvas.getContext("2d");
     const tooltipEl = document.getElementById("hover-tooltip");
@@ -843,6 +1128,12 @@
     const panelTitleEl = document.getElementById("panel-title");
     const panelSubtitleEl = document.getElementById("panel-subtitle");
     const panelBodyEl = document.getElementById("panel-body");
+    const roadmapPanelEl = document.getElementById("roadmap-panel");
+    const roadmapTitleEl = document.getElementById("roadmap-title");
+    const roadmapSubtitleEl = document.getElementById("roadmap-subtitle");
+    const roadmapBodyEl = document.getElementById("roadmap-body");
+    const btnRoadmapEl = document.getElementById("btn-roadmap");
+    const roadmapCountEl = document.getElementById("roadmap-count");
     const imprintModalEl = document.getElementById("imprint-modal");
     const btnResetViewEl = document.getElementById("btn-reset-view");
 
@@ -868,6 +1159,9 @@
     let bgStars = [];
     let nodes = [];
     let edges = [];
+    let roadmapData = null;
+    let roadmapFilter = "all";
+    let isRoadmapOpen = false;
     let hoveredNode = null;
     let hoveredEdge = null;
     let selectedNode = null;
@@ -1544,17 +1838,27 @@
       }
     }
 
-    function renderBlockNodesToHtml(blockNodes) {
+    function renderBlockNodesToHtml(blockNodes, options = {}) {
       // Reine Relations-Absätze werden separat als Nachbar-Chips gerendert
       const hasNonRelationContent = blockNodes.some(
         (n) => n.type !== "relation" && !(n.type === "text" && !n.text.trim())
       );
       if (!hasNonRelationContent) return "";
 
+      const linkStars = Boolean(options.linkStars);
+      const currentNodeId = options.currentNodeId || null;
+
       return blockNodes
         .map((n) => {
           if (n.type === "text") return formatInlineMarkdown(n.text);
-          if (n.type === "entity_ref") return `<strong>${escapeHtml(n.label)}</strong>`;
+          if (n.type === "entity_ref") {
+            const targetId = normalizeId(n.target || n.label);
+            const targetNode = linkStars ? nodes.find((item) => item.normalizedId === targetId) : null;
+            if (targetNode && targetId !== currentNodeId) {
+              return `<button type="button" class="inline-star-ref" data-target="${escapeHtml(targetId)}" title="Zum Stern ${escapeHtml(targetNode.title)} springen">★ ${escapeHtml(n.label)}</button>`;
+            }
+            return `<strong>${escapeHtml(n.label)}</strong>`;
+          }
           if (n.type === "alias") return `<em>${escapeHtml(n.label)}</em>`;
           if (n.type === "attribute") {
             const val = n.value ? (n.unit ? `${n.value} ${n.unit}` : n.value) : n.key;
@@ -1566,7 +1870,224 @@
         .trim();
     }
 
+    function splitTrailingAttributes(itemNodes) {
+      const list = Array.isArray(itemNodes) ? itemNodes : [];
+      let cut = list.length;
+      const trailingAttrs = [];
+
+      while (cut > 0) {
+        const candidate = list[cut - 1];
+        if (candidate.type === "text" && !candidate.text.trim()) {
+          cut--;
+        } else if (candidate.type === "attribute") {
+          trailingAttrs.unshift(candidate);
+          cut--;
+        } else {
+          break;
+        }
+      }
+
+      return {
+        inlineNodes: list.slice(0, cut),
+        trailingAttrs
+      };
+    }
+
+    function extractRoadmapItemRefs(item) {
+      const refs = new Set();
+      const collect = (nodeList) => {
+        for (const n of nodeList || []) {
+          if (n.type === "entity_ref") {
+            refs.add(normalizeId(n.target || n.label));
+          } else if (n.type === "relation" && n.target) {
+            refs.add(normalizeId(n.target));
+          }
+        }
+      };
+      collect(item.nodes);
+      for (const noteNodes of item.notes || []) {
+        collect(noteNodes);
+      }
+      return refs;
+    }
+
+    function getRoadmapStats() {
+      let total = 0;
+      let done = 0;
+      for (const section of roadmapData?.sections || []) {
+        for (const item of section.items || []) {
+          total++;
+          if (item.checked) done++;
+        }
+      }
+      return { total, done, open: total - done };
+    }
+
+    function updateRoadmapBadge() {
+      const { total, done } = getRoadmapStats();
+      if (total > 0) {
+        roadmapCountEl.textContent = `${done}/${total}`;
+        roadmapCountEl.hidden = false;
+      } else {
+        roadmapCountEl.hidden = true;
+      }
+    }
+
+    function getRoadmapItemsForNode(normalizedId) {
+      const matched = [];
+      for (const section of roadmapData?.sections || []) {
+        for (const item of section.items || []) {
+          if (extractRoadmapItemRefs(item).has(normalizedId)) {
+            matched.push({ sectionTitle: section.title || "", item });
+          }
+        }
+      }
+      // Offene Schritte zuerst anzeigen, danach erreichte Meilensteine
+      matched.sort((a, b) => Number(Boolean(a.item.checked)) - Number(Boolean(b.item.checked)));
+      return matched;
+    }
+
+    function renderRoadmapItemHtml(item, options = {}) {
+      const isDone = Boolean(item.checked);
+      const symbol = isDone ? THEME.roadmap.doneSymbol : THEME.roadmap.openSymbol;
+      const statusLabel = isDone ? "Erledigt" : "Offen";
+      const { inlineNodes, trailingAttrs } = splitTrailingAttributes(item.nodes || []);
+      const textHtml = renderBlockNodesToHtml(inlineNodes, {
+        linkStars: true,
+        currentNodeId: options.currentNodeId || null
+      });
+
+      const notesHtml = (item.notes || [])
+        .map((noteNodes) => renderBlockNodesToHtml(noteNodes, {
+          linkStars: true,
+          currentNodeId: options.currentNodeId || null
+        }))
+        .filter(Boolean)
+        .map((html) => `<div class="roadmap-item-note">${html}</div>`)
+        .join("");
+
+      const tagsHtml = trailingAttrs.length
+        ? `<div class="roadmap-item-tags">${trailingAttrs
+            .map((attr) => {
+              const label = attr.value ? `${attr.key}: ${attr.value}${attr.unit ? " " + attr.unit : ""}` : attr.key;
+              return `<span class="roadmap-tag">${escapeHtml(label)}</span>`;
+            })
+            .join("")}</div>`
+        : "";
+
+      return `
+        <li class="roadmap-item ${isDone ? "is-done" : "is-open"}">
+          <span class="roadmap-check" role="img" aria-label="${statusLabel}">${escapeHtml(symbol)}</span>
+          <div class="roadmap-item-content">
+            <div class="roadmap-item-text">${textHtml}</div>
+            ${notesHtml}
+            ${tagsHtml}
+          </div>
+        </li>
+      `;
+    }
+
+    function bindStarRefButtons(containerEl) {
+      containerEl.querySelectorAll(".inline-star-ref").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = nodes.find((n) => n.normalizedId === btn.dataset.target);
+          if (target) {
+            closeRoadmapPanel();
+            focusNodeIfOffscreen(target);
+            openPanel(target);
+          }
+        });
+      });
+    }
+
+    function renderRoadmapPanel() {
+      if (!roadmapData) return;
+
+      roadmapTitleEl.textContent = roadmapData.meta?.title || "Lebendige Roadmap";
+      roadmapSubtitleEl.textContent = roadmapData.meta?.subtitle || "";
+
+      const stats = getRoadmapStats();
+      const pct = stats.total ? Math.round((stats.done / stats.total) * 100) : 0;
+      const updatedText = roadmapData.meta?.updated ? `Stand: ${roadmapData.meta.updated}` : "";
+
+      const fragments = [];
+      fragments.push(`
+        <div class="roadmap-summary">
+          <div class="roadmap-stats-row">
+            <span><strong>${stats.done} von ${stats.total}</strong> erledigt (${pct} %)</span>
+            <span>${escapeHtml(updatedText)}</span>
+          </div>
+          <div class="roadmap-progress-track" aria-hidden="true">
+            <div class="roadmap-progress-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="roadmap-filters" role="group" aria-label="Roadmap filtern">
+            <button type="button" class="roadmap-filter-btn ${roadmapFilter === "all" ? "is-active" : ""}" data-filter="all" aria-pressed="${roadmapFilter === "all"}">Alle (${stats.total})</button>
+            <button type="button" class="roadmap-filter-btn ${roadmapFilter === "open" ? "is-active" : ""}" data-filter="open" aria-pressed="${roadmapFilter === "open"}">Offen (${stats.open})</button>
+            <button type="button" class="roadmap-filter-btn ${roadmapFilter === "done" ? "is-active" : ""}" data-filter="done" aria-pressed="${roadmapFilter === "done"}">Erledigt (${stats.done})</button>
+          </div>
+        </div>
+      `);
+
+      let visibleItemCount = 0;
+      for (const section of roadmapData.sections || []) {
+        const filteredItems = (section.items || []).filter((item) => {
+          if (roadmapFilter === "open") return !item.checked;
+          if (roadmapFilter === "done") return Boolean(item.checked);
+          return true;
+        });
+
+        const sectionNotes = (section.notes || [])
+          .map((noteNodes) => renderBlockNodesToHtml(noteNodes, { linkStars: true }))
+          .filter(Boolean)
+          .map((html) => `<div class="panel-note">${html}</div>`)
+          .join("");
+
+        if (!filteredItems.length && !sectionNotes) continue;
+        visibleItemCount += filteredItems.length;
+
+        const heading = section.title ? `<h3>${escapeHtml(section.title)}</h3>` : "";
+        const listHtml = filteredItems.length
+          ? `<ul class="roadmap-list">${filteredItems.map((item) => renderRoadmapItemHtml(item)).join("")}</ul>`
+          : "";
+        fragments.push(`<section class="panel-section">${heading}${sectionNotes}${listHtml}</section>`);
+      }
+
+      if (visibleItemCount === 0) {
+        fragments.push(`<p class="roadmap-empty">Keine Einträge für diesen Filter vorhanden.</p>`);
+      }
+
+      fragments.push(`<div class="panel-footer-meta">Quelle: ${escapeHtml(THEME.roadmap.sourceLabel)}</div>`);
+
+      roadmapBodyEl.innerHTML = fragments.join("");
+      roadmapBodyEl.querySelectorAll(".roadmap-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          roadmapFilter = btn.dataset.filter || "all";
+          renderRoadmapPanel();
+        });
+      });
+      bindStarRefButtons(roadmapBodyEl);
+    }
+
+    function openRoadmapPanel() {
+      closePanel();
+      isRoadmapOpen = true;
+      renderRoadmapPanel();
+      roadmapPanelEl.classList.add("open");
+      roadmapPanelEl.setAttribute("aria-hidden", "false");
+      btnRoadmapEl.classList.add("is-panel-open");
+      btnRoadmapEl.setAttribute("aria-expanded", "true");
+    }
+
+    function closeRoadmapPanel() {
+      isRoadmapOpen = false;
+      roadmapPanelEl.classList.remove("open");
+      roadmapPanelEl.setAttribute("aria-hidden", "true");
+      btnRoadmapEl.classList.remove("is-panel-open");
+      btnRoadmapEl.setAttribute("aria-expanded", "false");
+    }
+
     function openPanel(node) {
+      closeRoadmapPanel();
       selectedNode = node;
       panelTitleEl.textContent = node.title;
       panelSubtitleEl.textContent = node.subtitle;
@@ -1637,6 +2158,22 @@
         );
       }
 
+      // Automatisch zugeordnete Einträge aus kosmos/Roadmap.taxo.list
+      const relatedRoadmap = getRoadmapItemsForNode(node.normalizedId);
+      if (relatedRoadmap.length) {
+        const shown = relatedRoadmap.slice(0, THEME.roadmap.maxItemsInNodePanel);
+        const itemsHtml = shown
+          .map((entry) => renderRoadmapItemHtml(entry.item, { currentNodeId: node.normalizedId }))
+          .join("");
+        fragments.push(`
+          <section class="panel-section">
+            <h3>Roadmap-Beiträge</h3>
+            <ul class="roadmap-list">${itemsHtml}</ul>
+            <button type="button" class="panel-link-subtle" id="btn-open-full-roadmap">Gesamte Roadmap ansehen →</button>
+          </section>
+        `);
+      }
+
       fragments.push(`<div class="panel-footer-meta">Quelle: kosmos/${escapeHtml(node.doc.path)}</div>`);
 
       panelBodyEl.innerHTML = fragments.join("");
@@ -1649,6 +2186,11 @@
           }
         });
       });
+      bindStarRefButtons(panelBodyEl);
+      const openRoadmapLink = panelBodyEl.querySelector("#btn-open-full-roadmap");
+      if (openRoadmapLink) {
+        openRoadmapLink.addEventListener("click", openRoadmapPanel);
+      }
 
       panelEl.classList.add("open");
       panelEl.setAttribute("aria-hidden", "false");
@@ -1808,6 +2350,7 @@
               openPanel(hit.node);
             } else {
               closePanel();
+              closeRoadmapPanel();
             }
           } else if (dragState.hasDragged && !dragState.wasPinching && !isReducedMotion) {
             // Weiches Nachgleiten nur, wenn bis kurz vor dem Loslassen gezogen wurde
@@ -1869,6 +2412,14 @@
     }, { passive: false });
 
     document.getElementById("panel-close").addEventListener("click", closePanel);
+    document.getElementById("roadmap-close").addEventListener("click", closeRoadmapPanel);
+    btnRoadmapEl.addEventListener("click", () => {
+      if (isRoadmapOpen) {
+        closeRoadmapPanel();
+      } else {
+        openRoadmapPanel();
+      }
+    });
     document.getElementById("btn-about").addEventListener("click", () => {
       const about = nodes.find((n) => n.kind === "about");
       if (about) {
@@ -1894,6 +2445,7 @@
       if (ev.key === "Escape") {
         closeImprint();
         closePanel();
+        closeRoadmapPanel();
         return;
       }
 
@@ -1905,6 +2457,13 @@
       if (ev.key === "0" || ev.key === "r" || ev.key === "R") {
         ev.preventDefault();
         resetCamera();
+      } else if (ev.key === "l" || ev.key === "L") {
+        ev.preventDefault();
+        if (isRoadmapOpen) {
+          closeRoadmapPanel();
+        } else {
+          openRoadmapPanel();
+        }
       } else if (ev.key === "+" || ev.key === "=") {
         ev.preventDefault();
         zoomAtPoint(THEME.camera.keyZoomFactor, width * 0.5, height * 0.5);
@@ -1918,15 +2477,32 @@
 
     async function bootstrap() {
       resize();
-      try {
-        const res = await fetch("./data/kosmos.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        buildGraph(data);
-      } catch (err) {
-        console.warn("Nutze Offline-Fallback statt ./data/kosmos.json:", err);
-        buildGraph(FALLBACK_DATA);
-      }
+
+      const loadKosmos = fetch("./data/kosmos.json", { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .catch((err) => {
+          console.warn("Nutze Offline-Fallback statt ./data/kosmos.json:", err);
+          return FALLBACK_DATA;
+        });
+
+      const loadRoadmap = fetch("./data/roadmap.json", { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .catch((err) => {
+          console.warn("Nutze Offline-Fallback statt ./data/roadmap.json:", err);
+          return FALLBACK_ROADMAP;
+        });
+
+      const [kosmosPayload, roadmapPayload] = await Promise.all([loadKosmos, loadRoadmap]);
+      buildGraph(kosmosPayload);
+      roadmapData = roadmapPayload;
+      updateRoadmapBadge();
+
       requestAnimationFrame(render);
     }
 

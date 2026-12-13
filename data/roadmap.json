@@ -1,0 +1,386 @@
+{
+  "kind": "list",
+  "meta": {
+    "lang": "de",
+    "subtitle": "Aktuelle Arbeitspakete, Ideen und erreichte Meilensteine im Projekt-Kosmos",
+    "title": "Lebendige Roadmap",
+    "updated": "2026-12-13"
+  },
+  "sections": [
+    {
+      "title": "Aktuell & Nächste Schritte",
+      "items": [
+        {
+          "checked": false,
+          "nodes": [
+            {
+              "type": "entity_ref",
+              "label": "TaxoLang"
+            },
+            {
+              "type": "text",
+              "text": " und "
+            },
+            {
+              "type": "entity_ref",
+              "label": "TaxoLang-Editor",
+              "target": "TaxoLang_Editor"
+            },
+            {
+              "type": "text",
+              "text": " über die neuen "
+            },
+            {
+              "type": "attribute",
+              "key": "Stack",
+              "value": "PyO3"
+            },
+            {
+              "type": "text",
+              "text": "-Bindings direkt zusammenführen "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Desktop"
+            }
+          ],
+          "notes": [
+            [
+              {
+                "type": "text",
+                "text": "Ziel: Live-Prüfung, Stammbaum-Ansicht und Bild-Assistent direkt in Python ohne Subprozess-Overhead."
+              }
+            ]
+          ]
+        },
+        {
+          "checked": false,
+          "nodes": [
+            {
+              "type": "text",
+              "text": "Stammbaum- und Hierarchie-Ansicht im Projekt-Kosmos über `taxo tree --format json` ergänzen ("
+            },
+            {
+              "type": "entity_ref",
+              "label": "TaxoLang"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "entity_ref",
+              "label": "Screenmaschine"
+            },
+            {
+              "type": "text",
+              "text": ") "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Kosmos"
+            }
+          ],
+          "notes": [
+            [
+              {
+                "type": "text",
+                "text": "Macht die `parent`/`parents`-Abstammung der Werkzeugfamilie direkt im Sternenhimmel sichtbar."
+              }
+            ]
+          ]
+        },
+        {
+          "checked": false,
+          "nodes": [
+            {
+              "type": "text",
+              "text": "Projekt-Screenshots per `taxo add-image` einbinden und im Glassmorphism-Panel darstellen ("
+            },
+            {
+              "type": "entity_ref",
+              "label": "SchreibmaschinePY"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "entity_ref",
+              "label": "Kochmaschine"
+            },
+            {
+              "type": "text",
+              "text": ") "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Medien"
+            }
+          ]
+        },
+        {
+          "checked": false,
+          "nodes": [
+            {
+              "type": "text",
+              "text": "`THEME`-Konfiguration für "
+            },
+            {
+              "type": "entity_ref",
+              "label": "Screenmaschine"
+            },
+            {
+              "type": "text",
+              "text": " in eine eigenständige `theme.json` auslagern "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Engine"
+            }
+          ],
+          "notes": [
+            [
+              {
+                "type": "text",
+                "text": "Schafft den sauberen Übergang von Phase 1 (Projekt-Kosmos) in die wiederverwendbare Bühnen-Engine."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ideen & Protosterne",
+      "items": [
+        {
+          "checked": false,
+          "nodes": [
+            {
+              "type": "entity_ref",
+              "label": "Kochmaschine"
+            },
+            {
+              "type": "text",
+              "text": " um eine strukturierte Warenkunde-Sammlung auf Basis von "
+            },
+            {
+              "type": "entity_ref",
+              "label": "TaxoLang"
+            },
+            {
+              "type": "text",
+              "text": " (`warenkunde.profile.toml`) erweitern "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Warenkunde"
+            }
+          ]
+        },
+        {
+          "checked": false,
+          "nodes": [
+            {
+              "type": "text",
+              "text": "Optionale GitHub-API-Anreicherung (aktuelle Releases & Aktivität) in der Build-Pipeline ergänzen ("
+            },
+            {
+              "type": "entity_ref",
+              "label": "TaxoLang"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "entity_ref",
+              "label": "SchreibmaschinePY"
+            },
+            {
+              "type": "text",
+              "text": ") "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Automation"
+            }
+          ]
+        },
+        {
+          "checked": false,
+          "nodes": [
+            {
+              "type": "entity_ref",
+              "label": "Screenmaschine"
+            },
+            {
+              "type": "text",
+              "text": " mit Dual-Screen-Regiepult und Typst-PDF-Export als erste Demo-Präsentation erproben "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Präsentation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Erreichte Meilensteine",
+      "items": [
+        {
+          "checked": true,
+          "nodes": [
+            {
+              "type": "entity_ref",
+              "label": "TaxoLang"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "attribute",
+              "key": "Meilenstein",
+              "value": "v0.2.0"
+            },
+            {
+              "type": "text",
+              "text": " veröffentlicht – mit `.taxo.list`/`.taxo.inv`, `tree`-JSON/Mermaid, `init`, `add-image` und "
+            },
+            {
+              "type": "attribute",
+              "key": "Stack",
+              "value": "PyO3"
+            },
+            {
+              "type": "text",
+              "text": "-Bindings "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Format"
+            }
+          ],
+          "notes": [
+            [
+              {
+                "type": "text",
+                "text": "Diese Roadmap ist das erste Live-Beispiel des neuen `.taxo.list`-Nebenformats direkt auf GitHub Pages."
+              }
+            ]
+          ]
+        },
+        {
+          "checked": true,
+          "nodes": [
+            {
+              "type": "text",
+              "text": "Interaktiven Projekt-Kosmos mit kosmischem Nebel, sanfter Bewegung sowie Maus- & Touch-Kamera veröffentlicht ("
+            },
+            {
+              "type": "entity_ref",
+              "label": "Screenmaschine"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "entity_ref",
+              "label": "Gemini"
+            },
+            {
+              "type": "text",
+              "text": ") "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Kosmos"
+            }
+          ],
+          "notes": [
+            [
+              {
+                "type": "text",
+                "text": "Entwickelt im Tandem nach Spec-Driven Development – ohne Build-Zwang und ohne Tracking."
+              }
+            ]
+          ]
+        },
+        {
+          "checked": true,
+          "nodes": [
+            {
+              "type": "entity_ref",
+              "label": "Kochmaschine"
+            },
+            {
+              "type": "text",
+              "text": " als offene Cooklang-Rezeptwerkstatt auf Basis von "
+            },
+            {
+              "type": "entity_ref",
+              "label": "SchreibmaschinePY"
+            },
+            {
+              "type": "text",
+              "text": " aufgebaut "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Desktop"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "nodes": [
+            {
+              "type": "entity_ref",
+              "label": "SchreibmaschinePY"
+            },
+            {
+              "type": "text",
+              "text": " als ablenkungsfreies Klartext-Fundament mit "
+            },
+            {
+              "type": "attribute",
+              "key": "Stack",
+              "value": "PySide6"
+            },
+            {
+              "type": "text",
+              "text": " und "
+            },
+            {
+              "type": "attribute",
+              "key": "Stack",
+              "value": "Typst"
+            },
+            {
+              "type": "text",
+              "text": " etabliert "
+            },
+            {
+              "type": "attribute",
+              "key": "Bereich",
+              "value": "Desktop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

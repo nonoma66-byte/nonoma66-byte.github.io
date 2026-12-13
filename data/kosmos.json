@@ -465,7 +465,7 @@
               "nodes": [
                 {
                   "type": "text",
-                  "text": "Der Kern kennt ausschließlich Frontmatter, Abschnitte, vier Sigils und Medienzuordnung; sämtliches Fachwissen lebt in deklarativen `.profile.toml`-Dateien ("
+                  "text": "Der Kern kennt ausschließlich Frontmatter, Abschnitte, vier Sigils, Nebenformate (`.taxo.list` & `.taxo.inv`) sowie Medienzuordnung; sämtliches Fachwissen lebt in deklarativen `.profile.toml`-Dateien ("
                 },
                 {
                   "type": "attribute",
@@ -478,8 +478,17 @@
                 },
                 {
                   "type": "attribute",
+                  "key": "Stack",
+                  "value": "PyO3"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
                   "key": "Meilenstein",
-                  "value": "v0.1.1"
+                  "value": "v0.2.0"
                 },
                 {
                   "type": "text",
@@ -493,6 +502,15 @@
                 {
                   "type": "text",
                   "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Ab `v0.2.0` bietet die CLI zudem Graph- und Mermaid-Exporte (`taxo tree`), eingebettete Standardprofile (`taxo init`), den Bild-Assistenten (`taxo add-image`) und direkte Python-Bindings für grafische Werkzeuge."
                 }
               ]
             },
@@ -529,7 +547,7 @@
               "nodes": [
                 {
                   "type": "text",
-                  "text": "Selbst diese Webseite entsteht direkt aus `.taxo`-Dateien über das statische Linux-Binary von TaxoLang."
+                  "text": "Selbst diese Webseite – inklusive ihrer lebendigen Roadmap (`.taxo.list`) – entsteht direkt aus Klartextdateien über das statische Linux-Binary von TaxoLang `v0.2.0`."
                 }
               ]
             }

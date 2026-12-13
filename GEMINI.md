@@ -23,5 +23,5 @@ Vor jeder Architektur- oder Code-Änderung müssen diese Dokumente beachtet werd
 ## 4. Arbeitsweise & Qualitätssicherung
 - **Sprache:** Kommunikation und Code-Kommentare auf **Deutsch**; technische Bezeichner (Variablen, Funktionen, CSS-Klassen, JSON-Keys) sauber auf **Englisch**.
 - **Kleine vertikale Schnitte:** Schrittweise entlang `docs/TASKS.md` vorgehen; jeder Schnitt muss direkt im Browser (Maus **und** Touch) prüfbar sein.
-- **TaxoLang-Prüfung:** Nach jeder Änderung in `kosmos/` zwingend `taxo check kosmos/ --strict` ausführen und `data/kosmos.json` per `taxo parse kosmos/` aktuell halten (das statische Linux-Binary `v0.1.1` übernimmt dies auf GitHub Actions automatisch).
+- **TaxoLang-Prüfung:** Nach jeder Änderung in `kosmos/` zwingend `taxo check kosmos/ --strict` ausführen und `data/kosmos.json` sowie `data/roadmap.json` per `taxo parse` aktuell halten (das statische Linux-Binary `v0.2.0` übernimmt dies auf GitHub Actions automatisch).
 - **Barrierearmut & Ruhe:** Animationen bleiben ruhig und respektieren `prefers-reduced-motion`.

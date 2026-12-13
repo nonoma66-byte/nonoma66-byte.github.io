@@ -17,10 +17,12 @@ coords:
 == Überblick ==
 **TaxoLang** ist ein langzeitstabiles Klartext-Format (`.taxo`) für biologische Taxonomien, Sammlungen, Warenkunde und Wissensnetze – angetrieben von einem generischen, profilbasierten Parser in #Sprache{Rust}.
 
-Der Kern kennt ausschließlich Frontmatter, Abschnitte, vier Sigils und Medienzuordnung; sämtliches Fachwissen lebt in deklarativen `.profile.toml`-Dateien (#Stack{CLI}, #Meilenstein{v0.1.1}, #Plattform{Linux & Windows}).
+Der Kern kennt ausschließlich Frontmatter, Abschnitte, vier Sigils, Nebenformate (`.taxo.list` & `.taxo.inv`) sowie Medienzuordnung; sämtliches Fachwissen lebt in deklarativen `.profile.toml`-Dateien (#Stack{CLI}, #Stack{PyO3}, #Meilenstein{v0.2.0}, #Plattform{Linux & Windows}).
+
+Ab `v0.2.0` bietet die CLI zudem Graph- und Mermaid-Exporte (`taxo tree`), eingebettete Standardprofile (`taxo init`), den Bild-Assistenten (`taxo add-image`) und direkte Python-Bindings für grafische Werkzeuge.
 
 &InspiriertVon{Kochmaschine}
 &LiefertDaten{TaxoLang_Editor}
 &LiefertDaten{Screenmaschine}
 
-> Selbst diese Webseite entsteht direkt aus `.taxo`-Dateien über das statische Linux-Binary von TaxoLang.
+> Selbst diese Webseite – inklusive ihrer lebendigen Roadmap (`.taxo.list`) – entsteht direkt aus Klartextdateien über das statische Linux-Binary von TaxoLang `v0.2.0`.

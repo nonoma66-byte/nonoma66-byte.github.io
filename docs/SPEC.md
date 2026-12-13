@@ -1,6 +1,6 @@
 # Fachliche & Visuelle Spezifikation (SPEC) – Projekt-Kosmos
 
-**Status:** v0.2 (umgesetzt) | **Live-URL:** `https://nonoma66-byte.github.io/`
+**Status:** v0.3 (umgesetzt) | **Live-URL:** `https://nonoma66-byte.github.io/`
 
 ---
 
@@ -20,6 +20,10 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
   * `&LiefertDaten{...}` – Technischer Datenfluss
   * `&Nutzt{...}` – Technische Abhängigkeit
   * `&Begleitet{...}` – Gemeinsame Entwicklung (Sternbild Gemini ♊ → Projekte)
+* **Lebendige Roadmap (`kosmos/Roadmap.taxo.list`, TaxoLang `v0.2.0`-Nebenformat):**
+  * Pflegt laufende Arbeitspakete, offene Ideen (`[ ]`) und erreichte Meilensteine (`[x]`) projektübergreifend als menschenlesbare Klartext-Checkliste.
+  * Verweist über `@Projekt`-Sigils direkt auf die Stammdateien (`kosmos/*.taxo`), trägt optionale Merkmale (`#`) und eingerückte Notizen (`  > ...`).
+  * Wird durch `taxo check kosmos/ --strict` automatisch mit auf gültige Syntax und intakte `@`/`&`-Verweise geprüft.
 
 ---
 
@@ -51,9 +55,13 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
 * **Klick vs. Ziehen:** Kurzes Antippen/Klicken öffnet das Info-Panel eines Sterns; erst ab einem kleinen Bewegungsschwellwert wird die Geste als Kamera-Bewegung gewertet.
 * **Reset:** Ein dezenter Button (z. B. „Ansicht zurücksetzen“ / Taste `0` oder `R`) führt die Kamera weich in die Standard-Übersicht zurück.
 
-### 4.2 Panels, Lizenz & Impressum
+### 4.2 Panels, Roadmap, Lizenz & Impressum
 * **Hover:** Stern oder Verbindungslinie hebt sich ruhig hervor und zeigt einen kompakten Tooltip.
-* **Info-Panel (Glassmorphism):** Klick auf einen Stern öffnet das halbtransparente Panel mit Beschreibung, Notizen (`>`), Merkmal-Badges (`#`), GitHub-Link und klickbaren Nachbar-Sternen.
+* **Info-Panel (Glassmorphism):** Klick auf einen Stern öffnet das halbtransparente Panel mit Beschreibung, Notizen (`>`), Merkmal-Badges (`#`), GitHub-Link, klickbaren Nachbar-Sternen und – sofern vorhanden – den zugeordneten **Roadmap-Punkten** aus `kosmos/Roadmap.taxo.list` (automatisch über `@`-Verweise verknüpft).
+* **Lebendige Roadmap (Overlay/Panel):** Ein dezenter Button **„Roadmap“** in der HUD-Leiste oben links (sowie Taste `L`) öffnet das ruhige Glassmorphism-Roadmap-Panel mit:
+  * Fortschrittsanzeige (`erledigt / gesamt`) und kompakten Filtern (**Alle**, **Offen**, **Erledigt**),
+  * klar gegliederten Abschnitten aus `kosmos/Roadmap.taxo.list` inkl. Checkbox-Status, Merkmal-Tags und Notizen,
+  * klickbaren `@Projekt`-Verweisen, die direkt zum jeweiligen Stern schwenken und dessen Info-Panel öffnen.
 * **MIT-Lizenz & Impressum:** Ganz unten rechts stehen dezent und jederzeit erreichbar sowohl der **MIT-Lizenz-Hinweis** (verlinkt auf `LICENSE`) als auch das **Impressum** (öffnet ein schlichtes Overlay).
 
 ---
