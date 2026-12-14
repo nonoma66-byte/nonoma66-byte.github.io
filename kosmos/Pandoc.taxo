@@ -1,0 +1,15 @@
+---
+kind: tool
+lang: de
+status: aktiv
+title: Pandoc
+subtitle: Universeller Dokumenten-Konverter für offene Textformate
+homepage: https://pandoc.org/
+license: GPL-2.0
+weight: 2
+---
+
+== Rolle im Kosmos ==
+**Pandoc** ist das Schweizer Taschenmesser für Dokumentformate: In **SchreibmaschinePY** übernimmt es die saubere Konvertierung zwischen Markdown, offenen Textformaten und vielfältigen Austausch- und Zielformaten (#Stack{Export}, #Fokus{Konvertierung}).
+
+> Orbit-Mond: Umkreist SchreibmaschinePY als verlässlicher Begleiter für offene Import- und Export-Pfade.

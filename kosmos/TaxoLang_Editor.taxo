@@ -20,5 +20,7 @@ Geplant mit #Sprache{Python}, #Stack{PySide6}, #Stack{PyO3} und #Plattform{Deskt
 
 &BautAuf{SchreibmaschinePY}
 &Nutzt{TaxoLang}
+&Nutzt{PySide6}
+&Nutzt{PyO3}
 
 > Fokus: Komfort einer Desktop-App bei voller Bewahrung der offenen Klartext-Dateien im Dateisystem.

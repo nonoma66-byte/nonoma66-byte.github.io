@@ -21,6 +21,8 @@ allowed_kinds = [
     "cluster",       # Übergeordnetes Themen-Sternbild
     "about",         # Polarstern ("Über mich")
     "constellation", # Sonder-Sternbild (z. B. Gemini)
+    "galaxy",        # Entfernte Sprach-Galaxie (Programmiersprache)
+    "tool",          # Externes Werkzeug / Ökosystem-Baustein (Mond oder Satellit)
 ]
 
 [frontmatter]
@@ -53,8 +55,9 @@ allowed = [
     "BautAuf",       # Direkte Weiterentwicklung / Nachfolger
     "InspiriertVon", # Ideen-Ursprung
     "LiefertDaten",  # Technischer Datenfluss
-    "Nutzt",         # Technische Abhängigkeit
+    "Nutzt",         # Technische Abhängigkeit (z. B. Projekt -> Bibliothek/Tool)
     "Begleitet",     # Gemeinsame Entwicklung (z. B. Sternbild Gemini -> Projekte)
+    "Speist",        # Sprach-Galaxie speist Projekt mit Sternenstaub
 ]
 
 [media]

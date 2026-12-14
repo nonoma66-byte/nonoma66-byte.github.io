@@ -21,5 +21,6 @@ Entsteht auf Basis von #Sprache{HTML/JS}, #Stack{Canvas}, #Stack{Typst} und #Pla
 
 &BautAuf{SchreibmaschinePY}
 &Nutzt{TaxoLang}
+&Nutzt{Typst}
 
 > Protostern: Dieser interaktive Projekt-Kosmos ist gleichzeitig der Phase-1-Prototyp der Screenmaschine-Bühnen-Engine.

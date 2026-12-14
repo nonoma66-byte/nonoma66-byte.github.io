@@ -24,5 +24,6 @@ Ab `v0.2.0` bietet die CLI zudem Graph- und Mermaid-Exporte (`taxo tree`), einge
 &InspiriertVon{Kochmaschine}
 &LiefertDaten{TaxoLang_Editor}
 &LiefertDaten{Screenmaschine}
+&Nutzt{PyO3}
 
 > Selbst diese Webseite – inklusive ihrer lebendigen Roadmap (`.taxo.list`) – entsteht direkt aus Klartextdateien über das statische Linux-Binary von TaxoLang `v0.2.0`.

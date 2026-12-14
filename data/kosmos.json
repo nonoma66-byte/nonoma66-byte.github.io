@@ -2,6 +2,64 @@
   "profile": "kosmos",
   "documents": [
     {
+      "id": "Cooklang",
+      "normalized_id": "cooklang",
+      "path": "Cooklang.taxo",
+      "meta": {
+        "homepage": "https://cooklang.org/",
+        "kind": "tool",
+        "lang": "de",
+        "license": "MIT",
+        "status": "aktiv",
+        "subtitle": "Offene Klartext-Auszeichnungssprache für Rezepte",
+        "title": "Cooklang",
+        "weight": 2
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**Cooklang** beschreibt Zutaten, Mengen, Kochgeschirr und Zeiten direkt im laufenden Klartext – menschenlesbar ohne Datenbank-Lock-in. In **Kochmaschine** bildet es die Grundlage für versionierbare Rezepte, Einkaufslisten und Kochbücher ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Format"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Klartext-Rezepte"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Orbit-Mond: Umkreist Kochmaschine als offener Standard für Rezepte im Dateisystem."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "Gemini",
       "normalized_id": "gemini",
       "path": "Gemini.taxo",
@@ -118,6 +176,144 @@
       ]
     },
     {
+      "id": "Ghostscript",
+      "normalized_id": "ghostscript",
+      "path": "Ghostscript.taxo",
+      "meta": {
+        "homepage": "https://www.ghostscript.com/",
+        "kind": "tool",
+        "lang": "de",
+        "license": "AGPL-3.0",
+        "status": "aktiv",
+        "subtitle": "PostScript- & PDF-Verarbeitung für druckreife Ausgaben",
+        "title": "Ghostscript",
+        "weight": 2
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**Ghostscript** ergänzt die Export- und Druck-Pipeline in **SchreibmaschinePY** um robuste PDF- und PostScript-Nachbearbeitung – etwa zum Optimieren, Prüfen und Aufbereiten druckfertiger PDF-Dokumente ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "PDF"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Druckvorstufe"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Orbit-Mond: Seit kurzem direkt in SchreibmaschinePY verankert – als ruhiger Begleiter für saubere PDF-Ausgaben."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HTML_JS",
+      "normalized_id": "html_js",
+      "path": "HTML_JS.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.87,
+          "y": 0.8
+        },
+        "homepage": "https://developer.mozilla.org/",
+        "kind": "galaxy",
+        "lang": "de",
+        "status": "aktiv",
+        "subtitle": "Entfernte Sprach-Galaxie – Reine Web-Standards, HTML5 Canvas & freie Bühnen",
+        "title": "HTML / JS",
+        "weight": 4
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Die **HTML/JS**-Galaxie steht für unmittelbare Zugänglichkeit ohne Installations- und Build-Zwang: Mit reinem HTML5 Canvas, CSS-Variablen und Vanilla JavaScript laufen Präsentationen und Wissenswelten direkt im Browser ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "HTML/JS"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Web-Standards"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Ohne Build-Zwang"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "Speist",
+                  "target": "Screenmaschine"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Tiefenraum: Dieser interaktive Projekt-Kosmos selbst schöpft direkt aus dem Sternenstaub dieser Galaxie."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "Kochmaschine",
       "normalized_id": "kochmaschine",
       "path": "Kochmaschine.taxo",
@@ -202,6 +398,24 @@
                   "type": "relation",
                   "relation_type": "BautAuf",
                   "target": "SchreibmaschinePY"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "PySide6"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "Cooklang"
                 }
               ]
             },
@@ -211,6 +425,368 @@
                 {
                   "type": "text",
                   "text": "Brücke: Aus dem Wunsch nach einer strukturierten Warenkunde für Zutaten und Gewürze entstand direkt die Idee zu TaxoLang."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Pandoc",
+      "normalized_id": "pandoc",
+      "path": "Pandoc.taxo",
+      "meta": {
+        "homepage": "https://pandoc.org/",
+        "kind": "tool",
+        "lang": "de",
+        "license": "GPL-2.0",
+        "status": "aktiv",
+        "subtitle": "Universeller Dokumenten-Konverter für offene Textformate",
+        "title": "Pandoc",
+        "weight": 2
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**Pandoc** ist das Schweizer Taschenmesser für Dokumentformate: In **SchreibmaschinePY** übernimmt es die saubere Konvertierung zwischen Markdown, offenen Textformaten und vielfältigen Austausch- und Zielformaten ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Export"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Konvertierung"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Orbit-Mond: Umkreist SchreibmaschinePY als verlässlicher Begleiter für offene Import- und Export-Pfade."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PyO3",
+      "normalized_id": "pyo3",
+      "path": "PyO3.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.64,
+          "y": 0.46
+        },
+        "homepage": "https://pyo3.rs/",
+        "kind": "tool",
+        "lang": "de",
+        "license": "MIT / Apache-2.0",
+        "status": "aktiv",
+        "subtitle": "Native Rust-zu-Python-Brücke für direkte Erweiterungsmodule",
+        "title": "PyO3",
+        "weight": 2
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**PyO3** schlägt die direkte Brücke zwischen den beiden Galaxien Rust und Python: Der **TaxoLang**-Parser lässt sich dadurch unmittelbar als schnelles natives Modul im **TaxoLang-Editor** einbinden – ganz ohne Subprozess-Overhead ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "FFI"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Rust ↔ Python"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Begleit-Satellit: Schwebt genau zwischen dem Rust-Kern von TaxoLang und seiner Python-Werkstatt."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PySide6",
+      "normalized_id": "pyside6",
+      "path": "PySide6.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.38,
+          "y": 0.22
+        },
+        "homepage": "https://doc.qt.io/qtforpython-6/",
+        "kind": "tool",
+        "lang": "de",
+        "license": "LGPL-3.0",
+        "status": "aktiv",
+        "subtitle": "Offizielle Python-Bindings für das Qt-6-Desktop-Framework",
+        "title": "PySide6",
+        "weight": 3
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**PySide6** verleiht den Python-Werkzeugen im Kosmos eine native, aufgeräumte Desktop-Oberfläche unter Linux und Windows – ohne Browser-Overhead ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Desktop-GUI"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Qt 6"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Begleit-Satellit: Verbindet die grafischen Werkstätten SchreibmaschinePY, Kochmaschine und TaxoLang-Editor auf einer gemeinsamen UI-Basis."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Python",
+      "normalized_id": "python",
+      "path": "Python.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.22,
+          "y": 0.82
+        },
+        "homepage": "https://www.python.org/",
+        "kind": "galaxy",
+        "lang": "de",
+        "license": "PSF",
+        "status": "aktiv",
+        "subtitle": "Entfernte Sprach-Galaxie – Desktop-Werkzeuge, Plugin-Ökosystem & Automatisierung",
+        "title": "Python",
+        "weight": 5
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Die **Python**-Galaxie bildet die fruchtbare Heimat der grafischen Desktop-Werkzeuge im Projekt-Kosmos. Mit klarer Lesbarkeit, schneller Iteration und der Brücke zu Qt (`PySide6`) und Rust (`PyO3`) speist sie "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "Python"
+                },
+                {
+                  "type": "text",
+                  "text": "-Projekte mit Sternenstaub ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Desktop-Apps"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Scripting"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "Speist",
+                  "target": "SchreibmaschinePY"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Speist",
+                  "target": "Kochmaschine"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Speist",
+                  "target": "TaxoLang_Editor"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Tiefenraum: Von SchreibmaschinePY über Kochmaschine bis zum TaxoLang-Editor verbindet Python fachliche Praxis mit offenem Klartext."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Rust",
+      "normalized_id": "rust",
+      "path": "Rust.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.56,
+          "y": 0.85
+        },
+        "homepage": "https://www.rust-lang.org/",
+        "kind": "galaxy",
+        "lang": "de",
+        "license": "MIT / Apache-2.0",
+        "status": "aktiv",
+        "subtitle": "Entfernte Sprach-Galaxie – Speichersichere Parser, statische CLI-Binaries & Tempo",
+        "title": "Rust",
+        "weight": 5
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Die **Rust**-Galaxie liefert das robuste, langlebige Fundament für den Format- und Parser-Kern im Kosmos. Ohne Laufzeit-Abhängigkeiten entstehen daraus statische Binaries für Linux und Windows sowie schnelle native Bindings für Python ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Sprache",
+                  "value": "Rust"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Parser & CLI"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "Langzeitstabilität"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "Speist",
+                  "target": "TaxoLang"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Tiefenraum: Ein einziges statisches Linux-Binary aus der Rust-Galaxie baut diesen gesamten Projekt-Kosmos vollautomatisch auf GitHub Pages."
                 }
               ]
             }
@@ -282,6 +858,24 @@
                 },
                 {
                   "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Pandoc"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Ghostscript"
+                },
+                {
+                  "type": "text",
                   "text": " und "
                 },
                 {
@@ -292,6 +886,43 @@
                 {
                   "type": "text",
                   "text": " bildet ihre modulare Plugin-Architektur den Ursprung für alle weiteren Werkzeuge im Kosmos."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "PySide6"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "Typst"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "Pandoc"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "Ghostscript"
                 }
               ]
             },
@@ -402,6 +1033,15 @@
                   "type": "relation",
                   "relation_type": "Nutzt",
                   "target": "TaxoLang"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "Typst"
                 }
               ]
             },
@@ -539,6 +1179,15 @@
                   "type": "relation",
                   "relation_type": "LiefertDaten",
                   "target": "Screenmaschine"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "PyO3"
                 }
               ]
             },
@@ -648,6 +1297,24 @@
                   "type": "relation",
                   "relation_type": "Nutzt",
                   "target": "TaxoLang"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "PySide6"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "relation",
+                  "relation_type": "Nutzt",
+                  "target": "PyO3"
                 }
               ]
             },
@@ -657,6 +1324,68 @@
                 {
                   "type": "text",
                   "text": "Fokus: Komfort einer Desktop-App bei voller Bewahrung der offenen Klartext-Dateien im Dateisystem."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Typst",
+      "normalized_id": "typst",
+      "path": "Typst.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.44,
+          "y": 0.67
+        },
+        "homepage": "https://typst.app/",
+        "kind": "tool",
+        "lang": "de",
+        "license": "Apache-2.0",
+        "status": "aktiv",
+        "subtitle": "Modernes, pfeilschnelles Satzsystem für druckreife PDFs",
+        "title": "Typst",
+        "weight": 3
+      },
+      "sections": [
+        {
+          "title": "Rolle im Kosmos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**Typst** trennt Inhalt und Satz elegant voneinander: Es verwandelt strukturierte Klartext-Dokumente und Präsentationen in Sekundenbruchteilen in typografisch hochwertige PDFs ("
+                },
+                {
+                  "type": "attribute",
+                  "key": "Stack",
+                  "value": "Satzsystem"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "attribute",
+                  "key": "Fokus",
+                  "value": "PDF-Export"
+                },
+                {
+                  "type": "text",
+                  "text": ")."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Begleit-Satellit: Trägt sowohl den Buch- und Dokumentensatz von SchreibmaschinePY als auch den PDF-Handout-Export der Screenmaschine."
                 }
               ]
             }

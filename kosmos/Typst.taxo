@@ -1,0 +1,18 @@
+---
+kind: tool
+lang: de
+status: aktiv
+title: Typst
+subtitle: Modernes, pfeilschnelles Satzsystem für druckreife PDFs
+homepage: https://typst.app/
+license: Apache-2.0
+weight: 3
+coords:
+  x: 0.44
+  y: 0.67
+---
+
+== Rolle im Kosmos ==
+**Typst** trennt Inhalt und Satz elegant voneinander: Es verwandelt strukturierte Klartext-Dokumente und Präsentationen in Sekundenbruchteilen in typografisch hochwertige PDFs (#Stack{Satzsystem}, #Fokus{PDF-Export}).
+
+> Begleit-Satellit: Trägt sowohl den Buch- und Dokumentensatz von SchreibmaschinePY als auch den PDF-Handout-Export der Screenmaschine.

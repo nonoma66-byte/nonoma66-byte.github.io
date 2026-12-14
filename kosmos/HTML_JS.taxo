@@ -1,0 +1,19 @@
+---
+kind: galaxy
+lang: de
+status: aktiv
+title: HTML / JS
+subtitle: Entfernte Sprach-Galaxie – Reine Web-Standards, HTML5 Canvas & freie Bühnen
+homepage: https://developer.mozilla.org/
+weight: 4
+coords:
+  x: 0.87
+  y: 0.80
+---
+
+== Rolle im Kosmos ==
+Die **HTML/JS**-Galaxie steht für unmittelbare Zugänglichkeit ohne Installations- und Build-Zwang: Mit reinem HTML5 Canvas, CSS-Variablen und Vanilla JavaScript laufen Präsentationen und Wissenswelten direkt im Browser (#Sprache{HTML/JS}, #Fokus{Web-Standards}, #Fokus{Ohne Build-Zwang}).
+
+&Speist{Screenmaschine}
+
+> Tiefenraum: Dieser interaktive Projekt-Kosmos selbst schöpft direkt aus dem Sternenstaub dieser Galaxie.

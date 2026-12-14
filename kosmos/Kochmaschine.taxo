@@ -20,5 +20,7 @@ coords:
 Technisch nutzt sie #Sprache{Python}, #Stack{PySide6}, #Stack{Cooklang} und #Plattform{Desktop}.
 
 &BautAuf{SchreibmaschinePY}
+&Nutzt{PySide6}
+&Nutzt{Cooklang}
 
 > Brücke: Aus dem Wunsch nach einer strukturierten Warenkunde für Zutaten und Gewürze entstand direkt die Idee zu TaxoLang.

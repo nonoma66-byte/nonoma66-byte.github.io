@@ -1,0 +1,15 @@
+---
+kind: tool
+lang: de
+status: aktiv
+title: Ghostscript
+subtitle: PostScript- & PDF-Verarbeitung für druckreife Ausgaben
+homepage: https://www.ghostscript.com/
+license: AGPL-3.0
+weight: 2
+---
+
+== Rolle im Kosmos ==
+**Ghostscript** ergänzt die Export- und Druck-Pipeline in **SchreibmaschinePY** um robuste PDF- und PostScript-Nachbearbeitung – etwa zum Optimieren, Prüfen und Aufbereiten druckfertiger PDF-Dokumente (#Stack{PDF}, #Fokus{Druckvorstufe}).
+
+> Orbit-Mond: Seit kurzem direkt in SchreibmaschinePY verankert – als ruhiger Begleiter für saubere PDF-Ausgaben.

@@ -168,6 +168,25 @@
       display: inline-block;
     }
 
+    .legend-galaxy {
+      width: 12px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      background: radial-gradient(circle, #e2e8f0 0%, rgba(125, 211, 252, 0.55) 55%, transparent 100%);
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      transform: rotate(-18deg);
+    }
+
+    .legend-tool {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      border: 1px solid rgba(186, 230, 253, 0.72);
+      background: rgba(186, 230, 253, 0.28);
+      transform: rotate(45deg);
+    }
+
     /* Lizenz- & Impressum-Leiste unten rechts */
     .hud-footer-right {
       position: fixed;
@@ -778,6 +797,8 @@
     <span class="legend-item"><span class="legend-dot" style="background:#60a5fa"></span>Python</span>
     <span class="legend-item"><span class="legend-dot" style="background:#facc15"></span>HTML/JS</span>
     <span class="legend-item"><span class="legend-dot" style="background:#e2e8f0"></span>Konzept / Polarstern</span>
+    <span class="legend-item"><span class="legend-galaxy"></span>Galaxien: Sprachen</span>
+    <span class="legend-item"><span class="legend-tool"></span>Monde &amp; Satelliten: Tools</span>
   </div>
 
   <footer class="hud-footer-right" aria-label="Rechtliches und Lizenz">
@@ -1021,6 +1042,7 @@
         "html/js": "#facc15",
         about: "#f8fafc",
         constellation: "#c4b5fd",
+        tool: "#bae6fd",
         default: "#e2e8f0"
       },
       edges: {
@@ -1028,14 +1050,63 @@
         highlightColor: "rgba(125, 211, 252, 0.82)",
         companionColor: "rgba(196, 181, 253, 0.14)",
         companionHighlight: "rgba(196, 181, 253, 0.62)",
+        toolColor: "rgba(186, 230, 253, 0.13)",
+        toolHighlight: "rgba(186, 230, 253, 0.62)",
         pulseColor: "#e0f2fe",
         labels: {
           BautAuf: "baut auf",
           InspiriertVon: "inspiriert von",
           LiefertDaten: "liefert Daten für",
           Nutzt: "nutzt",
-          Begleitet: "begleitet"
+          Begleitet: "begleitet",
+          Speist: "speist"
         }
+      },
+      // Entfernte Sprach-Galaxien im tieferen Raum (Parallaxe zwischen Nebel und Projekten)
+      galaxies: {
+        parallax: 0.62,
+        baseRadius: 38,
+        tiltY: 0.44,
+        armCount: 2,
+        armTurns: 1.6,
+        armSpread: 0.34,
+        starsPerArm: 42,
+        haloScale: 2.85,
+        rotationSpeed: 0.048,
+        tiltAngles: {
+          python: -0.32,
+          rust: 0.24,
+          html_js: -0.26
+        },
+        defaultTiltAngle: -0.28
+      },
+      // Sanft fließende Sternenstaub-Ströme von Sprach-Galaxien zu Projekten
+      stardust: {
+        particlesPerStream: 22,
+        flowSpeed: 0.055,
+        curveBend: 0.14,
+        sourceSpread: 20,
+        targetSpread: 4,
+        ribbonAlpha: 0.065,
+        ribbonHighlightAlpha: 0.28,
+        particleMinSize: 0.9,
+        particleMaxSize: 2.25,
+        particleAlpha: 0.70,
+        highlightParticleAlpha: 0.96
+      },
+      // Externe Werkzeuge im Hybrid-Modell (Orbit-Monde bei 1 Projekt, Satelliten bei >= 2 Projekten)
+      tools: {
+        orbitBaseRadius: 46,
+        orbitRadiusStep: 15,
+        orbitTiltY: 0.78,
+        orbitSpeed: 0.13,
+        orbitRingColor: "rgba(186, 230, 253, 0.15)",
+        orbitRingHighlight: "rgba(186, 230, 253, 0.50)",
+        moonRadius: 4.1,
+        satelliteRadius: 5.2,
+        orbitLabelBaseAlpha: 0.50,
+        orbitLabelZoomThreshold: 1.24,
+        satelliteLabelBaseAlpha: 0.76
       },
       geminiConstellation: {
         // Relative Offsets um den Ankerpunkt von Gemini.taxo (Castor & Pollux oben)
@@ -1074,7 +1145,9 @@
       concept: "Konzept",
       cluster: "Cluster",
       about: "Polarstern",
-      constellation: "Sternbild"
+      constellation: "Sternbild",
+      galaxy: "Sprach-Galaxie",
+      tool: "Externes Werkzeug"
     };
 
     // Minimaler Offline-Fallback, falls index.html direkt über file:// ohne Webserver geöffnet wird
@@ -1241,18 +1314,99 @@
       return { attributes, relations };
     }
 
+    function createSeededRandom(seedText) {
+      let h = 2166136261 >>> 0;
+      const str = String(seedText || "kosmos");
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h += 0x6d2b79f5;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function hexToRgb(hex) {
+      const clean = String(hex || "#e2e8f0").replace("#", "").trim();
+      const full = clean.length === 3
+        ? clean.split("").map((c) => c + c).join("")
+        : clean;
+      const num = parseInt(full, 16);
+      if (Number.isNaN(num)) return { r: 226, g: 232, b: 240 };
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function createGalaxyStars(seedId) {
+      const rand = createSeededRandom("galaxy:" + seedId);
+      const cfg = THEME.galaxies;
+      const stars = [];
+
+      for (let arm = 0; arm < cfg.armCount; arm++) {
+        const baseArmAngle = (arm / cfg.armCount) * Math.PI * 2;
+        for (let i = 0; i < cfg.starsPerArm; i++) {
+          const u = (i + rand() * 0.8) / cfg.starsPerArm;
+          const dist = Math.pow(u, 0.78);
+          const spiralAngle = baseArmAngle + dist * Math.PI * 2 * cfg.armTurns;
+          const scatter = (rand() - 0.5) * cfg.armSpread * (0.55 + dist * 1.15);
+          const radialJitter = (rand() - 0.5) * 0.16 * (0.4 + dist);
+          stars.push({
+            angle: spiralAngle + scatter,
+            dist: Math.max(0.06, Math.min(1.18, dist + radialJitter)),
+            size: 0.65 + (1 - dist * 0.55) * 1.45 * (0.6 + rand() * 0.7),
+            alpha: (0.28 + rand() * 0.52) * (1 - dist * 0.42),
+            twinklePhase: rand() * Math.PI * 2,
+            twinkleSpeed: 0.7 + rand() * 1.1,
+            isDustCloud: i % 4 === 0,
+            whiteMix: rand() * 0.55
+          });
+        }
+      }
+      return stars;
+    }
+
+    function createStardustParticles(seedId) {
+      const rand = createSeededRandom("stardust:" + seedId);
+      const count = THEME.stardust.particlesPerStream;
+      const particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          phase: (i / count) + rand() * (0.65 / count),
+          speedMul: 0.78 + rand() * 0.44,
+          lateralOffset: (rand() - 0.5) * 2,
+          lateralFreq: 0.6 + rand() * 1.1,
+          lateralPhase: rand() * Math.PI * 2,
+          size: THEME.stardust.particleMinSize + rand() * (THEME.stardust.particleMaxSize - THEME.stardust.particleMinSize),
+          alpha: 0.45 + rand() * 0.55,
+          whiteMix: 0.22 + rand() * 0.45
+        });
+      }
+      return particles;
+    }
+
     function resolveStarColor(doc, attributes) {
       const kind = doc.meta?.kind;
       if (kind === "about") return THEME.starColors.about;
       if (kind === "constellation") return THEME.starColors.constellation;
+      if (kind === "tool") return THEME.starColors.tool;
 
       const langAttr = attributes.find((a) => a.key.toLowerCase() === "sprache" && a.value);
       if (langAttr) {
         const key = langAttr.value.trim().toLowerCase();
         if (THEME.starColors[key]) return THEME.starColors[key];
       }
+      const normKey = normalizeId(doc.id).replace(/_/g, "/");
+      if (THEME.starColors[normKey]) return THEME.starColors[normKey];
       return THEME.starColors.default;
     }
+
+    let orbitGroups = new Map();
 
     function buildGraph(data) {
       const docs = data.documents || [];
@@ -1261,35 +1415,59 @@
       nodes = docs.map((doc, idx) => {
         const { attributes, relations } = extractAttributesAndRelations(doc);
         const coords = doc.meta?.coords || {};
+        const hasExplicitCoords = typeof coords.x === "number" && typeof coords.y === "number";
         const fallbackAngle = (idx / Math.max(docs.length, 1)) * Math.PI * 2;
-        const nx = typeof coords.x === "number" ? coords.x : 0.5 + Math.cos(fallbackAngle) * 0.28;
-        const ny = typeof coords.y === "number" ? coords.y : 0.5 + Math.sin(fallbackAngle) * 0.22;
+        const nx = hasExplicitCoords ? coords.x : 0.5 + Math.cos(fallbackAngle) * 0.28;
+        const ny = hasExplicitCoords ? coords.y : 0.5 + Math.sin(fallbackAngle) * 0.22;
         const weight = Number(doc.meta?.weight) || 3;
+        const kind = doc.meta?.kind || "app";
+        const normalizedId = doc.normalized_id || normalizeId(doc.id);
+        const color = resolveStarColor(doc, attributes);
+        const rand = createSeededRandom("node:" + normalizedId);
 
         const item = {
           id: doc.id,
-          normalizedId: doc.normalized_id || normalizeId(doc.id),
+          normalizedId,
           doc,
           title: doc.meta?.title || doc.id.replace(/_/g, " "),
           subtitle: doc.meta?.subtitle || "",
-          kind: doc.meta?.kind || "app",
+          kind,
           status: doc.meta?.status || "aktiv",
           weight,
+          hasExplicitCoords,
           nx,
           ny,
+          parallax: kind === "galaxy" ? THEME.galaxies.parallax : 1,
           baseX: 0,
           baseY: 0,
           wx: 0,
           wy: 0,
           x: 0,
           y: 0,
-          radius: 5 + weight * 1.9,
+          radius: kind === "galaxy"
+            ? THEME.galaxies.baseRadius * (0.86 + weight * 0.04)
+            : kind === "tool"
+              ? THEME.tools.satelliteRadius
+              : 5 + weight * 1.9,
           screenHitR: 20,
-          color: resolveStarColor(doc, attributes),
+          color,
+          rgb: hexToRgb(color),
           attributes,
           relations,
-          phase: Math.random() * Math.PI * 2,
-          floatScale: 0.78 + Math.random() * 0.44
+          phase: rand() * Math.PI * 2,
+          floatScale: 0.78 + rand() * 0.44,
+          galaxyTilt: kind === "galaxy"
+            ? (THEME.galaxies.tiltAngles[normalizedId] ?? THEME.galaxies.defaultTiltAngle)
+            : 0,
+          galaxyStars: kind === "galaxy" ? createGalaxyStars(normalizedId) : null,
+          toolMode: null,
+          orbitHost: null,
+          orbitIndex: 0,
+          orbitCount: 0,
+          orbitRadius: THEME.tools.orbitBaseRadius,
+          orbitTilt: 0,
+          orbitSpeed: THEME.tools.orbitSpeed,
+          orbitStartAngle: 0
         };
 
         byNormId.set(item.normalizedId, item);
@@ -1297,19 +1475,78 @@
       });
 
       edges = [];
+      let stardustIdx = 0;
       for (const source of nodes) {
         for (const rel of source.relations) {
           const target = byNormId.get(rel.targetId);
           if (!target || target === source) continue;
-          edges.push({
+          const isStardust = rel.relationType === "Speist";
+          const edge = {
             from: source,
             to: target,
             relationType: rel.relationType,
             label: THEME.edges.labels[rel.relationType] || rel.relationType,
             isCompanion: rel.relationType === "Begleitet",
-            pulseOffset: Math.random()
-          });
+            isStardust,
+            isToolEdge: false,
+            isOrbitEdge: false,
+            pulseOffset: Math.random(),
+            stardustParticles: isStardust
+              ? createStardustParticles(`${source.normalizedId}->${target.normalizedId}`)
+              : null,
+            curveSign: isStardust ? (stardustIdx++ % 2 === 0 ? 1 : -1) : 1,
+            cpx: 0,
+            cpy: 0
+          };
+          edges.push(edge);
         }
+      }
+
+      // Hybrid-Modus für externe Werkzeuge automatisch aus dem Graphen ableiten:
+      // 1 Projekt nutzt Tool -> Orbit-Mond um dieses Projekt; >= 2 Projekte -> geteilter Begleit-Satellit
+      orbitGroups = new Map();
+      for (const node of nodes) {
+        if (node.kind !== "tool") continue;
+        const incomingUses = edges.filter((e) => e.to === node && e.relationType === "Nutzt");
+        const hosts = incomingUses.map((e) => e.from);
+
+        if (hosts.length === 1) {
+          node.toolMode = "orbit";
+          node.orbitHost = hosts[0];
+          node.radius = THEME.tools.moonRadius;
+          incomingUses[0].isOrbitEdge = true;
+          if (!orbitGroups.has(hosts[0])) {
+            orbitGroups.set(hosts[0], []);
+          }
+          orbitGroups.get(hosts[0]).push(node);
+        } else {
+          node.toolMode = "satellite";
+          node.radius = THEME.tools.satelliteRadius;
+          for (const e of incomingUses) {
+            e.isToolEdge = true;
+          }
+          // Falls keine expliziten Koordinaten angegeben sind, sanft am Schwerpunkt der Projekte platzieren
+          if (!node.hasExplicitCoords && hosts.length >= 2) {
+            const sumX = hosts.reduce((acc, h) => acc + h.nx, 0);
+            const sumY = hosts.reduce((acc, h) => acc + h.ny, 0);
+            node.nx = sumX / hosts.length;
+            node.ny = sumY / hosts.length;
+          }
+        }
+      }
+
+      // Mehrere Orbit-Monde desselben Projekts sauber in Radius, Phase und Neigung verteilen
+      for (const [host, moons] of orbitGroups.entries()) {
+        moons.sort((a, b) => a.normalizedId.localeCompare(b.normalizedId));
+        const count = moons.length;
+        moons.forEach((moon, index) => {
+          moon.orbitIndex = index;
+          moon.orbitCount = count;
+          moon.orbitRadius = THEME.tools.orbitBaseRadius + index * THEME.tools.orbitRadiusStep;
+          moon.orbitTilt = count === 1 ? -0.22 : (index % 2 === 0 ? -0.24 : 0.28);
+          moon.orbitSpeed = THEME.tools.orbitSpeed * (index % 2 === 0 ? 1 : -0.82);
+          moon.orbitStartAngle = -0.65 + (index / count) * Math.PI * 2;
+        });
       }
 
       layoutNodes();
@@ -1322,8 +1559,22 @@
       const usableH = Math.max(200, height - padY * 2);
 
       for (const node of nodes) {
+        if (node.toolMode === "orbit") continue;
         node.baseX = padX + node.nx * usableW;
         node.baseY = padY + node.ny * usableH;
+        node.wx = node.baseX;
+        node.wy = node.baseY;
+        const projected = worldToScreen(node.wx, node.wy, node.parallax);
+        node.x = projected.x;
+        node.y = projected.y;
+      }
+
+      // Initialpositionen für Orbit-Monde sofort an ihren Host anlehnen
+      for (const node of nodes) {
+        if (node.toolMode !== "orbit" || !node.orbitHost) continue;
+        const host = node.orbitHost;
+        node.baseX = host.baseX + Math.cos(node.orbitStartAngle) * node.orbitRadius;
+        node.baseY = host.baseY + Math.sin(node.orbitStartAngle) * node.orbitRadius * THEME.tools.orbitTiltY;
         node.wx = node.baseX;
         node.wy = node.baseY;
         const projected = worldToScreen(node.wx, node.wy, 1);
@@ -1437,8 +1688,10 @@
         const desiredScreenY = width > 640 ? height * 0.5 : height * 0.34;
         const cx = width * 0.5;
         const cy = height * 0.5;
-        camera.targetX = node.wx - cx - (desiredScreenX - cx) / camera.targetZoom;
-        camera.targetY = node.wy - cy - (desiredScreenY - cy) / camera.targetZoom;
+        const p = node.parallax || 1;
+        const z = 1 + (camera.targetZoom - 1) * p;
+        camera.targetX = (node.wx - cx - (desiredScreenX - cx) / z) / p;
+        camera.targetY = (node.wy - cy - (desiredScreenY - cy) / z) / p;
         clampCameraTarget();
       }
     }
@@ -1463,20 +1716,48 @@
       const speed = THEME.motion.nodeFloatSpeed;
       const rx = THEME.motion.nodeFloatRadiusX;
       const ry = THEME.motion.nodeFloatRadiusY;
+      const visualZoom = Math.pow(camera.zoom, 0.75);
 
+      // Durchlauf 1: Vordergrund-Sterne, Satelliten und entfernte Galaxien
       for (const node of nodes) {
-        const dx = Math.sin(time * speed + node.phase) * rx * node.floatScale * floatAmp;
-        const dy = Math.cos(time * speed * 0.83 + node.phase * 1.37) * ry * node.floatScale * floatAmp;
+        if (node.toolMode === "orbit") continue;
+        const kindFloatMul = node.kind === "galaxy" ? 0.42 : (node.kind === "tool" ? 0.65 : 1.0);
+        const dx = Math.sin(time * speed + node.phase) * rx * node.floatScale * kindFloatMul * floatAmp;
+        const dy = Math.cos(time * speed * 0.83 + node.phase * 1.37) * ry * node.floatScale * kindFloatMul * floatAmp;
         node.wx = node.baseX + dx;
         node.wy = node.baseY + dy;
 
+        const pos = worldToScreen(node.wx, node.wy, node.parallax);
+        node.x = pos.x;
+        node.y = pos.y;
+        if (node.kind === "constellation") {
+          node.screenHitR = Math.max(36, 44 * visualZoom);
+        } else if (node.kind === "galaxy") {
+          node.screenHitR = Math.max(36, (node.radius + 8) * Math.pow(pos.scale, 0.8));
+        } else if (node.kind === "tool") {
+          node.screenHitR = Math.max(18, (node.radius + 11) * visualZoom);
+        } else {
+          node.screenHitR = Math.max(22, (node.radius + 11) * visualZoom);
+        }
+      }
+
+      // Durchlauf 2: Orbit-Monde kreisen ruhig um die aktuelle Position ihres Host-Projekts
+      const orbitMotion = isReducedMotion ? 0 : 1;
+      for (const node of nodes) {
+        if (node.toolMode !== "orbit" || !node.orbitHost) continue;
+        const host = node.orbitHost;
+        const angle = node.orbitStartAngle + time * node.orbitSpeed * orbitMotion;
+        const lx = Math.cos(angle) * node.orbitRadius;
+        const ly = Math.sin(angle) * node.orbitRadius * THEME.tools.orbitTiltY;
+        const cosT = Math.cos(node.orbitTilt);
+        const sinT = Math.sin(node.orbitTilt);
+
+        node.wx = host.wx + (lx * cosT - ly * sinT);
+        node.wy = host.wy + (lx * sinT + ly * cosT);
         const pos = worldToScreen(node.wx, node.wy, 1);
         node.x = pos.x;
         node.y = pos.y;
-        const visualZoom = Math.pow(camera.zoom, 0.75);
-        node.screenHitR = node.kind === "constellation"
-          ? Math.max(36, 44 * visualZoom)
-          : Math.max(22, (node.radius + 11) * visualZoom);
+        node.screenHitR = Math.max(15, (node.radius + 10) * visualZoom);
       }
     }
 
@@ -1506,18 +1787,51 @@
       return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
     }
 
+    function distanceToQuadBezier(px, py, x0, y0, cpx, cpy, x1, y1) {
+      let minDist = Infinity;
+      let prevX = x0;
+      let prevY = y0;
+      const steps = 12;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const mt = 1 - t;
+        const nx = mt * mt * x0 + 2 * mt * t * cpx + t * t * x1;
+        const ny = mt * mt * y0 + 2 * mt * t * cpy + t * t * y1;
+        const d = distanceToSegment(px, py, prevX, prevY, nx, ny);
+        if (d < minDist) minDist = d;
+        prevX = nx;
+        prevY = ny;
+      }
+      return minDist;
+    }
+
     function hitTest(mx, my) {
+      // 1. Zuerst Vordergrund-Knoten (Orbit-Monde, Leitsterne, Satelliten, Polarstern, Gemini)
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
+        if (n.kind === "galaxy") continue;
         if (Math.hypot(mx - n.x, my - n.y) <= n.screenHitR) {
           return { node: n, edge: null };
         }
       }
 
+      // 2. Danach die weiter entfernten Sprach-Galaxien im tieferen Raum
+      for (let i = nodes.length - 1; i >= 0; i--) {
+        const n = nodes[i];
+        if (n.kind !== "galaxy") continue;
+        if (Math.hypot(mx - n.x, my - n.y) <= n.screenHitR) {
+          return { node: n, edge: null };
+        }
+      }
+
+      // 3. Schließlich Kanten (inkl. geschwungener Sternenstaub-Ströme, aber ohne Orbit-Kanten)
       let closestEdge = null;
       let minDist = 12;
       for (const edge of edges) {
-        const d = distanceToSegment(mx, my, edge.from.x, edge.from.y, edge.to.x, edge.to.y);
+        if (edge.isOrbitEdge) continue;
+        const d = edge.isStardust
+          ? distanceToQuadBezier(mx, my, edge.from.x, edge.from.y, edge.cpx, edge.cpy, edge.to.x, edge.to.y)
+          : distanceToSegment(mx, my, edge.from.x, edge.from.y, edge.to.x, edge.to.y);
         if (d < minDist) {
           minDist = d;
           closestEdge = edge;
@@ -1594,11 +1908,219 @@
       }
     }
 
+    function drawGalaxy(node, time, isActive) {
+      const cfg = THEME.galaxies;
+      const posScale = 1 + (camera.zoom - 1) * node.parallax;
+      const gScale = Math.pow(posScale, 0.78);
+      const radius = node.radius * gScale * (isActive ? 1.12 : 1.0);
+      const { r, g, b } = node.rgb;
+      const rot = isReducedMotion ? 0 : time * cfg.rotationSpeed;
+
+      ctx.save();
+      ctx.translate(node.x, node.y);
+      ctx.rotate(node.galaxyTilt);
+      ctx.scale(1, cfg.tiltY);
+
+      // Weicher kosmischer Galaxien-Halo (additive Mischung für leuchtende Tiefe)
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const haloR = radius * cfg.haloScale;
+      const haloGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, haloR);
+      haloGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${isActive ? 0.36 : 0.24})`);
+      haloGrad.addColorStop(0.38, `rgba(${r}, ${g}, ${b}, ${isActive ? 0.14 : 0.085})`);
+      haloGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = haloGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sanft rotierende Spiralarme aus feinen Sternen und Staubwolken
+      ctx.rotate(rot);
+      for (const s of node.galaxyStars || []) {
+        const sr = s.dist * radius * 1.48;
+        const sx = Math.cos(s.angle) * sr;
+        const sy = Math.sin(s.angle) * sr;
+        const twinkleAmp = isReducedMotion ? 0.05 : 0.24;
+        const twinkle = (1 - twinkleAmp) + twinkleAmp * Math.sin(time * s.twinkleSpeed + s.twinklePhase);
+        const alpha = Math.min(1, s.alpha * twinkle * (isActive ? 1.28 : 1.0));
+
+        const pr = Math.round(r + (255 - r) * s.whiteMix);
+        const pg = Math.round(g + (255 - g) * s.whiteMix);
+        const pb = Math.round(b + (255 - b) * s.whiteMix);
+
+        if (s.isDustCloud) {
+          const cloudR = s.size * 5.2 * gScale;
+          const dustGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, cloudR);
+          dustGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.28).toFixed(3)})`);
+          dustGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = dustGrad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, cloudR, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.size * Math.max(0.75, gScale * 0.9), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Leuchtender Galaxienkern
+      const coreR = radius * 0.56;
+      const coreGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, coreR);
+      coreGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+      coreGrad.addColorStop(0.28, `rgba(${Math.min(255, r + 60)}, ${Math.min(255, g + 60)}, ${Math.min(255, b + 60)}, 0.72)`);
+      coreGrad.addColorStop(0.68, `rgba(${r}, ${g}, ${b}, 0.22)`);
+      coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Dezenter elliptischer Auswahlring bei Fokus
+      if (selectedNode === node) {
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.72)`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 1.62, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Ruhige Beschriftung unter der Galaxie
+      const labelSize = Math.max(10.5, Math.min(15, (isActive ? 12.6 : 11.4) * Math.pow(posScale, 0.35)));
+      ctx.font = `${isActive ? 600 : 500} ${labelSize.toFixed(1)}px system-ui, sans-serif`;
+      ctx.fillStyle = isActive
+        ? "#ffffff"
+        : `rgba(${Math.round(r + (235 - r) * 0.55)}, ${Math.round(g + (240 - g) * 0.55)}, ${Math.round(b + (255 - b) * 0.55)}, 0.82)`;
+      ctx.textAlign = "center";
+      ctx.fillText(node.title, node.x, node.y + radius * cfg.tiltY + 19 * Math.pow(posScale, 0.4));
+    }
+
+    function drawStardustStreams(time) {
+      const cfg = THEME.stardust;
+      const flowSpeed = isReducedMotion ? 0 : cfg.flowSpeed;
+      const zoomVisual = Math.pow(camera.zoom, 0.65);
+
+      for (const edge of edges) {
+        if (!edge.isStardust) continue;
+
+        const isRelatedToFocus =
+          (hoveredNode && (edge.from === hoveredNode || edge.to === hoveredNode)) ||
+          (selectedNode && (edge.from === selectedNode || edge.to === selectedNode)) ||
+          hoveredEdge === edge;
+
+        const x0 = edge.from.x;
+        const y0 = edge.from.y;
+        const x1 = edge.to.x;
+        const y1 = edge.to.y;
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const dist = Math.hypot(dx, dy) || 1;
+        // Normale quer zur Verbindungsachse für sanft geschwungene Bahn
+        const nx = -dy / dist;
+        const ny = dx / dist;
+        const bend = Math.min(130, dist * cfg.curveBend) * edge.curveSign;
+        const cpx = (x0 + x1) * 0.5 + nx * bend;
+        const cpy = (y0 + y1) * 0.5 + ny * bend;
+        edge.cpx = cpx;
+        edge.cpy = cpy;
+
+        const { r, g, b } = edge.from.rgb || { r: 125, g: 211, b: 252 };
+
+        // Hauchzartes Sternenstaub-Band entlang der Bézierkurve
+        ctx.save();
+        const ribbonGrad = ctx.createLinearGradient(x0, y0, x1, y1);
+        const baseAlpha = isRelatedToFocus ? cfg.ribbonHighlightAlpha : cfg.ribbonAlpha;
+        ribbonGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(baseAlpha * 1.15).toFixed(3)})`);
+        ribbonGrad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${(baseAlpha * 0.85).toFixed(3)})`);
+        ribbonGrad.addColorStop(1, `rgba(226, 240, 255, ${(baseAlpha * 0.45).toFixed(3)})`);
+        ctx.strokeStyle = ribbonGrad;
+        ctx.lineWidth = (isRelatedToFocus ? 2.4 : 1.4) * Math.max(0.8, Math.min(1.5, zoomVisual));
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(cpx, cpy, x1, y1);
+        ctx.stroke();
+
+        // Sanft zum Projekt strebende Sternenstaub-Partikel (breiter an der Galaxie, gebündelt am Projekt)
+        ctx.globalCompositeOperation = "screen";
+        const pAlphaMul = isRelatedToFocus ? cfg.highlightParticleAlpha : cfg.particleAlpha;
+        for (const p of edge.stardustParticles || []) {
+          const rawT = (p.phase + time * flowSpeed * p.speedMul) % 1;
+          const t = 0.05 + rawT * 0.91;
+          const mt = 1 - t;
+
+          // Position & Tangente auf der quadratischen Bézierkurve
+          const bx = mt * mt * x0 + 2 * mt * t * cpx + t * t * x1;
+          const by = mt * mt * y0 + 2 * mt * t * cpy + t * t * y1;
+          const tx = 2 * mt * (cpx - x0) + 2 * t * (x1 - cpx);
+          const ty = 2 * mt * (cpy - y0) + 2 * t * (y1 - cpy);
+          const tLen = Math.hypot(tx, ty) || 1;
+          const pnx = -ty / tLen;
+          const pny = tx / tLen;
+
+          // Konische Bündelung: weiter Streubereich an der Galaxie -> sanft fokussiert am Ziel-Projekt
+          const spread = (cfg.sourceSpread * (1 - t) + cfg.targetSpread * t) * zoomVisual;
+          const wave = isReducedMotion ? 0 : Math.sin(time * p.lateralFreq + p.lateralPhase) * 0.25;
+          const offset = (p.lateralOffset + wave) * spread;
+          const px = bx + pnx * offset;
+          const py = by + pny * offset;
+
+          const env = Math.sin(rawT * Math.PI);
+          const alpha = env * p.alpha * pAlphaMul;
+          if (alpha <= 0.02) continue;
+
+          const pr = Math.round(r + (255 - r) * p.whiteMix);
+          const pg = Math.round(g + (255 - g) * p.whiteMix);
+          const pb = Math.round(b + (255 - b) * p.whiteMix);
+          const size = p.size * (0.75 + 0.35 * (1 - t)) * zoomVisual * (isRelatedToFocus ? 1.25 : 1.0);
+
+          // Weicher Staub-Schimmer
+          const glowR = size * 3.1;
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, glowR);
+          grad.addColorStop(0, `rgba(${pr}, ${pg}, ${pb}, ${Math.min(1, alpha).toFixed(3)})`);
+          grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.38).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawToolOrbits() {
+      const cfg = THEME.tools;
+      for (const [host, moons] of orbitGroups.entries()) {
+        const hostActive = hoveredNode === host || selectedNode === host;
+        for (const moon of moons) {
+          const isActive = hostActive || hoveredNode === moon || selectedNode === moon;
+          const rx = moon.orbitRadius * camera.zoom;
+          const ry = rx * cfg.orbitTiltY;
+
+          ctx.save();
+          ctx.translate(host.x, host.y);
+          ctx.rotate(moon.orbitTilt);
+          ctx.strokeStyle = isActive ? cfg.orbitRingHighlight : cfg.orbitRingColor;
+          ctx.lineWidth = isActive ? 1.15 : 0.85;
+          ctx.setLineDash([3, 5]);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
     function drawEdges(time) {
       const pulseScale = isReducedMotion ? THEME.motion.reducedMotionPulseScale : THEME.motion.pulseSpeedFactor;
       const zoomVisual = Math.pow(camera.zoom, 0.55);
 
       for (const edge of edges) {
+        if (edge.isStardust || edge.isOrbitEdge) continue;
+
         const isRelatedToFocus =
           (hoveredNode && (edge.from === hoveredNode || edge.to === hoveredNode)) ||
           (selectedNode && (edge.from === selectedNode || edge.to === selectedNode)) ||
@@ -1607,15 +2129,20 @@
         let stroke;
         if (edge.isCompanion) {
           stroke = isRelatedToFocus ? THEME.edges.companionHighlight : THEME.edges.companionColor;
+        } else if (edge.isToolEdge) {
+          stroke = isRelatedToFocus ? THEME.edges.toolHighlight : THEME.edges.toolColor;
         } else {
           stroke = isRelatedToFocus ? THEME.edges.highlightColor : THEME.edges.defaultColor;
         }
 
         ctx.save();
         ctx.strokeStyle = stroke;
-        ctx.lineWidth = (isRelatedToFocus ? 1.85 : 1.0) * Math.max(0.85, Math.min(1.5, zoomVisual));
+        const baseWidth = edge.isToolEdge ? 0.85 : 1.0;
+        ctx.lineWidth = (isRelatedToFocus ? 1.8 : baseWidth) * Math.max(0.85, Math.min(1.5, zoomVisual));
         if (edge.isCompanion) {
           ctx.setLineDash([4, 6]);
+        } else if (edge.isToolEdge) {
+          ctx.setLineDash([2, 5]);
         }
         ctx.beginPath();
         ctx.moveTo(edge.from.x, edge.from.y);
@@ -1623,9 +2150,9 @@
         ctx.stroke();
         ctx.restore();
 
-        // Sanft wandernder Lichtimpuls in Kantenrichtung (from -> to)
-        if (!edge.isCompanion || isRelatedToFocus) {
-          const speed = (edge.isCompanion ? 0.16 : 0.22) * pulseScale;
+        // Sanft wandernder Lichtimpuls in Kantenrichtung (from -> to); bei Companion/Tool-Kanten nur bei Fokus
+        if ((!edge.isCompanion && !edge.isToolEdge) || isRelatedToFocus) {
+          const speed = (edge.isCompanion || edge.isToolEdge ? 0.16 : 0.22) * pulseScale;
           const t = (time * speed + edge.pulseOffset) % 1;
           const px = edge.from.x + (edge.to.x - edge.from.x) * t;
           const py = edge.from.y + (edge.to.y - edge.from.y) * t;
@@ -1695,6 +2222,106 @@
       ctx.fillText("Gemini ♊", node.x, node.y + 58 * offsetZoom);
     }
 
+    function drawToolNode(node, time, isActive) {
+      const cfg = THEME.tools;
+      const starZoom = Math.pow(camera.zoom, 0.72);
+      const isOrbit = node.toolMode === "orbit";
+      const hostFocused = isOrbit && node.orbitHost && (hoveredNode === node.orbitHost || selectedNode === node.orbitHost);
+      const pulseAmp = isReducedMotion ? 0.02 : 0.07;
+      const pulse = (1 - pulseAmp) + pulseAmp * Math.sin(time * 1.45 + node.phase);
+      const r = node.radius * starZoom * (isActive ? 1.24 : 1.0) * pulse;
+
+      // Sanfter Mond-/Satelliten-Lichthof
+      const glowR = r * (isActive || hostFocused ? 3.8 : 2.7);
+      const grad = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowR);
+      grad.addColorStop(0, "rgba(224, 242, 254, 0.78)");
+      grad.addColorStop(0.35, "rgba(186, 230, 253, 0.28)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (isOrbit) {
+        // Orbit-Mond: kleiner, ruhiger runder Begleiter
+        ctx.fillStyle = isActive || hostFocused ? "#e0f2fe" : "#bae6fd";
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r * 0.78, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(node.x - r * 0.16, node.y - r * 0.16, r * 0.32, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Geteilter Begleit-Satellit: feine kristalline Raute mit dezentem Außenring
+        ctx.save();
+        ctx.translate(node.x, node.y);
+
+        ctx.strokeStyle = isActive ? "rgba(186, 230, 253, 0.82)" : "rgba(186, 230, 253, 0.34)";
+        ctx.lineWidth = isActive ? 1.25 : 0.95;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.48, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = isActive ? "#e0f2fe" : "#bae6fd";
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r * 0.88, 0);
+        ctx.lineTo(0, r);
+        ctx.lineTo(-r * 0.88, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (selectedNode === node) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.88)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 5.5 * starZoom, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Label-Ruhe: Orbit-Monde dezent, bei Fokus oder Zoom klar lesbar; Satelliten sanft sichtbar
+      let labelAlpha;
+      if (isActive || hostFocused) {
+        labelAlpha = 0.96;
+      } else if (isOrbit) {
+        labelAlpha = camera.zoom >= cfg.orbitLabelZoomThreshold ? 0.82 : cfg.orbitLabelBaseAlpha;
+      } else {
+        labelAlpha = cfg.satelliteLabelBaseAlpha;
+      }
+
+      const baseFont = isOrbit ? (isActive ? 11.2 : 9.8) : (isActive ? 11.8 : 10.6);
+      const labelSize = Math.max(9.2, Math.min(13.8, baseFont * Math.pow(camera.zoom, 0.32)));
+      ctx.font = `${isActive ? 600 : 500} ${labelSize.toFixed(1)}px system-ui, sans-serif`;
+      ctx.fillStyle = `rgba(219, 234, 254, ${labelAlpha.toFixed(2)})`;
+
+      if (isOrbit && node.orbitHost) {
+        // Orbit-Mond-Label radial nach außen vom Host-Stern setzen, damit es nie den Projektnamen überdeckt
+        const dx = node.x - node.orbitHost.x;
+        const dy = node.y - node.orbitHost.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const pad = r + 7 * Math.pow(camera.zoom, 0.35);
+        ctx.textAlign = Math.abs(ux) < 0.32 ? "center" : (ux > 0 ? "left" : "right");
+        const ly = node.y + uy * (pad + 5) + (uy < -0.35 ? -2 : 4);
+        ctx.fillText(node.title, node.x + ux * pad, ly);
+      } else {
+        ctx.textAlign = "center";
+        ctx.fillText(node.title, node.x, node.y + r + 15 * Math.pow(camera.zoom, 0.35));
+      }
+    }
+
     function drawNode(node, time) {
       const isHovered = hoveredNode === node;
       const isSelected = selectedNode === node;
@@ -1702,6 +2329,14 @@
 
       if (node.kind === "constellation") {
         drawGeminiConstellation(node, time, isActive);
+        return;
+      }
+      if (node.kind === "galaxy") {
+        drawGalaxy(node, time, isActive);
+        return;
+      }
+      if (node.kind === "tool") {
+        drawToolNode(node, time, isActive);
         return;
       }
 
@@ -1782,6 +2417,24 @@
       ctx.fillText(node.title, node.x, node.y + r + 18 * Math.pow(camera.zoom, 0.4));
     }
 
+    function getTooltipOffsetY(node) {
+      const starZoom = Math.pow(camera.zoom, 0.72);
+      if (node.kind === "constellation") return 34 * camera.zoom;
+      if (node.kind === "galaxy") {
+        const posScale = 1 + (camera.zoom - 1) * node.parallax;
+        return node.radius * THEME.galaxies.tiltY * Math.pow(posScale, 0.78) + 14;
+      }
+      return node.radius * starZoom + 10;
+    }
+
+    function getTooltipSubLabel(node) {
+      if (node.kind === "galaxy") return "Sprach-Galaxie";
+      if (node.kind === "tool") {
+        return node.toolMode === "orbit" ? "Orbit-Mond" : "Begleit-Satellit";
+      }
+      return STATUS_LABELS[node.status] || node.status;
+    }
+
     function render(ms) {
       const dt = lastFrameMs ? (ms - lastFrameMs) * 0.001 : 0.016;
       lastFrameMs = ms;
@@ -1790,17 +2443,31 @@
       updateCamera(dt);
       updateNodePositions(time);
       drawBackground(time);
-      drawEdges(time);
+
+      // 1. Tiefenraum: entfernte Sprach-Galaxien & ihre sanften Sternenstaub-Ströme
       for (const node of nodes) {
-        drawNode(node, time);
+        if (node.kind === "galaxy") drawNode(node, time);
+      }
+      drawStardustStreams(time);
+
+      // 2. Umlaufbahnen für Einzel-Tools & gerichtete Evolutions-/Satelliten-Kanten
+      drawToolOrbits();
+      drawEdges(time);
+
+      // 3. Vordergrund: geteilte Tool-Satelliten, Projekt-Sterne, Polarstern, Gemini & Orbit-Monde
+      for (const node of nodes) {
+        if (node.kind === "tool" && node.toolMode === "satellite") drawNode(node, time);
+      }
+      for (const node of nodes) {
+        if (node.kind !== "galaxy" && node.kind !== "tool") drawNode(node, time);
+      }
+      for (const node of nodes) {
+        if (node.kind === "tool" && node.toolMode === "orbit") drawNode(node, time);
       }
 
       // Tooltip sanft mit schwebendem Stern mitführen
       if (hoveredNode && !dragState.hasDragged && activePointers.size === 0) {
-        const starZoom = Math.pow(camera.zoom, 0.72);
-        const offsetY = hoveredNode.kind === "constellation"
-          ? 34 * camera.zoom
-          : hoveredNode.radius * starZoom + 10;
+        const offsetY = getTooltipOffsetY(hoveredNode);
         tooltipEl.style.left = `${hoveredNode.x}px`;
         tooltipEl.style.top = `${hoveredNode.y - offsetY}px`;
       }
@@ -1816,12 +2483,9 @@
       }
 
       if (hoveredNode) {
-        const statusText = STATUS_LABELS[hoveredNode.status] || hoveredNode.status;
-        tooltipEl.innerHTML = `${escapeHtml(hoveredNode.title)}<span class="tip-sub">${escapeHtml(statusText)}</span>`;
-        const starZoom = Math.pow(camera.zoom, 0.72);
-        const offsetY = hoveredNode.kind === "constellation"
-          ? 34 * camera.zoom
-          : hoveredNode.radius * starZoom + 10;
+        const subLabel = getTooltipSubLabel(hoveredNode);
+        tooltipEl.innerHTML = `${escapeHtml(hoveredNode.title)}<span class="tip-sub">${escapeHtml(subLabel)}</span>`;
+        const offsetY = getTooltipOffsetY(hoveredNode);
         tooltipEl.style.left = `${hoveredNode.x}px`;
         tooltipEl.style.top = `${hoveredNode.y - offsetY}px`;
         tooltipEl.classList.add("visible");
@@ -2097,7 +2761,10 @@
       // Status-, Typ- & Merkmal-Badges
       const badges = [];
       badges.push(`<span class="badge status-${escapeHtml(node.status)}">${escapeHtml(STATUS_LABELS[node.status] || node.status)}</span>`);
-      badges.push(`<span class="badge">${escapeHtml(KIND_LABELS[node.kind] || node.kind)}</span>`);
+      const kindLabel = node.kind === "tool"
+        ? (node.toolMode === "orbit" ? "Orbit-Mond · Werkzeug" : "Begleit-Satellit · Werkzeug")
+        : (KIND_LABELS[node.kind] || node.kind);
+      badges.push(`<span class="badge">${escapeHtml(kindLabel)}</span>`);
       if (node.doc.meta?.year) {
         badges.push(`<span class="badge">seit ${escapeHtml(node.doc.meta.year)}</span>`);
       }
@@ -2114,7 +2781,8 @@
         links.push(`<a class="btn-primary" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener">GitHub-Repository ↗</a>`);
       }
       if (node.doc.meta?.homepage) {
-        links.push(`<a class="btn-primary" href="${escapeHtml(node.doc.meta.homepage)}" target="_blank" rel="noopener">Profil / Webseite ↗</a>`);
+        const homeLabel = node.kind === "about" ? "Profil / Webseite ↗" : "Offizielle Webseite ↗";
+        links.push(`<a class="btn-primary" href="${escapeHtml(node.doc.meta.homepage)}" target="_blank" rel="noopener">${homeLabel}</a>`);
       }
       if (links.length) {
         fragments.push(`<div class="panel-links">${links.join("")}</div>`);

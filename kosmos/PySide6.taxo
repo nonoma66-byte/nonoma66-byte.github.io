@@ -1,0 +1,18 @@
+---
+kind: tool
+lang: de
+status: aktiv
+title: PySide6
+subtitle: Offizielle Python-Bindings für das Qt-6-Desktop-Framework
+homepage: https://doc.qt.io/qtforpython-6/
+license: LGPL-3.0
+weight: 3
+coords:
+  x: 0.38
+  y: 0.22
+---
+
+== Rolle im Kosmos ==
+**PySide6** verleiht den Python-Werkzeugen im Kosmos eine native, aufgeräumte Desktop-Oberfläche unter Linux und Windows – ohne Browser-Overhead (#Stack{Desktop-GUI}, #Fokus{Qt 6}).
+
+> Begleit-Satellit: Verbindet die grafischen Werkstätten SchreibmaschinePY, Kochmaschine und TaxoLang-Editor auf einer gemeinsamen UI-Basis.

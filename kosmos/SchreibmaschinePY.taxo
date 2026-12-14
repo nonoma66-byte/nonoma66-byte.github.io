@@ -16,6 +16,11 @@ coords:
 == Überblick ==
 **SchreibmaschinePY** ist das Fundament der Werkzeugfamilie: eine offene, textbasierte Schreibwerkstatt für Bücher, Artikel und Dokumente ohne proprietäre Binärformate.
 
-Mit #Sprache{Python}, #Stack{PySide6}, #Stack{Typst} und #Plattform{Desktop} bildet ihre modulare Plugin-Architektur den Ursprung für alle weiteren Werkzeuge im Kosmos.
+Mit #Sprache{Python}, #Stack{PySide6}, #Stack{Typst}, #Stack{Pandoc}, #Stack{Ghostscript} und #Plattform{Desktop} bildet ihre modulare Plugin-Architektur den Ursprung für alle weiteren Werkzeuge im Kosmos.
+
+&Nutzt{PySide6}
+&Nutzt{Typst}
+&Nutzt{Pandoc}
+&Nutzt{Ghostscript}
 
 > Leitgedanke: Schreiben in reinem Klartext – Satz und Typografie übernimmt eine saubere Export-Pipeline.

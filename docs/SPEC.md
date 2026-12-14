@@ -1,6 +1,6 @@
 # Fachliche & Visuelle Spezifikation (SPEC) – Projekt-Kosmos
 
-**Status:** v0.3 (umgesetzt) | **Live-URL:** `https://nonoma66-byte.github.io/`
+**Status:** v0.4 (umgesetzt) | **Live-URL:** `https://nonoma66-byte.github.io/`
 
 ---
 
@@ -10,7 +10,7 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
 ---
 
 ## 2. Datenmodell (`kosmos/.profile.toml` & `kosmos/*.taxo`)
-* **Knoten-Typen (`kind`):** `app`, `cli`, `format`, `library`, `concept` (Protostern), `cluster`, `about` (Polarstern), `constellation` (Sternbild Gemini ♊).
+* **Knoten-Typen (`kind`):** `app`, `cli`, `format`, `library`, `concept` (Protostern), `cluster`, `about` (Polarstern), `constellation` (Sternbild Gemini ♊), `galaxy` (entfernte Sprach-Galaxie), `tool` (externes Werkzeug als Orbit-Mond oder geteilter Begleit-Satellit).
 * **Pflichtfelder:** `kind`, `lang`, `status` (`aktiv`, `prototyp`, `idee`, `archiviert`).
 * **Optionale Felder:** `parent`, `parents`, `title`, `subtitle`, `repo`, `homepage`, `license`, `year`, `weight` (1–5), `coords` (`{ x, y }`), `media`.
 * **Merkmale (`#`):** z. B. `#Sprache{Rust}`, `#Stack{PySide6}`, `#Plattform{Desktop}`, `#Meilenstein{v0.1.1}`, `#Prinzip{Spec-Driven}` – steuern Sternfarbe und Badges im Info-Panel.
@@ -18,8 +18,9 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
   * `&BautAuf{...}` – Direkte Weiterentwicklung
   * `&InspiriertVon{...}` – Ideen-Ursprung
   * `&LiefertDaten{...}` – Technischer Datenfluss
-  * `&Nutzt{...}` – Technische Abhängigkeit
+  * `&Nutzt{...}` – Technische Abhängigkeit (auch von Projekten zu externen Werkzeugen `kind: tool`)
   * `&Begleitet{...}` – Gemeinsame Entwicklung (Sternbild Gemini ♊ → Projekte)
+  * `&Speist{...}` – Entfernte Sprach-Galaxie (`kind: galaxy`) speist Projekt mit Sternenstaub
 * **Lebendige Roadmap (`kosmos/Roadmap.taxo.list`, TaxoLang `v0.2.0`-Nebenformat):**
   * Pflegt laufende Arbeitspakete, offene Ideen (`[ ]`) und erreichte Meilensteine (`[x]`) projektübergreifend als menschenlesbare Klartext-Checkliste.
   * Verweist über `@Projekt`-Sigils direkt auf die Stammdateien (`kosmos/*.taxo`), trägt optionale Merkmale (`#`) und eingerückte Notizen (`  > ...`).
@@ -35,6 +36,10 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
 * **Protosterne (`status: idee`):** Kleiner, sanft pulsierend mit gestricheltem Lichthof (z. B. *Screenmaschine*).
 * **Polarstern (`kind: about`):** Ruhiger Orientierungspunkt „Über mich“ mit feinem Vierstrahl-Funkeln (zusätzlich über Button oben links erreichbar).
 * **Sternbild Gemini (♊):** Zeigt **Castor & Pollux** (Mensch & KI) mit charakteristischen Sternbild-Linien und hauchzarten `&Begleitet`-Verbindungen zu gemeinsam entwickelten Projekten.
+* **Entfernte Sprach-Galaxien (`kind: galaxy`):** Verwendete Programmiersprachen (*Python*, *Rust*, *HTML/JS*) erscheinen als sanft schimmernde, leicht gekippte Spiralgalaxien in größerer Tiefe (eigene Tiefen-Parallaxe) am Rand des Kosmos. Aus ihnen strömt **sanfter Sternenstaub** entlang geschwungener Bahnen (`&Speist`) hin zu den jeweiligen Projekten.
+* **Externe Werkzeuge im Hybrid-Modell (`kind: tool`):** Externe Tools und Ökosystem-Bausteine (*Pandoc*, *Ghostscript*, *Cooklang*, *Typst*, *PySide6*, *PyO3*) sind vollwertige `.taxo`-Knoten und ordnen sich automatisch anhand ihrer `&Nutzt`-Verbindungen an:
+  * **Orbit-Monde (genutzt von genau 1 Projekt):** Kreisen langsam und ruhig auf feinen elliptischen Umlaufbahnen direkt um ihr Projekt (z. B. *Pandoc* & *Ghostscript* um *SchreibmaschinePY*, *Cooklang* um *Kochmaschine*). Ihre Namen bleiben im Ruhezustand dezent und blenden bei Hover, Auswahl oder näherem Zoom klar ein.
+  * **Geteilte Begleit-Satelliten (genutzt von ≥ 2 Projekten):** Schweben als kleine, kristalline Satelliten zwischen den beteiligten Projekten (z. B. *PySide6*, *Typst*, *PyO3*) mit hauchzarten gepunkteten Verbindungen, die bei Fokus aufleuchten.
 
 ### 3.2 Sanfte Bewegung & Lebendigkeit
 * **Organisches Schweben:** Leitsterne, Hintergrundsterne (mit leichter Parallaxe) und kosmische Nebelschwaden bewegen sich kontinuierlich sehr sanft und beruhigend (langsames Atmen/Driften, keine hektischen Effekte).

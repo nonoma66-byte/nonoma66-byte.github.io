@@ -1,0 +1,15 @@
+---
+kind: tool
+lang: de
+status: aktiv
+title: Cooklang
+subtitle: Offene Klartext-Auszeichnungssprache für Rezepte
+homepage: https://cooklang.org/
+license: MIT
+weight: 2
+---
+
+== Rolle im Kosmos ==
+**Cooklang** beschreibt Zutaten, Mengen, Kochgeschirr und Zeiten direkt im laufenden Klartext – menschenlesbar ohne Datenbank-Lock-in. In **Kochmaschine** bildet es die Grundlage für versionierbare Rezepte, Einkaufslisten und Kochbücher (#Stack{Format}, #Fokus{Klartext-Rezepte}).
+
+> Orbit-Mond: Umkreist Kochmaschine als offener Standard für Rezepte im Dateisystem.

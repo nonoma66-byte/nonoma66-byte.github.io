@@ -48,7 +48,10 @@ nonoma66-byte.github.io/
 
 ### 3.2 Mehrschichtiger Kosmischer Nebel
 - Mehrere weiche Nebel-Ebenen (Hintergrund-Farbwolken + feinere, langsam wandernde Nebelschwaden) konfiguriert über `THEME.background.nebulae`.
-- Leicht unterschiedliche Parallaxe-Faktoren (`parallax: 0.15` für Tiefen-Nebel, `0.35` für Hintergrundsterne, `1.0` für Projekt-Sterne) erzeugen beim Bewegen mit Maus/Finger ein räumliches Gefühl.
+- Leicht unterschiedliche Parallaxe-Faktoren (`parallax: 0.12–0.24` für Tiefen-Nebel, `0.18–0.38` für Hintergrundsterne, `0.62` für entfernte Sprach-Galaxien, `1.0` für Projekt-Sterne und Werkzeug-Monde/-Satelliten) erzeugen beim Bewegen mit Maus/Finger ein räumliches Gefühl.
+- **Galaxien, Sternenstaub & Hybrid-Tools (`THEME.galaxies`, `THEME.stardust`, `THEME.tools`):**
+  - Entfernte Sprach-Galaxien (`kind: galaxy`) werden als gekippte, sanft rotierende Spiralgalaxien gerendert; `&Speist`-Kanten zeichnen statt harter Linien sanft geschwungene Bézier-Sternenstaub-Ströme aus der Galaxie zum Projekt.
+  - Externe Werkzeuge (`kind: tool`) ermitteln ihren Darstellungsmodus dynamisch aus dem Graphen: Genau eine eingehende `&Nutzt`-Beziehung ergibt einen langsam kreisenden Orbit-Mond um das Host-Projekt; mehrere eingehende `&Nutzt`-Beziehungen ergeben einen geteilten kristallinen Begleit-Satelliten.
 
 ### 3.3 Brücke zur Screenmaschine & Nebenformat-Datenfluss
 - `THEME` und die Kamera-Logik bleiben generisch (Knoten, Kanten, Kamera, Panels), sodass sie später direkt als Basis für `Screenmaschine/player/` übernommen werden können.

@@ -1,0 +1,22 @@
+---
+kind: galaxy
+lang: de
+status: aktiv
+title: Python
+subtitle: Entfernte Sprach-Galaxie – Desktop-Werkzeuge, Plugin-Ökosystem & Automatisierung
+homepage: https://www.python.org/
+license: PSF
+weight: 5
+coords:
+  x: 0.22
+  y: 0.82
+---
+
+== Rolle im Kosmos ==
+Die **Python**-Galaxie bildet die fruchtbare Heimat der grafischen Desktop-Werkzeuge im Projekt-Kosmos. Mit klarer Lesbarkeit, schneller Iteration und der Brücke zu Qt (`PySide6`) und Rust (`PyO3`) speist sie #Sprache{Python}-Projekte mit Sternenstaub (#Fokus{Desktop-Apps}, #Fokus{Scripting}).
+
+&Speist{SchreibmaschinePY}
+&Speist{Kochmaschine}
+&Speist{TaxoLang_Editor}
+
+> Tiefenraum: Von SchreibmaschinePY über Kochmaschine bis zum TaxoLang-Editor verbindet Python fachliche Praxis mit offenem Klartext.

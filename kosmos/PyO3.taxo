@@ -1,0 +1,18 @@
+---
+kind: tool
+lang: de
+status: aktiv
+title: PyO3
+subtitle: Native Rust-zu-Python-Brücke für direkte Erweiterungsmodule
+homepage: https://pyo3.rs/
+license: MIT / Apache-2.0
+weight: 2
+coords:
+  x: 0.64
+  y: 0.46
+---
+
+== Rolle im Kosmos ==
+**PyO3** schlägt die direkte Brücke zwischen den beiden Galaxien Rust und Python: Der **TaxoLang**-Parser lässt sich dadurch unmittelbar als schnelles natives Modul im **TaxoLang-Editor** einbinden – ganz ohne Subprozess-Overhead (#Stack{FFI}, #Fokus{Rust ↔ Python}).
+
+> Begleit-Satellit: Schwebt genau zwischen dem Rust-Kern von TaxoLang und seiner Python-Werkstatt.
