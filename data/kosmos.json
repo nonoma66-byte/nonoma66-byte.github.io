@@ -433,6 +433,191 @@
       ]
     },
     {
+      "id": "Komet_66B",
+      "normalized_id": "komet_66b",
+      "path": "Komet_66B.taxo",
+      "meta": {
+        "avatar": "./assets/avatar.webp",
+        "kind": "comet",
+        "lang": "de",
+        "status": "aktiv",
+        "subtitle": "Flüchtiges Fundstück & unzuverlässiger Zeuge",
+        "title": "Komet 66-B",
+        "weight": 2,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Entdecker-Abzeichen",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**Entdecker-Abzeichen freigeschaltet:** Du hast auf einen bewegten Pixel geklickt. Deine Reflexe sind bereit für das 21. Jahrhundert."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kosmische Fundstücke",
+          "blocks": [
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Zeit existiert nur, damit nicht alles gleichzeitig im selben Ordner landet."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Pflanzen wachsen nicht schneller, wenn man an ihnen zieht – Code auch nicht, wenn man lauter tippt."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Die Schwerkraft ist nur eine höfliche Ausrede des Universums, damit der Kaffee in der Tasse bleibt."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Das Universum dehnt sich aus, damit niemand zugeben muss, dass auf der Festplatte kein Platz mehr ist."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Nichts ist so dauerhaft wie ein Provisorium, das in reinem Klartext gespeichert wurde."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Auch ein Schwarzes Loch ist letztlich nur ein sehr konsequenter Papierkorb."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Wer im Flug einen Kometen fängt, hat bewiesen, dass Ablenkung auch nur eine Form von Astronomie ist."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Manche Dinge sind so einfach, dass man erst ein ganzes System erfinden muss, um sie wieder einfach aufzuschreiben."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Ein Stein im Schuh lehrt mehr über das Gleichgewicht als zehn Bücher über das Gehen."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Niemand weiß, wohin der Komet fliegt – aber Hauptsache, er hat einen guten Schweif dabei."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Ordnung ist das halbe Leben. Die andere Hälfte ist die Suche nach der Datei, die man irgendwo „ganz logisch“ abgelegt hat."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Spurensicherung",
+          "blocks": [
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Fallakte Nr. 66-B (ungelöst): Zeugen berichten, das Objekt habe bei einer zweiten Sichtung etwas völlig anderes geflüstert."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Elementar, mein lieber Besucher: Kometen kehren zurück – und selten mit derselben Geschichte im Schweif."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Notiz der Spurensicherung: Einmaliges Einfangen beweist lediglich gute Reflexe. Erst die Wiederholung klärt, was der Komet wirklich verbirgt."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Beobachtungslog: Die Umlaufbahn ist periodisch. Ein aufmerksamer Ermittler würde beim nächsten Vorbeiflug erneut hinschauen."
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Hinweis: Dieser Komet gilt als unzuverlässiger Zeuge. Bei jeder Befragung sagt er etwas anderes aus."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "Pandoc",
       "normalized_id": "pandoc",
       "path": "Pandoc.taxo",
@@ -1051,6 +1236,259 @@
                 {
                   "type": "text",
                   "text": "Protostern: Dieser interaktive Projekt-Kosmos ist gleichzeitig der Phase-1-Prototyp der Screenmaschine-Bühnen-Engine."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TON_618",
+      "normalized_id": "ton_618",
+      "path": "TON_618.taxo",
+      "meta": {
+        "coords": {
+          "x": 0.05,
+          "y": 0.85
+        },
+        "kind": "black_hole",
+        "lang": "de",
+        "status": "aktiv",
+        "subtitle": "Ereignishorizont & DSGVO-Hinweise",
+        "title": "TON 618 · Datenschutz",
+        "weight": 4,
+        "year": 2026
+      },
+      "sections": [
+        {
+          "title": "Überblick",
+          "blocks": [
+            {
+              "type": "note",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Hinweis: Hinter diesem Schwarzen Loch verschwindet der unvermeidliche Bürokratie-Kram. Kurzfassung: Diese Seite setzt **keine Cookies**, nutzt **kein Tracking** und sammelt **keine personenbezogenen Daten** – abgesehen von den technisch notwendigen Server-Logs beim Hoster GitHub."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "1. Verantwortlicher",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Verantwortlich für diese private Projekt-Webseite im Sinne der Datenschutz-Grundverordnung (DSGVO):"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "**nonoma66-byte** (GitHub-Profil: https://github.com/nonoma66-byte)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Kontaktmöglichkeit: über die im GitHub-Profil hinterlegte E-Mail-Adresse sowie über GitHub Issues: https://github.com/nonoma66-byte/nonoma66-byte.github.io/issues"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "2. Hosting über GitHub Pages",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Diese Webseite wird als rein statische Seite über **GitHub Pages** bereitgestellt. Anbieter ist die **GitHub, Inc.**, 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (bzw. für den EWR die GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande)."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Beim Aufruf dieser Seite übermittelt dein Browser aus technischen Gründen automatisch Daten an die Server von GitHub (sogenannte Server-Logfiles). Dazu gehören insbesondere:"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- deine IP-Adresse,"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- Datum und Uhrzeit des Zugriffs,"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- die abgerufene Datei/URL sowie der HTTP-Statuscode,"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- Browsertyp, Betriebssystem und Referrer-URL."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Die Verarbeitung erfolgt auf Grundlage von **Art. 6 Abs. 1 lit. f DSGVO** (berechtigtes Interesse an einer sicheren, stabilen und effizienten Bereitstellung dieser Webseite). Auf die Speicherung und Auswertung dieser Server-Logs durch GitHub habe ich als Seitenbetreiber keinen direkten Zugriff."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "GitHub verarbeitet Daten gegebenenfalls auch in den USA. GitHub ist unter dem **EU-US Data Privacy Framework** zertifiziert. Weitere Informationen findest du in der Datenschutzerklärung von GitHub: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "3. Keine Cookies, kein Tracking, keine externen Dienste",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Diese Seite kommt vollständig ohne Cookies, Analyse-Tools (wie Google Analytics), Werbenetzwerke oder Social-Media-Plugins aus. Alle Skripte, Daten (`kosmos.json`), Bilder und Stile werden direkt von dieser Domain ausgeliefert – es werden keine externen Schriftarten (wie Google Fonts) von Drittservern nachgeladen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "4. Externe Links",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Innerhalb des Kosmos befinden sich Links zu externen Webseiten (insbesondere zu meinen öffentlichen Repositories auf **github.com**). Erst wenn du einen solchen Link aktiv anklickst, verlässt du diese Seite und es gelten die Datenschutzbestimmungen des jeweiligen Zielanbieters."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "5. Deine Rechte",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Nach der DSGVO stehen dir grundsätzlich folgende Rechte zu:"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- **Auskunft** über deine verarbeiteten Daten (Art. 15 DSGVO),"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- **Berichtigung** unrichtiger Daten (Art. 16 DSGVO),"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- **Löschung** (Art. 17 DSGVO) bzw. **Einschränkung der Verarbeitung** (Art. 18 DSGVO),"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- **Widerspruch** gegen die Verarbeitung (Art. 21 DSGVO),"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "- **Beschwerde** bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO)."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Da auf dieser Seite selbst keine personenbezogenen Daten gespeichert werden, liegen mir in der Regel keine Daten zu deiner Person vor. Bei Fragen kannst du dich jederzeit über die oben genannte Kontaktmöglichkeit melden."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Stand",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "nodes": [
+                {
+                  "type": "text",
+                  "text": "Dezember 2026"
                 }
               ]
             }

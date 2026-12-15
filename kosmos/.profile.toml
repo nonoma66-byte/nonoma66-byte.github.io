@@ -23,6 +23,8 @@ allowed_kinds = [
     "constellation", # Sonder-Sternbild (z. B. Gemini)
     "galaxy",        # Entfernte Sprach-Galaxie (Programmiersprache)
     "tool",          # Externes Werkzeug / Ökosystem-Baustein (Mond oder Satellit)
+    "black_hole",    # Schwarzes Loch (z. B. TON 618 für Datenschutz)
+    "comet",         # Flüchtiger Komet / Easter Egg (z. B. Komet 66-B)
 ]
 
 [frontmatter]
@@ -39,6 +41,7 @@ optional = [
     "weight",
     "coords",
     "media",
+    "avatar",
 ]
 
 [frontmatter.fields]

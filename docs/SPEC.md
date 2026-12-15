@@ -1,6 +1,6 @@
 # Fachliche & Visuelle Spezifikation (SPEC) – Projekt-Kosmos
 
-**Status:** v0.4 (umgesetzt) | **Live-URL:** `https://nonoma66-byte.github.io/`
+**Status:** v0.5 (umgesetzt) | **Live-URL:** `https://nonoma66-byte.github.io/`
 
 ---
 
@@ -10,9 +10,9 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
 ---
 
 ## 2. Datenmodell (`kosmos/.profile.toml` & `kosmos/*.taxo`)
-* **Knoten-Typen (`kind`):** `app`, `cli`, `format`, `library`, `concept` (Protostern), `cluster`, `about` (Polarstern), `constellation` (Sternbild Gemini ♊), `galaxy` (entfernte Sprach-Galaxie), `tool` (externes Werkzeug als Orbit-Mond oder geteilter Begleit-Satellit).
+* **Knoten-Typen (`kind`):** `app`, `cli`, `format`, `library`, `concept` (Protostern), `cluster`, `about` (Polarstern), `constellation` (Sternbild Gemini ♊), `galaxy` (entfernte Sprach-Galaxie), `tool` (externes Werkzeug als Orbit-Mond oder geteilter Begleit-Satellit), `black_hole` (Schwarzes Loch TON 618 für Datenschutz), `comet` (Easter-Egg-Komet 66-B).
 * **Pflichtfelder:** `kind`, `lang`, `status` (`aktiv`, `prototyp`, `idee`, `archiviert`).
-* **Optionale Felder:** `parent`, `parents`, `title`, `subtitle`, `repo`, `homepage`, `license`, `year`, `weight` (1–5), `coords` (`{ x, y }`), `media`.
+* **Optionale Felder:** `parent`, `parents`, `title`, `subtitle`, `repo`, `homepage`, `license`, `year`, `weight` (1–5), `coords` (`{ x, y }`), `media`, `avatar` (lokaler Bildpfad, z. B. `./assets/avatar.webp`).
 * **Merkmale (`#`):** z. B. `#Sprache{Rust}`, `#Stack{PySide6}`, `#Plattform{Desktop}`, `#Meilenstein{v0.1.1}`, `#Prinzip{Spec-Driven}` – steuern Sternfarbe und Badges im Info-Panel.
 * **Gerichtete Verbindungen (`&`):**
   * `&BautAuf{...}` – Direkte Weiterentwicklung
@@ -40,6 +40,8 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
 * **Externe Werkzeuge im Hybrid-Modell (`kind: tool`):** Externe Tools und Ökosystem-Bausteine (*Pandoc*, *Ghostscript*, *Cooklang*, *Typst*, *PySide6*, *PyO3*) sind vollwertige `.taxo`-Knoten und ordnen sich automatisch anhand ihrer `&Nutzt`-Verbindungen an:
   * **Orbit-Monde (genutzt von genau 1 Projekt):** Kreisen langsam und ruhig auf feinen elliptischen Umlaufbahnen direkt um ihr Projekt (z. B. *Pandoc* & *Ghostscript* um *SchreibmaschinePY*, *Cooklang* um *Kochmaschine*). Ihre Namen bleiben im Ruhezustand dezent und blenden bei Hover, Auswahl oder näherem Zoom klar ein.
   * **Geteilte Begleit-Satelliten (genutzt von ≥ 2 Projekten):** Schweben als kleine, kristalline Satelliten zwischen den beteiligten Projekten (z. B. *PySide6*, *Typst*, *PyO3*) mit hauchzarten gepunkteten Verbindungen, die bei Fokus aufleuchten.
+* **TON 618 – Das Schwarze Loch (`kind: black_hole`, Datenschutz):** Schwebt ruhig in der unteren linken Ecke des Kosmos mit ausreichend Abstand zum Rand und zur Legende. Tiefschwarzer Kern (Ereignishorizont), leicht geneigte, sanft rotierende Akkretionsscheibe in warmem Gold/Bernstein (`THEME.blackHole`) und dezenter Gravitationslinsen-Halo. Hintergrundstaub im Einflussradius wird sanft spiralförmig nach innen gezogen, leuchtet beim Eintritt in die Akkretionsscheibe kurz auf, fadet am Ereignishorizont weich aus und erscheint am Rand des Kosmos neu.
+* **Komet 66-B (`kind: comet`, Easter Egg):** Zieht sehr gemächlich weite, sanfte Kurven durch den Kosmos mit leuchtendem Kometenkern und weichem Schweif entgegen der Flugrichtung, pausiert kurz außerhalb des sichtbaren Bereichs und startet eine neue Bahn. Bei Maus-Annäherung bremst der Komet sanft ab (Hover-Bremse), damit er entspannt angeklickt werden kann. Beim Klick zeigt das Detailpanel das lokale Avatar-Bild (`./assets/avatar.webp`), den festen Einleitungstext, genau eine zufällige `>`-Notiz aus `Kosmische Fundstücke` (ohne direkte Wiederholung, inkl. Sammler-Zähler `Akte X / 11`) sowie eine zufällige, kursive Spurensicherungs-Fußzeile (ohne „Nächster Spruch“-Button – für ein neues Fundstück muss der Komet erneut eingefangen werden).
 
 ### 3.2 Sanfte Bewegung & Lebendigkeit
 * **Organisches Schweben:** Leitsterne, Hintergrundsterne (mit leichter Parallaxe) und kosmische Nebelschwaden bewegen sich kontinuierlich sehr sanft und beruhigend (langsames Atmen/Driften, keine hektischen Effekte).
@@ -67,7 +69,7 @@ Der **Projekt-Kosmos** präsentiert die offene Werkzeugfamilie (*Schreibmaschine
   * Fortschrittsanzeige (`erledigt / gesamt`) und kompakten Filtern (**Alle**, **Offen**, **Erledigt**),
   * klar gegliederten Abschnitten aus `kosmos/Roadmap.taxo.list` inkl. Checkbox-Status, Merkmal-Tags und Notizen,
   * klickbaren `@Projekt`-Verweisen, die direkt zum jeweiligen Stern schwenken und dessen Info-Panel öffnen.
-* **MIT-Lizenz & Impressum:** Ganz unten rechts stehen dezent und jederzeit erreichbar sowohl der **MIT-Lizenz-Hinweis** (verlinkt auf `LICENSE`) als auch das **Impressum** (öffnet ein schlichtes Overlay).
+* **MIT-Lizenz, Datenschutz & Impressum:** Ganz unten rechts stehen dezent und jederzeit erreichbar der **MIT-Lizenz-Hinweis** (verlinkt auf `LICENSE`), der **Datenschutz**-Button (öffnet direkt das TON-618-Detailpanel aus `kosmos/TON_618.taxo` – 1-Klick-Zugang & Barrierefreiheit) sowie das **Impressum** (öffnet ein schlichtes Overlay).
 
 ---
 

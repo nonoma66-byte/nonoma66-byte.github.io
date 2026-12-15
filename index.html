@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projekt-Kosmos · TaxoLang, SchreibmaschinePY, Kochmaschine & Screenmaschine</title>
   <meta name="description" content="Interaktive Evolutionskarte einer offenen, textbasierten Werkzeugfamilie – angetrieben von TaxoLang." />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
   <style>
     /* Zentrale Theme-Variablen (Brücke zur Screenmaschine-Engine) */
     :root {
@@ -16,6 +18,9 @@
       --sm-text-muted: #9aa7c7;
       --sm-accent: #7dd3fc;
       --sm-accent-warm: #f59e0b;
+      --sm-bh-gold: #f59e0b;
+      --sm-bh-amber: #fbbf24;
+      --sm-comet-glow: #bae6fd;
       --sm-roadmap-done: #34d399;
       --sm-roadmap-open: #7dd3fc;
       --sm-roadmap-bar-bg: rgba(148, 179, 255, 0.14);
@@ -398,6 +403,111 @@
       font-size: 0.86rem;
       line-height: 1.5;
       color: #cdd9f4;
+    }
+
+    .panel-list {
+      margin: 6px 0 10px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.9rem;
+      line-height: 1.52;
+      color: #dfe7fb;
+    }
+
+    .panel-inline-link {
+      color: var(--sm-accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(125, 211, 252, 0.45);
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .panel-inline-link:hover,
+    .panel-inline-link:focus-visible {
+      color: #ffffff;
+      text-decoration-color: #ffffff;
+      outline: none;
+    }
+
+    /* Spezial-Layout für Komet 66-B (Easter Egg) */
+    .comet-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(139, 92, 246, 0.08));
+    }
+
+    .comet-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid rgba(186, 230, 253, 0.55);
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.28);
+      background: rgba(6, 12, 28, 0.85);
+    }
+
+    .comet-intro {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #e2ecff;
+    }
+
+    .comet-quote-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      border-left: 3px solid var(--sm-comet-glow);
+      background: rgba(125, 211, 252, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comet-quote-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sm-accent);
+    }
+
+    .comet-counter {
+      font-family: var(--sm-font-mono);
+      text-transform: none;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(186, 230, 253, 0.30);
+      background: rgba(125, 211, 252, 0.12);
+      color: #e0f2fe;
+    }
+
+    .comet-quote-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.58;
+      color: #f4f7ff;
+    }
+
+    .comet-forensics {
+      margin-top: 2px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 179, 255, 0.16);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      font-style: italic;
+      color: var(--sm-text-muted);
     }
 
     .panel-links {
@@ -810,6 +920,8 @@
       title="Quellcode unter MIT-Lizenz auf GitHub ansehen"
     >MIT-Lizenz</a>
     <span class="footer-sep" aria-hidden="true">·</span>
+    <button type="button" class="footer-link" id="btn-privacy" title="Datenschutzhinweise (TON 618) öffnen">Datenschutz</button>
+    <span class="footer-sep" aria-hidden="true">·</span>
     <button type="button" class="footer-link" id="btn-imprint">Impressum</button>
   </footer>
 
@@ -843,11 +955,11 @@
         <h2 id="imprint-heading">Impressum & Hinweise</h2>
         <button type="button" class="panel-close" id="imprint-close" aria-label="Schließen">✕</button>
       </div>
-      <p><strong>Angaben gemäß § 5 DDG (Privates Open-Source-Projekt):</strong></p>
+      <p><strong>Hinweise (Privates Open-Source-Projekt):</strong></p>
       <p>
-        Sven Hertel (<code>nonoma66-byte</code>)<br />
+        Verantwortlich: <code>nonoma66-byte</code><br />
         GitHub-Profil: <a href="https://github.com/nonoma66-byte" target="_blank" rel="noopener" style="color:#7dd3fc">github.com/nonoma66-byte</a><br />
-        Kontakt &amp; Rückmeldungen: <a href="https://github.com/nonoma66-byte/nonoma66-byte.github.io/issues" target="_blank" rel="noopener" style="color:#7dd3fc">GitHub Issues</a>
+        Kontakt &amp; Rückmeldungen: über die im GitHub-Profil hinterlegte E-Mail-Adresse oder <a href="https://github.com/nonoma66-byte/nonoma66-byte.github.io/issues" target="_blank" rel="noopener" style="color:#7dd3fc">GitHub Issues</a>
       </p>
       <p>
         <strong>Lizenz:</strong> Quellcode und Projekt-Kosmos-Daten stehen unter der
@@ -855,6 +967,7 @@
       </p>
       <p>
         <strong>Datenschutz:</strong> Diese Seite wird statisch über GitHub Pages bereitgestellt. Sie setzt keine Cookies, bindet keine externen Schriftarten oder Tracking-Skripte ein und verarbeitet alle Daten lokal im Browser.
+        <button type="button" class="panel-link-subtle" id="btn-imprint-privacy">Ausführliche Datenschutzhinweise (TON 618) öffnen →</button>
       </p>
       <p style="color:#9aa7c7;font-size:0.8rem;">
         Ein <strong>„One KI and a Human“</strong>-Projekt · Datenquellen: <code>kosmos/*.taxo</code> &amp; <code>kosmos/Roadmap.taxo.list</code> → automatisch gebaut mit <strong>TaxoLang v0.2.0</strong>.
@@ -1043,6 +1156,8 @@
         about: "#f8fafc",
         constellation: "#c4b5fd",
         tool: "#bae6fd",
+        black_hole: "#f59e0b",
+        comet: "#bae6fd",
         default: "#e2e8f0"
       },
       edges: {
@@ -1127,6 +1242,49 @@
         openSymbol: "○",
         sourceLabel: "kosmos/Roadmap.taxo.list · TaxoLang v0.2.0",
         maxItemsInNodePanel: 5
+      },
+      // TON 618 – Das Schwarze Loch (Datenschutz) inkl. Gravitations-Sog
+      blackHole: {
+        coreRadius: 16,
+        diskOuterRadius: 48,
+        diskTiltY: 0.30,
+        diskAngle: -0.26,
+        rotationSpeed: 0.42,
+        haloScale: 2.5,
+        coreColor: "#020309",
+        photonRingColor: "rgba(254, 243, 199, 0.90)",
+        diskInnerColor: "rgba(251, 191, 36, 0.90)",
+        diskMidColor: "rgba(245, 158, 11, 0.48)",
+        diskOuterColor: "rgba(180, 83, 9, 0)",
+        lensHaloColor: "rgba(251, 191, 36, 0.22)",
+        diskStreaks: 18,
+        dustCount: 48,
+        pullRadius: 270,
+        accretionGlowRadius: 62,
+        swallowRadius: 17,
+        radialPull: 28,
+        tangentialPull: 64,
+        maxDustSpeed: 102,
+        ambientDriftSpeed: 11
+      },
+      // Komet 66-B – Gemächliches Easter Egg mit Schweif & Hover-Bremse
+      comet: {
+        coreRadius: 4.8,
+        glowRadius: 24,
+        tailLength: 96,
+        tailParticleCount: 28,
+        baseSpeed: 0.025,
+        hoverBrakeRadius: 130,
+        hoverBrakeFactor: 0.16,
+        brakeLerpSpeed: 7.5,
+        pauseMinSec: 3.5,
+        pauseMaxSec: 6.5,
+        hitRadius: 28,
+        coreColor: "#ffffff",
+        innerGlowColor: "rgba(186, 230, 253, 0.92)",
+        tailStartColor: "rgba(125, 211, 252, 0.58)",
+        tailMidColor: "rgba(196, 181, 253, 0.22)",
+        tailEndColor: "rgba(125, 211, 252, 0)"
       }
     };
 
@@ -1147,7 +1305,9 @@
       about: "Polarstern",
       constellation: "Sternbild",
       galaxy: "Sprach-Galaxie",
-      tool: "Externes Werkzeug"
+      tool: "Externes Werkzeug",
+      black_hole: "Schwarzes Loch · Datenschutz",
+      comet: "Flüchtiger Komet"
     };
 
     // Minimaler Offline-Fallback, falls index.html direkt über file:// ohne Webserver geöffnet wird
@@ -1167,6 +1327,13 @@
           path: "TaxoLang.taxo",
           meta: { kind: "format", lang: "de", status: "aktiv", title: "TaxoLang", subtitle: "Profilbasiertes Klartext-Format & Rust-CLI", repo: "nonoma66-byte/TaxoLang", weight: 5, coords: { x: 0.53, y: 0.50 } },
           sections: [{ title: "Überblick", blocks: [{ type: "paragraph", nodes: [{ type: "attribute", key: "Sprache", value: "Rust" }] }] }]
+        },
+        {
+          id: "TON_618",
+          normalized_id: "ton_618",
+          path: "TON_618.taxo",
+          meta: { kind: "black_hole", lang: "de", status: "aktiv", title: "TON 618 · Datenschutz", subtitle: "Ereignishorizont & DSGVO-Hinweise", year: 2026, weight: 4, coords: { x: 0.05, y: 0.85 } },
+          sections: [{ title: "Überblick", blocks: [{ type: "note", nodes: [{ type: "text", text: "Lokale Offline-Vorschau: Diese Seite setzt keine Cookies und nutzt kein Tracking. Auf GitHub Pages werden die vollständigen Hinweise aus kosmos/TON_618.taxo geladen." }] }] }]
         }
       ]
     };
@@ -1230,8 +1397,11 @@
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let bgStars = [];
+    let bhDust = [];
     let nodes = [];
     let edges = [];
+    let blackHoleNode = null;
+    let cometNode = null;
     let roadmapData = null;
     let roadmapFilter = "all";
     let isRoadmapOpen = false;
@@ -1240,6 +1410,27 @@
     let selectedNode = null;
     let mouse = { x: -9999, y: -9999 };
     let lastFrameMs = 0;
+
+    // Zustand für Flugbahn & Schweif von Komet 66-B
+    const cometState = {
+      active: false,
+      progress: 0,
+      pauseRemaining: 0,
+      speedFactor: 1,
+      p0: { x: 0, y: 0 },
+      cp: { x: 0, y: 0 },
+      p1: { x: 0, y: 0 },
+      vx: 1,
+      vy: 0,
+      tailParticles: [],
+      spawnAccumulator: 0
+    };
+
+    // Anti-Wiederholungs-Zustand für Komet-66-B-Sprüche & Spurensicherung
+    const cometPanelState = {
+      lastQuoteIndex: -1,
+      lastForensicsIndex: -1
+    };
 
     // Kamera-Zustand in Weltkoordinaten (0, 0, zoom 1 = Standard-Übersicht)
     const camera = {
@@ -1288,7 +1479,13 @@
       return escapeHtml(text)
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/\*(.+?)\*/g, "<em>$1</em>")
-        .replace(/`(.+?)`/g, "<code>$1</code>");
+        .replace(/`(.+?)`/g, "<code>$1</code>")
+        .replace(/(https?:\/\/[^\s<]+)/g, (rawUrl) => {
+          const match = rawUrl.match(/^(.*?)([.,;:!?)}\]]*)$/);
+          const cleanUrl = match ? match[1] : rawUrl;
+          const trailing = match ? match[2] : "";
+          return `<a class="panel-inline-link" href="${cleanUrl}" target="_blank" rel="noopener">${cleanUrl}</a>${trailing}`;
+        });
     }
 
     function extractAttributesAndRelations(doc) {
@@ -1395,6 +1592,8 @@
       if (kind === "about") return THEME.starColors.about;
       if (kind === "constellation") return THEME.starColors.constellation;
       if (kind === "tool") return THEME.starColors.tool;
+      if (kind === "black_hole") return THEME.starColors.black_hole;
+      if (kind === "comet") return THEME.starColors.comet;
 
       const langAttr = attributes.find((a) => a.key.toLowerCase() === "sprache" && a.value);
       if (langAttr) {
@@ -1446,9 +1645,13 @@
           y: 0,
           radius: kind === "galaxy"
             ? THEME.galaxies.baseRadius * (0.86 + weight * 0.04)
-            : kind === "tool"
-              ? THEME.tools.satelliteRadius
-              : 5 + weight * 1.9,
+            : kind === "black_hole"
+              ? THEME.blackHole.coreRadius
+              : kind === "comet"
+                ? THEME.comet.coreRadius
+                : kind === "tool"
+                  ? THEME.tools.satelliteRadius
+                  : 5 + weight * 1.9,
           screenHitR: 20,
           color,
           rgb: hexToRgb(color),
@@ -1549,7 +1752,16 @@
         });
       }
 
+      blackHoleNode = nodes.find((n) => n.kind === "black_hole") || null;
+      cometNode = nodes.find((n) => n.kind === "comet") || null;
+
       layoutNodes();
+      if (blackHoleNode) {
+        initBlackHoleDust();
+      }
+      if (cometNode) {
+        initCometFlight(true);
+      }
     }
 
     function layoutNodes() {
@@ -1559,7 +1771,7 @@
       const usableH = Math.max(200, height - padY * 2);
 
       for (const node of nodes) {
-        if (node.toolMode === "orbit") continue;
+        if (node.toolMode === "orbit" || node.kind === "comet") continue;
         node.baseX = padX + node.nx * usableW;
         node.baseY = padY + node.ny * usableH;
         node.wx = node.baseX;
@@ -1718,10 +1930,12 @@
       const ry = THEME.motion.nodeFloatRadiusY;
       const visualZoom = Math.pow(camera.zoom, 0.75);
 
-      // Durchlauf 1: Vordergrund-Sterne, Satelliten und entfernte Galaxien
+      // Durchlauf 1: Vordergrund-Sterne, Satelliten, Schwarzes Loch und entfernte Galaxien
       for (const node of nodes) {
-        if (node.toolMode === "orbit") continue;
-        const kindFloatMul = node.kind === "galaxy" ? 0.42 : (node.kind === "tool" ? 0.65 : 1.0);
+        if (node.toolMode === "orbit" || node.kind === "comet") continue;
+        const kindFloatMul = node.kind === "galaxy"
+          ? 0.42
+          : (node.kind === "black_hole" ? 0.28 : (node.kind === "tool" ? 0.65 : 1.0));
         const dx = Math.sin(time * speed + node.phase) * rx * node.floatScale * kindFloatMul * floatAmp;
         const dy = Math.cos(time * speed * 0.83 + node.phase * 1.37) * ry * node.floatScale * kindFloatMul * floatAmp;
         node.wx = node.baseX + dx;
@@ -1734,6 +1948,8 @@
           node.screenHitR = Math.max(36, 44 * visualZoom);
         } else if (node.kind === "galaxy") {
           node.screenHitR = Math.max(36, (node.radius + 8) * Math.pow(pos.scale, 0.8));
+        } else if (node.kind === "black_hole") {
+          node.screenHitR = Math.max(34, (THEME.blackHole.diskOuterRadius * 0.9) * visualZoom);
         } else if (node.kind === "tool") {
           node.screenHitR = Math.max(18, (node.radius + 11) * visualZoom);
         } else {
@@ -1775,6 +1991,343 @@
       }
       clampCameraTarget();
       layoutNodes();
+      if (blackHoleNode && !bhDust.length) {
+        initBlackHoleDust();
+      }
+    }
+
+    function spawnBlackHoleDustParticle(initialScatter = false) {
+      const cfg = THEME.blackHole;
+      const bhX = blackHoleNode ? blackHoleNode.baseX : width * 0.12;
+      const bhY = blackHoleNode ? blackHoleNode.baseY : height * 0.84;
+      let wx;
+      let wy;
+      let vx;
+      let vy;
+
+      if (initialScatter) {
+        if (Math.random() < 0.55) {
+          // Sanft rund um den Einflussbereich von TON 618 verteilen
+          const angle = Math.random() * Math.PI * 2;
+          const dist = cfg.swallowRadius * 2.2 + Math.random() * (cfg.pullRadius * 1.15);
+          wx = bhX + Math.cos(angle) * dist;
+          wy = bhY + Math.sin(angle) * dist;
+          // Tangentiale Anfangsbewegung für sofortige, ruhige Spirale
+          const tx = -Math.sin(angle);
+          const ty = Math.cos(angle);
+          const speed = cfg.ambientDriftSpeed * (0.8 + Math.random() * 1.4);
+          vx = tx * speed - Math.cos(angle) * speed * 0.35;
+          vy = ty * speed - Math.sin(angle) * speed * 0.35;
+        } else {
+          wx = Math.random() * width;
+          wy = Math.random() * height;
+          const a = Math.random() * Math.PI * 2;
+          const speed = cfg.ambientDriftSpeed * (0.5 + Math.random() * 0.9);
+          vx = Math.cos(a) * speed;
+          vy = Math.sin(a) * speed;
+        }
+      } else {
+        // Nach dem Ausblenden am Ereignishorizont ruhig an einem Rand des Kosmos neu erscheinen
+        const edgeRoll = Math.random();
+        const pad = 18;
+        if (edgeRoll < 0.35) {
+          wx = -pad;
+          wy = height * (0.28 + Math.random() * 0.72);
+        } else if (edgeRoll < 0.70) {
+          wx = width * Math.random() * 0.65;
+          wy = height + pad;
+        } else if (edgeRoll < 0.85) {
+          wx = Math.random() * width;
+          wy = -pad;
+        } else {
+          wx = width + pad;
+          wy = Math.random() * height;
+        }
+        const toBhX = bhX - wx;
+        const toBhY = bhY - wy;
+        const len = Math.hypot(toBhX, toBhY) || 1;
+        const jitter = (Math.random() - 0.5) * 0.75;
+        const baseAngle = Math.atan2(toBhY / len, toBhX / len) + jitter;
+        const speed = cfg.ambientDriftSpeed * (0.85 + Math.random() * 0.95);
+        vx = Math.cos(baseAngle) * speed;
+        vy = Math.sin(baseAngle) * speed;
+      }
+
+      return {
+        wx,
+        wy,
+        vx,
+        vy,
+        size: 0.9 + Math.random() * 1.45,
+        baseAlpha: 0.24 + Math.random() * 0.42,
+        fadeIn: initialScatter ? 1 : 0,
+        glow: 0,
+        swallowFade: 1,
+        tint: THEME.background.starTints[Math.floor(Math.random() * THEME.background.starTints.length)]
+      };
+    }
+
+    function initBlackHoleDust() {
+      bhDust = [];
+      for (let i = 0; i < THEME.blackHole.dustCount; i++) {
+        bhDust.push(spawnBlackHoleDustParticle(true));
+      }
+    }
+
+    function updateBlackHoleDust(dt) {
+      if (!blackHoleNode || !bhDust.length) return;
+      if (isReducedMotion) return;
+
+      const step = Math.min(dt, 0.05);
+      const cfg = THEME.blackHole;
+      const bhX = blackHoleNode.wx;
+      const bhY = blackHoleNode.wy;
+      const margin = 80;
+
+      for (let i = 0; i < bhDust.length; i++) {
+        const p = bhDust[i];
+        p.fadeIn = Math.min(1, p.fadeIn + step * 0.65);
+
+        const dx = bhX - p.wx;
+        const dy = bhY - p.wy;
+        const dist = Math.hypot(dx, dy) || 0.001;
+
+        if (dist < cfg.pullRadius) {
+          const proximity = 1 - dist / cfg.pullRadius;
+          const strength = 0.28 + proximity * proximity * 2.1;
+          const rx = dx / dist;
+          const ry = dy / dist;
+          // Tangentialvektor für sanfte Spiralbewegung um TON 618
+          const tx = -ry;
+          const ty = rx;
+
+          p.vx += (rx * cfg.radialPull + tx * cfg.tangentialPull) * strength * step;
+          p.vy += (ry * cfg.radialPull + ty * cfg.tangentialPull) * strength * step;
+
+          // Leichte Dämpfung verhindert Ausbrechen und hält die Spirale ruhig
+          const damp = Math.pow(0.972, step * 60);
+          p.vx *= damp;
+          p.vy *= damp;
+
+          // Sanftes Aufleuchten beim Eintritt in die Akkretionsscheibe
+          if (dist < cfg.accretionGlowRadius) {
+            const innerRatio = 1 - (dist - cfg.swallowRadius) / Math.max(1, cfg.accretionGlowRadius - cfg.swallowRadius);
+            p.glow = Math.max(0, Math.min(1, innerRatio));
+          } else {
+            p.glow *= Math.pow(0.92, step * 60);
+          }
+
+          // Weiches Ausblenden kurz vor dem Ereignishorizont
+          const fadeStart = cfg.swallowRadius * 1.75;
+          if (dist < fadeStart) {
+            p.swallowFade = Math.max(0, (dist - cfg.swallowRadius) / (fadeStart - cfg.swallowRadius));
+          } else {
+            p.swallowFade = 1;
+          }
+
+          if (dist <= cfg.swallowRadius) {
+            bhDust[i] = spawnBlackHoleDustParticle(false);
+            continue;
+          }
+        } else {
+          p.glow *= Math.pow(0.92, step * 60);
+          p.swallowFade = 1;
+        }
+
+        const speed = Math.hypot(p.vx, p.vy);
+        if (speed > cfg.maxDustSpeed) {
+          const scale = cfg.maxDustSpeed / speed;
+          p.vx *= scale;
+          p.vy *= scale;
+        }
+
+        p.wx += p.vx * step;
+        p.wy += p.vy * step;
+
+        if (p.wx < -margin || p.wx > width + margin || p.wy < -margin || p.wy > height + margin) {
+          bhDust[i] = spawnBlackHoleDustParticle(false);
+        }
+      }
+    }
+
+    function drawBlackHoleDust() {
+      if (!blackHoleNode || !bhDust.length) return;
+      const zoomVisual = Math.pow(camera.zoom, 0.72);
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (const p of bhDust) {
+        const alpha = (p.baseAlpha + p.glow * 0.62) * p.fadeIn * p.swallowFade;
+        if (alpha <= 0.015) continue;
+
+        const pos = worldToScreen(p.wx, p.wy, blackHoleNode.parallax);
+        const r = (p.size + p.glow * 1.25) * zoomVisual;
+
+        // Farbe gleitet beim Eintritt in die Akkretionsscheibe von Sternenstaub zu warmem Gold-Bernstein
+        const color = p.glow > 0.12
+          ? `rgba(253, ${Math.round(230 - p.glow * 40)}, ${Math.round(180 - p.glow * 110)}, ${Math.min(1, alpha).toFixed(3)})`
+          : `rgba(${p.tint}, ${Math.min(1, alpha).toFixed(3)})`;
+
+        if (p.glow > 0.18) {
+          // Feiner leuchtender Lichtschweif im Sog der Akkretionsscheibe
+          const speed = Math.hypot(p.vx, p.vy) || 1;
+          const tailLen = Math.min(14, (4 + p.glow * 10) * zoomVisual);
+          const bx = pos.x - (p.vx / speed) * tailLen;
+          const by = pos.y - (p.vy / speed) * tailLen;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = Math.max(0.9, r * 0.9);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function initCometFlight(isFirstPass = false) {
+      if (!cometNode) return;
+      const pad = 110;
+      const w = Math.max(width, 640);
+      const h = Math.max(height, 480);
+
+      // Verschiedene weite, ruhige Bögen quer durch den Kosmos
+      const presets = [
+        {
+          p0: { x: -pad, y: h * (0.18 + Math.random() * 0.24) },
+          cp: { x: w * (0.42 + Math.random() * 0.20), y: h * (0.06 + Math.random() * 0.26) },
+          p1: { x: w + pad, y: h * (0.34 + Math.random() * 0.34) }
+        },
+        {
+          p0: { x: w + pad, y: h * (0.14 + Math.random() * 0.26) },
+          cp: { x: w * (0.44 + Math.random() * 0.18), y: h * (0.36 + Math.random() * 0.26) },
+          p1: { x: -pad, y: h * (0.44 + Math.random() * 0.22) }
+        },
+        {
+          p0: { x: w * (0.18 + Math.random() * 0.32), y: -pad },
+          cp: { x: w * (0.55 + Math.random() * 0.22), y: h * (0.38 + Math.random() * 0.22) },
+          p1: { x: w + pad, y: h * (0.62 + Math.random() * 0.24) }
+        },
+        {
+          p0: { x: w + pad, y: h * (0.56 + Math.random() * 0.22) },
+          cp: { x: w * (0.52 + Math.random() * 0.16), y: h * (0.16 + Math.random() * 0.24) },
+          p1: { x: w * (0.08 + Math.random() * 0.24), y: -pad }
+        }
+      ];
+
+      const chosen = presets[Math.floor(Math.random() * presets.length)];
+      cometState.p0 = chosen.p0;
+      cometState.cp = chosen.cp;
+      cometState.p1 = chosen.p1;
+      cometState.progress = isFirstPass ? 0.08 : 0;
+      cometState.active = true;
+      cometState.pauseRemaining = 0;
+      cometState.speedFactor = 1;
+      cometState.tailParticles = [];
+      cometState.spawnAccumulator = 0;
+    }
+
+    function updateComet(dt) {
+      if (!cometNode) return;
+      const cfg = THEME.comet;
+      const step = Math.min(dt, 0.05);
+      const visualZoom = Math.pow(camera.zoom, 0.72);
+
+      // Barrierefreiheit: Bei reduzierter Bewegung ruht Komet 66-B sichtbar im oberen Kosmos
+      if (isReducedMotion) {
+        cometState.active = true;
+        cometState.vx = 0.88;
+        cometState.vy = 0.47;
+        cometNode.wx = width * 0.62;
+        cometNode.wy = height * 0.15;
+        const pos = worldToScreen(cometNode.wx, cometNode.wy, 1);
+        cometNode.x = pos.x;
+        cometNode.y = pos.y;
+        cometNode.screenHitR = Math.max(26, cfg.hitRadius * visualZoom);
+        return;
+      }
+
+      if (!cometState.active) {
+        cometState.pauseRemaining -= step;
+        if (cometState.pauseRemaining <= 0) {
+          initCometFlight(false);
+        }
+        return;
+      }
+
+      // Hover-Bremse: Bei Mausnähe oder offenem Panel sanft auf ~16 % Geschwindigkeit abbremsen
+      const distToMouse = Math.hypot(mouse.x - cometNode.x, mouse.y - cometNode.y);
+      const isBraking = selectedNode === cometNode || distToMouse <= cfg.hoverBrakeRadius;
+      const targetFactor = isBraking ? cfg.hoverBrakeFactor : 1.0;
+      const lerp = 1 - Math.exp(-cfg.brakeLerpSpeed * step);
+      cometState.speedFactor += (targetFactor - cometState.speedFactor) * lerp;
+
+      cometState.progress += cfg.baseSpeed * cometState.speedFactor * step;
+      if (cometState.progress >= 1.04) {
+        cometState.active = false;
+        cometState.pauseRemaining = cfg.pauseMinSec + Math.random() * (cfg.pauseMaxSec - cfg.pauseMinSec);
+        cometState.tailParticles = [];
+        if (hoveredNode === cometNode) {
+          hoveredNode = null;
+          updateTooltip();
+        }
+        return;
+      }
+
+      const t = Math.min(1.04, cometState.progress);
+      const mt = 1 - t;
+      const { p0, cp, p1 } = cometState;
+      cometNode.wx = mt * mt * p0.x + 2 * mt * t * cp.x + t * t * p1.x;
+      cometNode.wy = mt * mt * p0.y + 2 * mt * t * cp.y + t * t * p1.y;
+
+      const tx = 2 * mt * (cp.x - p0.x) + 2 * t * (p1.x - cp.x);
+      const ty = 2 * mt * (cp.y - p0.y) + 2 * t * (p1.y - cp.y);
+      const tLen = Math.hypot(tx, ty) || 1;
+      cometState.vx = tx / tLen;
+      cometState.vy = ty / tLen;
+
+      const pos = worldToScreen(cometNode.wx, cometNode.wy, 1);
+      cometNode.x = pos.x;
+      cometNode.y = pos.y;
+      cometNode.screenHitR = Math.max(26, cfg.hitRadius * visualZoom);
+
+      // Feine Schweif-Partikel entgegen der Flugrichtung erzeugen
+      cometState.spawnAccumulator += step * (14 + cometState.speedFactor * 18);
+      while (cometState.spawnAccumulator >= 1) {
+        cometState.spawnAccumulator -= 1;
+        if (cometState.tailParticles.length < cfg.tailParticleCount) {
+          const perpX = -cometState.vy;
+          const perpY = cometState.vx;
+          const spread = (Math.random() - 0.5) * 4.2;
+          const driftBack = 16 + Math.random() * 24;
+          cometState.tailParticles.push({
+            wx: cometNode.wx + perpX * spread,
+            wy: cometNode.wy + perpY * spread,
+            vx: -cometState.vx * driftBack + perpX * (Math.random() - 0.5) * 9,
+            vy: -cometState.vy * driftBack + perpY * (Math.random() - 0.5) * 9,
+            life: 0,
+            maxLife: 0.9 + Math.random() * 0.95,
+            size: 1.0 + Math.random() * 1.9
+          });
+        }
+      }
+
+      for (let i = cometState.tailParticles.length - 1; i >= 0; i--) {
+        const tp = cometState.tailParticles[i];
+        tp.life += step;
+        if (tp.life >= tp.maxLife) {
+          cometState.tailParticles.splice(i, 1);
+          continue;
+        }
+        tp.wx += tp.vx * step;
+        tp.wy += tp.vy * step;
+      }
     }
 
     function distanceToSegment(px, py, x1, y1, x2, y2) {
@@ -1806,10 +2359,17 @@
     }
 
     function hitTest(mx, my) {
-      // 1. Zuerst Vordergrund-Knoten (Orbit-Monde, Leitsterne, Satelliten, Polarstern, Gemini)
+      // 0. Flüchtiger Komet 66-B hat Vorrang, damit er im Vorbeiflug zuverlässig gefangen werden kann
+      if (cometNode && cometState.active) {
+        if (Math.hypot(mx - cometNode.x, my - cometNode.y) <= cometNode.screenHitR) {
+          return { node: cometNode, edge: null };
+        }
+      }
+
+      // 1. Vordergrund-Knoten (Orbit-Monde, Leitsterne, Satelliten, Polarstern, Gemini, TON 618)
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
-        if (n.kind === "galaxy") continue;
+        if (n.kind === "galaxy" || n.kind === "comet") continue;
         if (Math.hypot(mx - n.x, my - n.y) <= n.screenHitR) {
           return { node: n, edge: null };
         }
@@ -2322,6 +2882,213 @@
       }
     }
 
+    function drawBlackHole(node, time, isActive) {
+      const cfg = THEME.blackHole;
+      const starZoom = Math.pow(camera.zoom, 0.72);
+      const coreR = cfg.coreRadius * starZoom * (isActive ? 1.08 : 1.0);
+      const diskOuterR = cfg.diskOuterRadius * starZoom * (isActive ? 1.1 : 1.0);
+      const diskInnerR = coreR * 1.12;
+      const rot = isReducedMotion ? 0 : time * cfg.rotationSpeed;
+
+      ctx.save();
+      ctx.translate(node.x, node.y);
+
+      // 1. Dezenter Gravitationslinsen-Halo rund um den Kern
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const haloR = diskOuterR * cfg.haloScale * 0.72;
+      const haloGrad = ctx.createRadialGradient(0, 0, coreR * 0.7, 0, 0, haloR);
+      haloGrad.addColorStop(0, isActive ? "rgba(251, 191, 36, 0.34)" : cfg.lensHaloColor);
+      haloGrad.addColorStop(0.45, "rgba(245, 158, 11, 0.085)");
+      haloGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = haloGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sanfter Gravitationslinsen-Bogen (oben & unten am Ereignishorizont gebeugtes Licht)
+      ctx.rotate(cfg.diskAngle);
+      const lensGrad = ctx.createRadialGradient(0, 0, coreR * 0.92, 0, 0, coreR * 1.62);
+      lensGrad.addColorStop(0, "rgba(254, 243, 199, 0)");
+      lensGrad.addColorStop(0.28, isActive ? "rgba(251, 191, 36, 0.56)" : "rgba(251, 191, 36, 0.38)");
+      lensGrad.addColorStop(0.65, "rgba(245, 158, 11, 0.14)");
+      lensGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = lensGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR * 1.62, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hilfsfunktion für hintere (back) und vordere (front) Hälfte der Akkretionsscheibe
+      const drawDiskHalf = (isFront) => {
+        ctx.save();
+        ctx.scale(1, cfg.diskTiltY);
+        const startA = isFront ? 0 : Math.PI;
+        const endA = isFront ? Math.PI : Math.PI * 2;
+
+        // Glühende Scheiben-Basis
+        const diskGrad = ctx.createRadialGradient(0, 0, diskInnerR * 0.92, 0, 0, diskOuterR);
+        diskGrad.addColorStop(0, cfg.photonRingColor);
+        diskGrad.addColorStop(0.22, cfg.diskInnerColor);
+        diskGrad.addColorStop(0.56, cfg.diskMidColor);
+        diskGrad.addColorStop(1, cfg.diskOuterColor);
+        ctx.fillStyle = diskGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, diskOuterR, startA, endA);
+        ctx.arc(0, 0, diskInnerR * 0.88, endA, startA, true);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sanft rotierende Plasma-Bänder in der Akkretionsscheibe
+        const streaks = cfg.diskStreaks;
+        for (let i = 0; i < streaks; i++) {
+          const bandRatio = (i + 0.5) / streaks;
+          const orbitR = diskInnerR + bandRatio * (diskOuterR - diskInnerR) * 0.82;
+          const angularVel = (1.35 - bandRatio * 0.72);
+          const a0 = ((i * 2.17 + rot * angularVel) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const span = 0.42 + (1 - bandRatio) * 0.45;
+          const midA = (a0 + span * 0.5) % (Math.PI * 2);
+          const inFront = midA < Math.PI;
+          if (inFront !== isFront) continue;
+
+          const alpha = (0.18 + (1 - bandRatio) * 0.42) * (isFront ? 1.0 : 0.72) * (isActive ? 1.2 : 1.0);
+          ctx.strokeStyle = i % 3 === 0
+            ? `rgba(254, 243, 199, ${Math.min(0.9, alpha).toFixed(3)})`
+            : `rgba(251, 191, 36, ${Math.min(0.85, alpha).toFixed(3)})`;
+          ctx.lineWidth = (1.2 + (1 - bandRatio) * 1.9) * starZoom;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(0, 0, orbitR, a0, a0 + span);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      // 2. Hinterer Bogen der Akkretionsscheibe (hinter dem Ereignishorizont)
+      drawDiskHalf(false);
+      ctx.restore();
+
+      // 3. Tiefschwarzer Ereignishorizont + feiner Photonenring
+      ctx.fillStyle = cfg.coreColor;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = isActive ? "rgba(254, 243, 199, 0.96)" : cfg.photonRingColor;
+      ctx.lineWidth = (isActive ? 1.6 : 1.15) * starZoom;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR + 0.6 * starZoom, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 4. Vorderer Bogen der Akkretionsscheibe (zieht plastisch vor dem Kern vorbei)
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.rotate(cfg.diskAngle);
+      drawDiskHalf(true);
+      ctx.restore();
+
+      // Auswahlring bei Fokus
+      if (selectedNode === node) {
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.82)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, diskOuterR * 0.94, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Ruhige Beschriftung unter TON 618
+      const labelSize = Math.max(10.5, Math.min(15, (isActive ? 12.6 : 11.4) * Math.pow(camera.zoom, 0.35)));
+      ctx.font = `${isActive ? 600 : 500} ${labelSize.toFixed(1)}px system-ui, sans-serif`;
+      ctx.fillStyle = isActive ? "#fef3c7" : "rgba(253, 230, 138, 0.76)";
+      ctx.textAlign = "center";
+      ctx.fillText("TON 618", node.x, node.y + coreR + 22 * Math.pow(camera.zoom, 0.4));
+    }
+
+    function drawComet(node, time, isActive) {
+      if (!cometState.active) return;
+      const cfg = THEME.comet;
+      const starZoom = Math.pow(camera.zoom, 0.72);
+      const isBraking = cometState.speedFactor < 0.55;
+      const r = cfg.coreRadius * starZoom * (isActive ? 1.24 : (isBraking ? 1.12 : 1.0));
+      const tailLen = cfg.tailLength * starZoom * (0.72 + 0.28 * cometState.speedFactor);
+      const tailEndX = node.x - cometState.vx * tailLen;
+      const tailEndY = node.y - cometState.vy * tailLen;
+      const perpX = -cometState.vy;
+      const perpY = cometState.vx;
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+
+      // 1. Weicher Gradient-Schweif entgegen der Flugrichtung
+      const tailGrad = ctx.createLinearGradient(node.x, node.y, tailEndX, tailEndY);
+      tailGrad.addColorStop(0, cfg.tailStartColor);
+      tailGrad.addColorStop(0.45, cfg.tailMidColor);
+      tailGrad.addColorStop(1, cfg.tailEndColor);
+      ctx.fillStyle = tailGrad;
+      ctx.beginPath();
+      ctx.moveTo(node.x + perpX * r * 1.15, node.y + perpY * r * 1.15);
+      ctx.lineTo(tailEndX + perpX * r * 3.1, tailEndY + perpY * r * 3.1);
+      ctx.lineTo(tailEndX - perpX * r * 3.1, tailEndY - perpY * r * 3.1);
+      ctx.lineTo(node.x - perpX * r * 1.15, node.y - perpY * r * 1.15);
+      ctx.closePath();
+      ctx.fill();
+
+      // Innerer heller Schweif-Kern
+      const innerTailGrad = ctx.createLinearGradient(node.x, node.y, node.x - cometState.vx * tailLen * 0.62, node.y - cometState.vy * tailLen * 0.62);
+      innerTailGrad.addColorStop(0, "rgba(240, 249, 255, 0.72)");
+      innerTailGrad.addColorStop(0.55, "rgba(125, 211, 252, 0.24)");
+      innerTailGrad.addColorStop(1, "rgba(125, 211, 252, 0)");
+      ctx.strokeStyle = innerTailGrad;
+      ctx.lineWidth = r * 1.15;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(node.x, node.y);
+      ctx.lineTo(node.x - cometState.vx * tailLen * 0.62, node.y - cometState.vy * tailLen * 0.62);
+      ctx.stroke();
+
+      // 2. Feine glitzernde Schweif-Partikel
+      for (const tp of cometState.tailParticles) {
+        const lifeRatio = 1 - tp.life / tp.maxLife;
+        if (lifeRatio <= 0.02) continue;
+        const pos = worldToScreen(tp.wx, tp.wy, 1);
+        ctx.fillStyle = `rgba(219, 234, 254, ${(lifeRatio * 0.68).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, tp.size * lifeRatio * starZoom, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Leuchtende Koma um den Kometenkern
+      const glowR = cfg.glowRadius * starZoom * (isActive ? 1.35 : (isBraking ? 1.18 : 1.0));
+      const comaGrad = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowR);
+      comaGrad.addColorStop(0, cfg.coreColor);
+      comaGrad.addColorStop(0.28, cfg.innerGlowColor);
+      comaGrad.addColorStop(0.65, "rgba(125, 211, 252, 0.16)");
+      comaGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = comaGrad;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Heller Kometenkern
+      ctx.fillStyle = cfg.coreColor;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dezenter Fokus-/Fangring bei Hover oder Auswahl
+      if (isActive) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.78)";
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 9 * starZoom, time * 0.6, time * 0.6 + Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
     function drawNode(node, time) {
       const isHovered = hoveredNode === node;
       const isSelected = selectedNode === node;
@@ -2333,6 +3100,14 @@
       }
       if (node.kind === "galaxy") {
         drawGalaxy(node, time, isActive);
+        return;
+      }
+      if (node.kind === "black_hole") {
+        drawBlackHole(node, time, isActive);
+        return;
+      }
+      if (node.kind === "comet") {
+        drawComet(node, time, isActive);
         return;
       }
       if (node.kind === "tool") {
@@ -2420,6 +3195,8 @@
     function getTooltipOffsetY(node) {
       const starZoom = Math.pow(camera.zoom, 0.72);
       if (node.kind === "constellation") return 34 * camera.zoom;
+      if (node.kind === "black_hole") return THEME.blackHole.coreRadius * starZoom + 22;
+      if (node.kind === "comet") return THEME.comet.coreRadius * starZoom + 16;
       if (node.kind === "galaxy") {
         const posScale = 1 + (camera.zoom - 1) * node.parallax;
         return node.radius * THEME.galaxies.tiltY * Math.pow(posScale, 0.78) + 14;
@@ -2429,6 +3206,8 @@
 
     function getTooltipSubLabel(node) {
       if (node.kind === "galaxy") return "Sprach-Galaxie";
+      if (node.kind === "black_hole") return "Ereignishorizont (Datenschutz)";
+      if (node.kind === "comet") return "Flüchtiges Fundstück";
       if (node.kind === "tool") {
         return node.toolMode === "orbit" ? "Orbit-Mond" : "Begleit-Satellit";
       }
@@ -2442,7 +3221,10 @@
 
       updateCamera(dt);
       updateNodePositions(time);
+      updateBlackHoleDust(dt);
+      updateComet(dt);
       drawBackground(time);
+      drawBlackHoleDust();
 
       // 1. Tiefenraum: entfernte Sprach-Galaxien & ihre sanften Sternenstaub-Ströme
       for (const node of nodes) {
@@ -2454,15 +3236,33 @@
       drawToolOrbits();
       drawEdges(time);
 
-      // 3. Vordergrund: geteilte Tool-Satelliten, Projekt-Sterne, Polarstern, Gemini & Orbit-Monde
+      // 3. Vordergrund: geteilte Tool-Satelliten, Projekt-Sterne, Polarstern, Gemini, TON 618 & Orbit-Monde
       for (const node of nodes) {
         if (node.kind === "tool" && node.toolMode === "satellite") drawNode(node, time);
       }
       for (const node of nodes) {
-        if (node.kind !== "galaxy" && node.kind !== "tool") drawNode(node, time);
+        if (node.kind !== "galaxy" && node.kind !== "tool" && node.kind !== "comet") drawNode(node, time);
       }
       for (const node of nodes) {
         if (node.kind === "tool" && node.toolMode === "orbit") drawNode(node, time);
+      }
+
+      // 4. Flüchtiger Komet 66-B gleitet ruhig über den Kosmos
+      if (cometNode && cometState.active) {
+        drawNode(cometNode, time);
+        if (!dragState.hasDragged && activePointers.size === 0 && mouse.x > -9000) {
+          const underComet = Math.hypot(mouse.x - cometNode.x, mouse.y - cometNode.y) <= cometNode.screenHitR;
+          if (underComet && hoveredNode !== cometNode) {
+            hoveredNode = cometNode;
+            hoveredEdge = null;
+            updateTooltip();
+          } else if (!underComet && hoveredNode === cometNode) {
+            const hit = hitTest(mouse.x, mouse.y);
+            hoveredNode = hit.node;
+            hoveredEdge = hit.edge;
+            updateTooltip();
+          }
+        }
       }
 
       // Tooltip sanft mit schwebendem Stern mitführen
@@ -2483,8 +3283,12 @@
       }
 
       if (hoveredNode) {
-        const subLabel = getTooltipSubLabel(hoveredNode);
-        tooltipEl.innerHTML = `${escapeHtml(hoveredNode.title)}<span class="tip-sub">${escapeHtml(subLabel)}</span>`;
+        if (hoveredNode.kind === "black_hole") {
+          tooltipEl.innerHTML = `TON 618 <span class="tip-sub">· Ereignishorizont (Datenschutz)</span>`;
+        } else {
+          const subLabel = getTooltipSubLabel(hoveredNode);
+          tooltipEl.innerHTML = `${escapeHtml(hoveredNode.title)}<span class="tip-sub">${escapeHtml(subLabel)}</span>`;
+        }
         const offsetY = getTooltipOffsetY(hoveredNode);
         tooltipEl.style.left = `${hoveredNode.x}px`;
         tooltipEl.style.top = `${hoveredNode.y - offsetY}px`;
@@ -2750,11 +3554,86 @@
       btnRoadmapEl.setAttribute("aria-expanded", "false");
     }
 
+    function pickNonRepeatingIndex(length, lastIndex) {
+      if (length <= 0) return -1;
+      if (length === 1) return 0;
+      let idx = Math.floor(Math.random() * length);
+      if (idx === lastIndex) {
+        idx = (idx + 1 + Math.floor(Math.random() * (length - 1))) % length;
+      }
+      return idx;
+    }
+
+    function renderCometPanel(node) {
+      const sections = node.doc.sections || [];
+      const introSection = sections.find((s) => /entdecker|abzeichen/i.test(s.title || "")) || sections[0];
+      const quotesSection = sections.find((s) => /fundst/i.test(s.title || ""));
+      const forensicsSection = sections.find((s) => /spurensicherung/i.test(s.title || ""));
+
+      const introHtml = (introSection?.blocks || [])
+        .map((b) => renderBlockNodesToHtml(b.nodes || []))
+        .filter(Boolean)
+        .join(" ");
+
+      const quotes = (quotesSection?.blocks || [])
+        .filter((b) => b.type === "note")
+        .map((b) => renderBlockNodesToHtml(b.nodes || []))
+        .filter(Boolean);
+
+      const forensics = (forensicsSection?.blocks || [])
+        .filter((b) => b.type === "note")
+        .map((b) => renderBlockNodesToHtml(b.nodes || []))
+        .filter(Boolean);
+
+      const fragments = [];
+
+      // 1. Header-Karte mit lokalem Avatar-Bild und festem Einleitungstext
+      const avatarSrc = node.doc.meta?.avatar || "./assets/avatar.webp";
+      fragments.push(`
+        <div class="comet-hero">
+          <img class="comet-avatar" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(node.title)}" width="64" height="64" loading="lazy" decoding="async" />
+          <p class="comet-intro">${introHtml || "Entdecker-Abzeichen freigeschaltet."}</p>
+        </div>
+      `);
+
+      // 2. Genau ein zufälliges Fundstück (ohne direkte Wiederholung) + Sammler-Zähler
+      if (quotes.length) {
+        const quoteIdx = pickNonRepeatingIndex(quotes.length, cometPanelState.lastQuoteIndex);
+        cometPanelState.lastQuoteIndex = quoteIdx;
+        fragments.push(`
+          <section class="comet-quote-card" aria-label="Kosmisches Fundstück">
+            <div class="comet-quote-meta">
+              <span>Kosmisches Fundstück</span>
+              <span class="comet-counter">Akte ${quoteIdx + 1} / ${quotes.length}</span>
+            </div>
+            <p class="comet-quote-text">„${quotes[quoteIdx]}“</p>
+          </section>
+        `);
+      }
+
+      // 3. Feine, kursive Sherlock-Fußzeile aus der Spurensicherung (kein „Nächster Spruch“-Button)
+      if (forensics.length) {
+        const forensicsIdx = pickNonRepeatingIndex(forensics.length, cometPanelState.lastForensicsIndex);
+        cometPanelState.lastForensicsIndex = forensicsIdx;
+        fragments.push(`<footer class="comet-forensics">${forensics[forensicsIdx]}</footer>`);
+      }
+
+      fragments.push(`<div class="panel-footer-meta">Quelle: kosmos/${escapeHtml(node.doc.path)}</div>`);
+      return fragments.join("");
+    }
+
     function openPanel(node) {
       closeRoadmapPanel();
       selectedNode = node;
       panelTitleEl.textContent = node.title;
       panelSubtitleEl.textContent = node.subtitle;
+
+      if (node.kind === "comet") {
+        panelBodyEl.innerHTML = renderCometPanel(node);
+        panelEl.classList.add("open");
+        panelEl.setAttribute("aria-hidden", "false");
+        return;
+      }
 
       const fragments = [];
 
@@ -2788,18 +3667,32 @@
         fragments.push(`<div class="panel-links">${links.join("")}</div>`);
       }
 
-      // Abschnitte & Notizen aus der .taxo-Datei
+      // Abschnitte & Notizen aus der .taxo-Datei (inkl. sauber gruppierter Listenpunkte)
       for (const section of node.doc.sections || []) {
         const inner = [];
+        let listItems = [];
+        const flushList = () => {
+          if (listItems.length) {
+            inner.push(`<ul class="panel-list">${listItems.map((item) => `<li>${item}</li>`).join("")}</ul>`);
+            listItems = [];
+          }
+        };
+
         for (const block of section.blocks || []) {
           const html = renderBlockNodesToHtml(block.nodes || []);
           if (!html) continue;
           if (block.type === "note") {
+            flushList();
             inner.push(`<div class="panel-note">${html}</div>`);
+          } else if (html.startsWith("- ")) {
+            listItems.push(html.slice(2).trim());
           } else {
+            flushList();
             inner.push(`<p>${html}</p>`);
           }
         }
+        flushList();
+
         if (inner.length) {
           const heading = section.title ? `<h3>${escapeHtml(section.title)}</h3>` : "";
           fragments.push(`<section class="panel-section">${heading}${inner.join("")}</section>`);
@@ -3103,6 +3996,18 @@
       }
     });
     btnResetViewEl.addEventListener("click", resetCamera);
+
+    function openPrivacyPanel() {
+      closeImprint();
+      const bh = blackHoleNode || nodes.find((n) => n.kind === "black_hole");
+      if (bh) {
+        focusNodeIfOffscreen(bh);
+        openPanel(bh);
+      }
+    }
+
+    document.getElementById("btn-privacy").addEventListener("click", openPrivacyPanel);
+    document.getElementById("btn-imprint-privacy").addEventListener("click", openPrivacyPanel);
     document.getElementById("btn-imprint").addEventListener("click", openImprint);
     document.getElementById("imprint-close").addEventListener("click", closeImprint);
     imprintModalEl.addEventListener("click", (ev) => {

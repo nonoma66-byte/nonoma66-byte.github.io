@@ -17,6 +17,8 @@ nonoma66-byte.github.io/
 ├── .github/
 │   └── workflows/
 │       └── build-kosmos.yml        # Lädt taxo v0.2.0 (+ SHA-256), prüft, baut JSONs & deployt Pages
+├── assets/
+│   └── avatar.webp                 # Lokales Avatar-Bild für Komet 66-B (ohne externe Requests)
 ├── kosmos/
 │   ├── .profile.toml               # TaxoLang-Profil "kosmos"
 │   ├── *.taxo                      # Einzelne Knoten (Projekte, Polarstern, Gemini)
@@ -33,7 +35,7 @@ nonoma66-byte.github.io/
    - Lädt das statische Linux-Binary von TaxoLang (`v0.2.0`, `x86_64-unknown-linux-musl.tar.gz`) und prüft dessen Integrität gegen `SHA256SUMS.txt`.
    - Führt `taxo check kosmos/ --strict` aus (prüft sowohl alle `.taxo`-Knoten als auch `.taxo.list`-Verweise und bricht bei Fehlern oder Warnungen ab).
    - Exportiert `taxo parse kosmos/ > _site/data/kosmos.json` und `taxo parse kosmos/Roadmap.taxo.list --format json > _site/data/roadmap.json`.
-   - Kopiert `index.html` und `kosmos/`-Medien nach `_site/` und veröffentlicht via `actions/deploy-pages@v4`.
+   - Kopiert `index.html`, `assets/` und `kosmos/`-Medien nach `_site/` und veröffentlicht via `actions/deploy-pages@v4`.
 3. **Lokal:** `python -m http.server 8000` erlaubt direktes Testen mit `fetch('./data/kosmos.json')` und `fetch('./data/roadmap.json')`.
 
 ## 3. Canvas- & Kamera-Architektur (`index.html`)
@@ -52,6 +54,9 @@ nonoma66-byte.github.io/
 - **Galaxien, Sternenstaub & Hybrid-Tools (`THEME.galaxies`, `THEME.stardust`, `THEME.tools`):**
   - Entfernte Sprach-Galaxien (`kind: galaxy`) werden als gekippte, sanft rotierende Spiralgalaxien gerendert; `&Speist`-Kanten zeichnen statt harter Linien sanft geschwungene Bézier-Sternenstaub-Ströme aus der Galaxie zum Projekt.
   - Externe Werkzeuge (`kind: tool`) ermitteln ihren Darstellungsmodus dynamisch aus dem Graphen: Genau eine eingehende `&Nutzt`-Beziehung ergibt einen langsam kreisenden Orbit-Mond um das Host-Projekt; mehrere eingehende `&Nutzt`-Beziehungen ergeben einen geteilten kristallinen Begleit-Satelliten.
+- **Schwarzes Loch TON 618 & Komet 66-B (`THEME.blackHole`, `THEME.comet`):**
+  - `kind: black_hole` rendert Ereignishorizont, geneigte Akkretionsscheibe (hinterer & vorderer Bogen) sowie Gravitationslinsen-Halo und übt einen ruhigen Spiral-Sog auf lokale Staubpartikel aus.
+  - `kind: comet` fliegt auf weiten quadratischen Bézier-Kurven mit Partikel-/Gradient-Schweif, sanfter Hover-Bremse und speziellem Detailpanel (lokaler Avatar, zufälliges Fundstück ohne direkte Wiederholung, Sammler-Zähler, Spurensicherungs-Fußzeile).
 
 ### 3.3 Brücke zur Screenmaschine & Nebenformat-Datenfluss
 - `THEME` und die Kamera-Logik bleiben generisch (Knoten, Kanten, Kamera, Panels), sodass sie später direkt als Basis für `Screenmaschine/player/` übernommen werden können.

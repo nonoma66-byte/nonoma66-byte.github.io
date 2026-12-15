@@ -50,6 +50,12 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html _site/index.html
+          if [ -f favicon.ico ]; then
+            cp favicon.ico _site/favicon.ico
+          fi
+          if [ -d assets ]; then
+            cp -r assets _site/assets
+          fi
           if [ -d kosmos ]; then
             cp -r kosmos _site/kosmos
           fi

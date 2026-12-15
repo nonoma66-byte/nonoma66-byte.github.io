@@ -1,0 +1,63 @@
+---
+kind: black_hole
+lang: de
+status: aktiv
+title: "TON 618 · Datenschutz"
+subtitle: "Ereignishorizont & DSGVO-Hinweise"
+year: 2026
+weight: 4
+coords:
+  x: 0.05
+  y: 0.85
+---
+
+== Überblick ==
+> Hinweis: Hinter diesem Schwarzen Loch verschwindet der unvermeidliche Bürokratie-Kram. Kurzfassung: Diese Seite setzt **keine Cookies**, nutzt **kein Tracking** und sammelt **keine personenbezogenen Daten** – abgesehen von den technisch notwendigen Server-Logs beim Hoster GitHub.
+
+== 1. Verantwortlicher ==
+Verantwortlich für diese private Projekt-Webseite im Sinne der Datenschutz-Grundverordnung (DSGVO):
+
+**nonoma66-byte** (GitHub-Profil: https://github.com/nonoma66-byte)
+
+Kontaktmöglichkeit: über die im GitHub-Profil hinterlegte E-Mail-Adresse sowie über GitHub Issues: https://github.com/nonoma66-byte/nonoma66-byte.github.io/issues
+
+== 2. Hosting über GitHub Pages ==
+Diese Webseite wird als rein statische Seite über **GitHub Pages** bereitgestellt. Anbieter ist die **GitHub, Inc.**, 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (bzw. für den EWR die GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande).
+
+Beim Aufruf dieser Seite übermittelt dein Browser aus technischen Gründen automatisch Daten an die Server von GitHub (sogenannte Server-Logfiles). Dazu gehören insbesondere:
+
+- deine IP-Adresse,
+
+- Datum und Uhrzeit des Zugriffs,
+
+- die abgerufene Datei/URL sowie der HTTP-Statuscode,
+
+- Browsertyp, Betriebssystem und Referrer-URL.
+
+Die Verarbeitung erfolgt auf Grundlage von **Art. 6 Abs. 1 lit. f DSGVO** (berechtigtes Interesse an einer sicheren, stabilen und effizienten Bereitstellung dieser Webseite). Auf die Speicherung und Auswertung dieser Server-Logs durch GitHub habe ich als Seitenbetreiber keinen direkten Zugriff.
+
+GitHub verarbeitet Daten gegebenenfalls auch in den USA. GitHub ist unter dem **EU-US Data Privacy Framework** zertifiziert. Weitere Informationen findest du in der Datenschutzerklärung von GitHub: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement
+
+== 3. Keine Cookies, kein Tracking, keine externen Dienste ==
+Diese Seite kommt vollständig ohne Cookies, Analyse-Tools (wie Google Analytics), Werbenetzwerke oder Social-Media-Plugins aus. Alle Skripte, Daten (`kosmos.json`), Bilder und Stile werden direkt von dieser Domain ausgeliefert – es werden keine externen Schriftarten (wie Google Fonts) von Drittservern nachgeladen.
+
+== 4. Externe Links ==
+Innerhalb des Kosmos befinden sich Links zu externen Webseiten (insbesondere zu meinen öffentlichen Repositories auf **github.com**). Erst wenn du einen solchen Link aktiv anklickst, verlässt du diese Seite und es gelten die Datenschutzbestimmungen des jeweiligen Zielanbieters.
+
+== 5. Deine Rechte ==
+Nach der DSGVO stehen dir grundsätzlich folgende Rechte zu:
+
+- **Auskunft** über deine verarbeiteten Daten (Art. 15 DSGVO),
+
+- **Berichtigung** unrichtiger Daten (Art. 16 DSGVO),
+
+- **Löschung** (Art. 17 DSGVO) bzw. **Einschränkung der Verarbeitung** (Art. 18 DSGVO),
+
+- **Widerspruch** gegen die Verarbeitung (Art. 21 DSGVO),
+
+- **Beschwerde** bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).
+
+Da auf dieser Seite selbst keine personenbezogenen Daten gespeichert werden, liegen mir in der Regel keine Daten zu deiner Person vor. Bei Fragen kannst du dich jederzeit über die oben genannte Kontaktmöglichkeit melden.
+
+== Stand ==
+Dezember 2026
